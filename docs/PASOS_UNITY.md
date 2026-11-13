@@ -6,6 +6,7 @@ Este archivo se reemplaza entero en cada tarea que necesite acciones del usuario
 - Proyecto `LumiKit_Project` abierto en Unity 6000.0.83f1 (rama `develop`). Si ya estaba abierto, haz clic en su ventana para que recompile.
 - Consola de Unity: `Window > General > Console`. Anota el texto de cualquier línea roja (error) o amarilla (aviso) que mencione `LumiKit`.
 - **No guardes ninguna escena.** Si Unity pregunta si guardar: **Don't Save**.
+- Consola en la carpeta `LumiKit_Project`: `git status`. Anota lo que salga (el 2026-11-12 ya salía `02_Demo_2D.unity` modificada).
 
 ## Paso 1 — Exportar (LumiKit_Project)
 1. Espera a que termine de compilar (sin la rueda girando abajo a la derecha). **Esperado:** consola sin errores rojos.
@@ -13,7 +14,7 @@ Este archivo se reemplaza entero en cada tarea que necesite acciones del usuario
    - Un aviso amarillo `… dependencias en 'Assets/TextMesh Pro' no se exportan` es **esperado**: copia su texto completo.
    - Un aviso `'Assets/LumiKit/Scenes/02_Demo_2D.unity' tiene cambios sin guardar` también es esperado (STATE: la escena queda marcada al generarla).
    - Si sale un error rojo con una lista de dependencias: **para aquí** y copia la lista entera.
-3. Consola en la carpeta `LumiKit_Project`: `git status`. **Esperado:** sólo `?? Assets/Editor/LumiKitExporter.cs.meta` (lo crea Unity; entra en el commit de cierre).
+3. Consola en la carpeta `LumiKit_Project`: `git status`. **Esperado:** lo mismo que anotaste al empezar.
    Si sale cualquier otro archivo, no lo deshagas: cópialo en el reporte.
 4. Escríbeme "exportado". Reviso el contenido del paquete mientras sigues con el paso 2.
 
