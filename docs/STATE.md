@@ -1,24 +1,24 @@
 # Estado del proyecto
-Actualizado: 2026-11-11 · Sesión 13 (en curso)
+Actualizado: 2026-11-12 · Sesión 13 (en curso)
 
 ## Ahora
 - **MVP 2D entregado** (2026-10-02): build de Windows, `.unitypackage` (LK-27 🟡: falta la prueba de importación) y vídeo (LK-37 ✅, Sesión 13). Tag `mvp-1.0` en `9bc896e`. Fases 0 a 7 cerradas (tags `cp-01` a `cp-06`; LK-20, sin Lumi, pasa a "—"); LK-02 pasa a la fase 8.
 - **Modo sprint cerrado** (Sesión 13, sin decisión nueva): alcance en `docs/archive/MVP_SCOPE_2026-10.md`; lo aparcado y lo de fuera, en el BACKLOG (LK-53 a LK-59). Cómo verificar en Unity: `docs/PASOS_UNITY.md`.
-- **Fase activa: 8** (Post-MVP: validación y pulido). Tarea activa: ninguna. **Siguiente tarea:** LK-27. Rama de trabajo: `develop`, creada desde `main` tras la fusión de la Sesión 13.
+- **Fase activa: 8** (Post-MVP: validación y pulido). Tarea activa: **LK-27 🟡** (exportador `LumiKitExporter`; falta exportar e importar: `docs/PASOS_UNITY.md`). **Siguiente tarea:** LK-58 por el BACKLOG; el usuario quiere luego los menús (sin LK asignada). Rama de trabajo: `develop`, creada desde `main` tras la fusión de la Sesión 13.
 
 ## Últimas 3 sesiones
 | Sesión | Fecha | Tarea | Resultado | Commit |
 |---|---|---|---|---|
 | 11 | 2026-09-25, 29 y 30 | LK-52 y su cierre · modo sprint · Unity MCP, subagentes y hook · shaders del MVP en HLSL (D-010) · plan de LK-23 (D-011) | ✅ LK-52 | 9cfbb49 · 2c5d484 · 3d2f2b8 · fa4af22 · 087251a · 428efc3 · 1a9fca5 · a5ad5f4 · 0e2cd88 · ba847e5 · 64916f4 · 90c2409 |
 | 12 | 2026-09-30, 10-01 y 10-02 | Sprites sin sufijo (D-012), `SH_` · assets del audio y sprites · LK-23 y su cierre · LK-01 y su cierre · alcance recortado · LK-24 y su cierre · LK-14 (D-013) y su cierre · LK-03 y su cierre · LK-13 + LK-17 y su cierre | ✅ LK-23 · ✅ LK-01 · ✅ LK-24 · ✅ LK-14 · ✅ LK-03 · ✅ LK-13 + LK-17 | b4045d2 · ced99b9 · 2a43e80 · 13454a7 · a69d112 · 98ad2a1 · 83ad8a4 · a633f0f · 67564dc · 5dbfa8a · 4219e96 · 0cc38f3 · 952b864 · 96a9f7e · 1f8a619 · dd33d9f · 19d91bc · 6287e99 · bcdb2f8 · 4bb8847 |
-| 13 | 2026-10-28, 29, 11-10 y 11 | Cierre del MVP: render del build y tag `mvp-1.0` · salida del modo sprint (fase 8, LK-53 a LK-59) · `PASOS_UNITY.md` · LK-37 y LK-27 · push · cierre sin commit de tarea · LK-20 a "—" · `_Development/` · criterios de LK-13, LK-14 y LK-24 confirmados · tirón del editor, diagnosticado y cerrado · MCP fijado a `v10.2.0` | ✅ LK-37 · 🟡 LK-27 | 9bc896e · 5e26f88 · f7b3204 · 4e5734a · b3b754c · 968ada4 · 2332d07 · 326e8ff · este commit |
+| 13 | 2026-10-28, 29, 11-10, 11 y 12 | Cierre del MVP: render del build y tag `mvp-1.0` · salida del modo sprint (fase 8, LK-53 a LK-59) · `PASOS_UNITY.md` · LK-37 y LK-27 · push · cierre sin commit de tarea · LK-20 a "—" · `_Development/` · criterios de LK-13, LK-14 y LK-24 confirmados · tirón del editor, diagnosticado y cerrado · MCP fijado a `v10.2.0` y su lock · `verificador` en Sonnet · LK-27: exportador | ✅ LK-37 · 🟡 LK-27 | 9bc896e · 5e26f88 · f7b3204 · 4e5734a · b3b754c · 968ada4 · 2332d07 · 326e8ff · eb9decb · be2a80e · a2bf348 · este commit |
 
 Sesiones 00 a 10 archivadas en `docs/archive/sesiones_2026-Q3.md`. El número de sesión cambia al cerrarla aquí; lo hecho no se renumera (usuario, Sesión 12).
 
 ## Pendiente de verificación en Unity
-Criterios sin confirmar (usuario). Los de LK-27 llegan a `docs/PASOS_UNITY.md` con su tarea:
-- [ ] MCP fijado a `#v10.2.0` (sin tarea LK): al abrir Unity, `Packages/packages-lock.json` sólo cambia en la línea `version` del paquete. Si es así, va en un `chore(tooling)`.
-- [ ] LK-27: el `.unitypackage` exportado el 2026-10-02 se importa en un proyecto URP vacío.
+Criterios sin confirmar (usuario):
+- [ ] LK-27 (spec > Criterios; cómo, en `docs/PASOS_UNITY.md`): el menú exporta `Exports/LumiKit_MVP_v0.1.1.unitypackage` (planeado) sin errores y sin cambios en git salvo el `.meta` nuevo;
+  se importa en un proyecto Universal 2D nuevo sin errores ni rosados; Play del menú a la demo y vuelta. Después, Claude lee el paquete.
 
 ## Entorno confirmado
 - Unity 6000.0.83f1 · URP 17.0.4 · Input System 1.19.0 · uGUI 2.0.0 · 2D Sprite 1.0.0.
@@ -26,6 +26,7 @@ Criterios sin confirmar (usuario). Los de LK-27 llegan a `docs/PASOS_UNITY.md` c
 - Remoto `origin` = https://github.com/PixelAlFuego/LumiKit.git
 - **Push:** sólo al cerrar una tarea en ✅, con su tag `cp-NN-nombre` (usuario, Sesión 11). Fuera de eso, requiere autorización.
 - Unity MCP: `com.coplaydev.unity-mcp` 10.2.0, fijado en el manifest a `#v10.2.0` (commit `30d2207`, Sesión 13), servidor 3.4.7, registrado en local como `UnityMCP` (HTTP, 127.0.0.1:8080). Reglas: CLAUDE.md. El registro stdio `unity-mcp`, que no conectaba, borrado (2026-09-30).
+- Subagentes (`.claude/agents/`): `revisor` con el modelo de la sesión; `verificador` en Sonnet (usuario, `a2bf348`).
 - Ventana MCP for Unity: cerrarla cuando no se use Code (con el servidor apagado congela el editor 0,25 s cada 2 s).
 - Shaders del MVP: HLSL que escribe Claude (D-010). Los Shader Graph, aparcados, los construye el usuario con la especificación de Claude.
 - D-001 confirmado en la práctica: tras salir de Play Mode, `MAT_Debug.mat` sin cambios en `git status` y el Mesh Renderer sin "(Instance)".
@@ -40,7 +41,9 @@ Criterios sin confirmar (usuario). Los de LK-27 llegan a `docs/PASOS_UNITY.md` c
 - **Aviso de rango ancho, al llegar el `EFF_` de LK-02:** el campo del valor (LK-52) muestra 6 caracteres (`-10.00`); con 7 o más, la máscara corta. Que el validador (LK-49) avise cuando el rango de un `Float` los necesite.
 - **El pack no tiene dónde poner un script de editor propio.** `Assets/Editor/` no se exporta (CONVENTIONS) y ningún script bajo
   `Assets/LumiKit/` puede hacer `using UnityEditor`. Sale a la luz con LK-50: su `LumiButtonEditor` funcionará aquí pero el comprador
-  no verá los campos del componente en el Inspector. Segunda herramienta, `FontFeatureCleaner` (LK-22b): D-009 da los `.ttf` al comprador, pero si regenera sin él sus fuentes vuelven a pesar 20 MB o más. Haría falta un tercer asmdef sólo-editor dentro del pack. Se decide en LK-27.
+  no verá los campos del componente en el Inspector. Segunda herramienta, `FontFeatureCleaner` (LK-22b): D-009 da los `.ttf` al comprador, pero si regenera sin él sus fuentes vuelven a pesar 20 MB o más. Haría falta un tercer asmdef sólo-editor dentro del pack. Se decide en LK-58.
+- **El `.unitypackage` v0.1 del 2026-10-02 trae 10 scripts de fuera del pack** (LK-27): los 7 de `Assets/Editor/` sin su asmdef, 2 de `TutorialInfo/` y `EffectDebugTester.cs`.
+  Si se entregó a alguien, lo sustituye v0.1.1. Para LK-26: TMP Essentials, lista del build y capa 6 `Selectable` (spec de LK-27 > Fuera de alcance).
 - **`Assets/_Development/` tras cerrar la Fase 5** (usuario, Sesión 13). No se borra ni se toca ningún asset todavía.
   `EFF_Debug.asset` y `MAT_Debug.mat` **se quedan**: los usa TestBench, y el `_BaseColor` de `EFF_Debug` es el control negativo permanente de LK-49.
   `EffectDebugTester.cs` se retira cuando lo pida el usuario (LK-24 ya confirmada, 2026-11-10): ya no es el único que llama a `SetEffectEnabled` (también `ComparisonToggle`) y al retirarlo se cierra el issue `OnGUI` de la Sesión 02. Exige quitar el componente de `TestBench.unity` en Unity: irá en su propio PASOS_UNITY.
@@ -70,7 +73,7 @@ Criterios sin confirmar (usuario). Los de LK-27 llegan a `docs/PASOS_UNITY.md` c
 - **Comentarios que LK-24 deja obsoletos**, sin tocar (fuera de su alcance): `ParameterPanelUI.cs:104`, `ParameterWidgetBase.cs:87` y la spec de LK-11a (45, 80)
   dicen que LK-24 llamará a `RefreshFromController`; no lo hace (Demo no conoce la UI y no hace falta). `EffectController.cs:369-371`: "ningún shader existe todavía".
 - **`ENUM_OPTION_HEIGHT` (28) y `BUTTON_HEIGHT_COMPACT` (28) son el mismo número del GDD con dos nombres** en `LumiTheme`. No lo unifico sin que me lo pidas. LK-50 no lo hizo: las opciones de enum no son `LumiButton`.
-- **Cerradas:** botón del pie, deuda de LK-22a (LK-51: `SPR_UI_Rect_R6_Outline` y `LumiTheme.Transparent`, vista por el usuario) · tamaño de texto sobre el GDD (Label y Mono a 16 px, GDD 13, a 1920×1080; en `LumiTheme`, D-007 y `ui-style.md`) · shaders del MVP (usuario, Sesión 11: HLSL, D-010 y `shaders.md`; `SH_` en CONVENTIONS, Sesión 12) · diferidos de LK-09 (LK-01, Sesión 12: `SetEffectEnabled` visto por el usuario; centro del trazo `#00E5D4` exacto, medido en `Temp/Captures`) · render del build (Sesión 13: `chore(build)` `9bc896e`, con el tag `mvp-1.0`) · LK-20 a "—" (Sesión 13: falta Lumi, la dibuja el usuario) · LK-13, LK-14 y LK-24, criterios pendientes confirmados (usuario, 2026-11-10: build en el menú y "Salir"; esquina transparente y build a 16:9 y 16:10; tester con su botón y TAB) · materiales de los sprites (LK-01 y LK-03 traen su `MAT_*_Default` en `Assets/LumiKit/Materials/2D/`; LK-02 traerá el suyo) · tirón del editor cada ~2 s (usuario, Sesión 13; ni en el `.exe` ni en el Profiler): la ventana `MCP for Unity` abierta llama cada 2,0 s a `IsLocalHttpServerReachable()`, que espera el connect hasta 250 ms en el hilo principal (`ServerManagementService.cs`, paquete 10.2.0). Con el servidor apagado agota la espera. No afecta al build ni al pack.
+- **Cerradas:** botón del pie, deuda de LK-22a (LK-51: `SPR_UI_Rect_R6_Outline` y `LumiTheme.Transparent`, vista por el usuario) · tamaño de texto sobre el GDD (Label y Mono a 16 px, GDD 13, a 1920×1080; en `LumiTheme`, D-007 y `ui-style.md`) · shaders del MVP (usuario, Sesión 11: HLSL, D-010 y `shaders.md`; `SH_` en CONVENTIONS, Sesión 12) · diferidos de LK-09 (LK-01, Sesión 12: `SetEffectEnabled` visto por el usuario; centro del trazo `#00E5D4` exacto, medido en `Temp/Captures`) · render del build (Sesión 13: `chore(build)` `9bc896e`, con el tag `mvp-1.0`) · LK-20 a "—" (Sesión 13: falta Lumi, la dibuja el usuario) · LK-13, LK-14 y LK-24, criterios pendientes confirmados (usuario, 2026-11-10: build en el menú y "Salir"; esquina transparente y build a 16:9 y 16:10; tester con su botón y TAB) · materiales de los sprites (LK-01 y LK-03 traen su `MAT_*_Default` en `Assets/LumiKit/Materials/2D/`; LK-02 traerá el suyo) · tirón del editor cada ~2 s (usuario, Sesión 13; ni en el `.exe` ni en el Profiler): la ventana `MCP for Unity` abierta llama cada 2,0 s a `IsLocalHttpServerReachable()`, que espera el connect hasta 250 ms en el hilo principal (`ServerManagementService.cs`, paquete 10.2.0). Con el servidor apagado agota la espera. No afecta al build ni al pack. · lock del MCP (`be2a80e`: sólo la línea `version`, `#main` → `#v10.2.0`).
 - **`02_Demo_2D` queda marcada como modificada tras generarla** (LK-14): se guarda con la raíz de `UI_Root` a escala 0 y el lienzo la dimensiona en la siguiente
   actualización del editor. Inofensivo; si la guardas tú, el `.unity` cambia según el tamaño del Game view. Regenerar también cambia el `.unity` (IDs nuevos).
 - **`AudioMixer.FindMatchingGroups`, semántica sin confirmar** (LK-23): no sé si `subPath` compara por prefijo. `UIAudioBuilder` filtra además por nombre exacto del grupo.
@@ -79,7 +82,7 @@ Criterios sin confirmar (usuario). Los de LK-27 llegan a `docs/PASOS_UNITY.md` c
 - Ramas: `main` (entregas y versiones), `sprint/mvp` (Sesión 11, desde el tag `v0.3-pre-mcp`; en `origin` desde la Sesión 12; cerrada) y `develop` (Sesión 13: rama de trabajo, en `origin`). `feature/LK-XX-*` del GDD §4.9, aún no creadas.
 
 ## Handoff
-**Sesión 13:** cierre del MVP, sin código ni assets; siguiente, LK-27. Antes, al abrir Unity: revisar `packages-lock.json` (STATE > Pendiente de verificación). **LK-13 + LK-17 ✅ (Sesión 12).** Nuevos: `Systems/SceneLoader.cs`, `Systems/SceneMenu.cs`, `Assets/Editor/MainMenuSceneBuilder.cs` (genera y guarda `01_MainMenu`, D-013). Orden: `LumiKit/Audio/Añadir sonido de transición (LK-17)`, luego las dos escenas.
+**Sesión 13 (2026-11-12):** LK-27 🟡, nuevo `Assets/Editor/LumiKitExporter.cs` (menú `LumiKit/Exportar paquete (LK-27)`). Falta que el usuario siga `PASOS_UNITY.md`; después Claude lee el paquete con `tar` y se commitea `LumiKitExporter.cs.meta`. **LK-13 + LK-17 ✅ (Sesión 12).** Nuevos: `Systems/SceneLoader.cs`, `Systems/SceneMenu.cs`, `Assets/Editor/MainMenuSceneBuilder.cs` (genera y guarda `01_MainMenu`, D-013). Orden: `LumiKit/Audio/Añadir sonido de transición (LK-17)`, luego las dos escenas.
   Regenerar una fuente: atlas → `Import Font Features` → `FontFeatureCleaner` (spec de LK-22b). Regenerar el panel: STATE > Pendiente de verificación.
 No tocar: `Core/` y `Utils/` (LK-09, LK-49, LK-52), `Demo/` (LK-10, LK-12), `SH_Outline2D.shader` y `SH_Glow2D.shader`, los cuatro widgets, `EffectDebugTester.cs` hasta que el usuario pida retirarlo,
 `ProjectSettings/` (la lista del build la pone el usuario), `Packages/manifest.json`, nada de 3D ni VFX. Las escenas generadas, sólo por sus generadores.

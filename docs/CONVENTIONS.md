@@ -61,4 +61,6 @@ Tag `cp-NN-nombre` tras cada tarea en ✅: procedimiento en `docs/VERIFICATION.m
 
 ## Qué se exporta
 Sólo `Assets/LumiKit/`. Quedan fuera: `Assets/Editor/`, `Assets/_Development/`,
-`Assets/TutorialInfo/`, `Assets/Settings/`. Procedimiento en GDD §4.10 (líneas 1256+).
+`Assets/TutorialInfo/`, `Assets/Settings/`. Procedimiento en GDD §4.10 (líneas 1256+), salvo el paso 5:
+se exporta con `LumiKit > Exportar paquete (LK-27)` (`Assets/Editor/LumiKitExporter.cs`), sin Include dependencies, que mete todos los `.cs` del proyecto.
+Fuera también, dentro de `Assets/LumiKit/`: escenas vacías (lista en el exportador) y carpetas vacías (usuario, LK-27). `Assets/TextMesh Pro/` no viaja: TMP Essentials del comprador.
