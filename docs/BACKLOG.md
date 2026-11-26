@@ -35,7 +35,7 @@ Una tarea por sesión. No adelantar fases. 3D: fase 11. VFX: fuera de la entrega
 | LK-15 | Escena `03_Demo_3D` construida y poblada. Criterio de cierre: activar la pestaña 3D del menú (LK-60); no se detecta sola | Escena | 11 | ⬜ |
 | LK-16 | Escena `04_Demo_VFX` construida y poblada | Escena | — | ⬜ fuera de alcance |
 | LK-17 | Carga asíncrona entre escenas | Sistema | 7 | ✅ |
-| LK-18 | Pantalla de configuración: audio (Música, Efectos y silencio). Calidad y resolución: LK-64; idioma: LK-19 | UI | 9 | ⬜ |
+| LK-18 | Pantalla de configuración: audio (Música, Efectos y silencio). Calidad y resolución: LK-64; idioma: LK-19. Quitar el aviso `Ya existe una instancia de UIAudioManager` en cada cambio de escena; el comprador lo vería como un error. Exige tocar `Singleton.cs` (`Utils/`): autorizado sólo para eso dentro de LK-18 | UI | 9 | ⬜ |
 | LK-19 | Localización ES / EN, con el selector de idioma de Ajustes (sale de LK-18) | Sistema | — | ⬜ |
 | LK-20 | Objetos demo 2D (Lumi, cristal, runa). Cristal y Runa definitivos; falta Lumi, la dibuja el usuario | Arte | — | ⬜ |
 | LK-21 | Objetos demo 3D low-poly en Blender | Arte | 11 | ⬜ |
@@ -45,7 +45,7 @@ Una tarea por sesión. No adelantar fases. 3D: fase 11. VFX: fuera de la entrega
 | LK-24 | Comparación antes / después (TAB) | Sistema | 5 | ✅ |
 | LK-25 | Pantalla de créditos e info del pack | UI | — | ⬜ |
 | LK-26 | Documentación técnica bilingüe | Doc | — | ⬜ |
-| LK-27 | Exportación y validación del `.unitypackage`. Prueba de importación con una exportación nueva al cerrar la fase 9 | Distrib. | 12 | 🟡 |
+| LK-27 | Exportación y validación del `.unitypackage`. Prueba de importación con una exportación nueva al cerrar la fase 9. El nombre del paquete sale de `PlayerSettings.bundleVersion`, no de una constante (se cambia al exportar al cerrar la fase 9) | Distrib. | 12 | 🟡 |
 | LK-28 | Página del producto en itch.io | Distrib. | — | ⬜ |
 | LK-29 | Copiar valores al portapapeles | Deseable | — | ⬜ |
 | LK-30 | Contador de exploración (X / 8) | Deseable | — | ⬜ |

@@ -3,7 +3,7 @@ Sesión 14 · LK-60: capturas a 1920×1080 del menú y de la demo, para la audit
 Este archivo se reemplaza entero en cada tarea que necesite acciones del usuario en el editor de Unity.
 
 ## Antes de empezar
-- **Primero, tu decisión sobre `02_Demo_2D.unity`** (STATE > Dudas: 4 líneas cambiadas, no sólo `UI_Root`). Si me pides restaurarla, ten abierta `01_MainMenu`, no la 02, mientras lo hago.
+- `02_Demo_2D.unity` se captura tal cual (4 líneas que Unity recalcula: STATE > Dudas). La restauro en el paso 4.
 - Proyecto `LumiKit_Project` abierto en Unity 6000.0.83f1 (rama `develop`).
 - **No guardes ninguna escena.** Si Unity pregunta si guardar: **Don't Save**.
 - Consola de Unity: `Window > General > Console`. Anota el texto de cualquier línea roja o amarilla que mencione `LumiKit`.
@@ -27,5 +27,6 @@ Este archivo se reemplaza entero en cada tarea que necesite acciones del usuario
 
 ## Paso 4 — Cierre
 1. Copia las capturas de `Temp/Captures` fuera de `Temp/` antes de cerrar Unity.
-2. Cierra la ventana `MCP for Unity` (con el servidor apagado congela el editor cada 2 s).
-3. Repórtame las líneas rojas o amarillas de la consola, por paso.
+2. Doble clic en `01_MainMenu` (si pregunta por la 02: **Don't Save**). Escríbeme "menú abierto": restauro `02_Demo_2D.unity` con `git restore`.
+3. Cierra la ventana `MCP for Unity` (con el servidor apagado congela el editor cada 2 s).
+4. Repórtame las líneas rojas o amarillas de la consola, por paso.
