@@ -11,7 +11,7 @@ Actualizado: 2026-11-25 · Sesión 14 (en curso)
 |---|---|---|---|---|
 | 12 | 2026-09-30, 10-01 y 10-02 | Sprites sin sufijo (D-012), `SH_` · assets del audio y sprites · LK-23 y su cierre · LK-01 y su cierre · alcance recortado · LK-24 y su cierre · LK-14 (D-013) y su cierre · LK-03 y su cierre · LK-13 + LK-17 y su cierre | ✅ LK-23 · ✅ LK-01 · ✅ LK-24 · ✅ LK-14 · ✅ LK-03 · ✅ LK-13 + LK-17 | b4045d2 · ced99b9 · 2a43e80 · 13454a7 · a69d112 · 98ad2a1 · 83ad8a4 · a633f0f · 67564dc · 5dbfa8a · 4219e96 · 0cc38f3 · 952b864 · 96a9f7e · 1f8a619 · dd33d9f · 19d91bc · 6287e99 · bcdb2f8 · 4bb8847 |
 | 13 | 2026-10-28, 29, 11-10, 11 y 12 | Cierre del MVP: render del build y tag `mvp-1.0` · salida del modo sprint (fase 8, LK-53 a LK-59) · `PASOS_UNITY.md` · LK-37 y LK-27 · push · cierre sin commit de tarea · LK-20 a "—" · `_Development/` · criterios de LK-13, LK-14 y LK-24 confirmados · tirón del editor, diagnosticado y cerrado · MCP fijado a `v10.2.0` y su lock · `verificador` en Sonnet · LK-27: exportador | ✅ LK-37 · 🟡 LK-27 | 9bc896e · 5e26f88 · f7b3204 · 4e5734a · b3b754c · 968ada4 · 2332d07 · 326e8ff · eb9decb · be2a80e · a2bf348 · c67e282 · 65a739a |
-| 14 | 2026-11-19 y 25 | Alcance de CLAUDE.md por fases · hoja de ruta de las fases 9 a 12 (LK-60 a LK-64) · diff de `02_Demo_2D` · LK-60: capturas y spec · push de `develop` · `git restore` de `02_Demo_2D` | 🟠 LK-60 | d69dac0 · aa42a88 · 9400eca · este commit |
+| 14 | 2026-11-19 y 25 | Alcance de CLAUDE.md por fases · hoja de ruta de las fases 9 a 12 (LK-60 a LK-64) · diff de `02_Demo_2D` · LK-60: capturas y spec · push de `develop` · `git restore` de `02_Demo_2D` · regla de push de `chore` | 🟠 LK-60 | d69dac0 · aa42a88 · 9400eca · 5bc06fd · 2012f9a · este commit |
 
 Sesiones 00 a 11 archivadas en `docs/archive/sesiones_2026-Q3.md`. El número de sesión cambia al cerrarla aquí; lo hecho no se renumera (usuario, Sesión 12).
 
@@ -25,7 +25,7 @@ Criterios sin confirmar (usuario):
 - Unity 6000.0.83f1 · URP 17.0.4 · Input System 1.19.0 · uGUI 2.0.0 · 2D Sprite 1.0.0.
 - Active Input Handling = Input System Package (New) (`activeInputHandler: 1`), confirmado por el usuario. Única API y forma de lectura: D-006.
 - Remoto `origin` = https://github.com/PixelAlFuego/LumiKit.git
-- **Push:** sólo al cerrar una tarea en ✅, con su tag `cp-NN-nombre` (usuario, Sesión 11). Fuera de eso, requiere autorización.
+- **Push:** el código, sólo al cerrar una tarea en ✅, con su tag `cp-NN-nombre` (usuario, Sesión 11). Commits sólo `chore(docs)` o `chore(tooling)`: a `develop` al final de cada sesión (CLAUDE.md > Git, Sesión 14). Fuera de eso, requiere autorización.
 - Unity MCP: `com.coplaydev.unity-mcp` 10.2.0, fijado en el manifest a `#v10.2.0` (commit `30d2207`, Sesión 13), servidor 3.4.7, registrado en local como `UnityMCP` (HTTP, 127.0.0.1:8080). Reglas: CLAUDE.md. El registro stdio `unity-mcp`, que no conectaba, borrado (2026-09-30).
 - Subagentes (`.claude/agents/`): `revisor` con el modelo de la sesión; `verificador` en Sonnet (usuario, `a2bf348`).
 - Ventana MCP for Unity: cerrarla cuando no se use Code (con el servidor apagado congela el editor 0,25 s cada 2 s).
