@@ -4,14 +4,14 @@ Actualizado: 2026-11-25 · Sesión 14 (en curso)
 ## Ahora
 - **MVP 2D entregado** (2026-10-02): build de Windows, `.unitypackage` (LK-27 🟡: falta la prueba de importación) y vídeo (LK-37 ✅, Sesión 13). Tag `mvp-1.0` en `9bc896e`. Fases 0 a 7 cerradas (tags `cp-01` a `cp-06`; LK-20, sin Lumi, pasa a "—"); LK-02, en la fase 10.
 - **Modo sprint cerrado** (Sesión 13, sin decisión nueva): alcance en `docs/archive/MVP_SCOPE_2026-10.md`; lo aparcado y lo de fuera, en el BACKLOG (LK-53 a LK-59). Cómo verificar en Unity: `docs/PASOS_UNITY.md`.
-- **Fase activa: 9** (Interfaz final y audio; fases 9 a 12 en el BACKLOG, Sesión 14). Tarea activa: **LK-60 🟠** (spec `docs/specs/LK-60_InterfazFinal.md` (planeado); capturas: `docs/PASOS_UNITY.md`); sale de 🟠 cuando el usuario marque sus casillas. **LK-27 🟡**, en la fase 12. **Siguiente tarea:** LK-18 por el BACKLOG. Rama de trabajo: `develop`, creada desde `main` tras la fusión de la Sesión 13.
+- **Fase activa: 9** (Interfaz final y audio; fases 9 a 12 en el BACKLOG, Sesión 14). Tarea activa: **LK-60 🟠** (spec `docs/specs/LK-60_InterfazFinal.md`, auditoría con 21 filas; capturas hechas); sale de 🟠 cuando el usuario marque sus casillas. **LK-27 🟡**, en la fase 12. **Siguiente tarea:** LK-18 por el BACKLOG. Rama de trabajo: `develop`, creada desde `main` tras la fusión de la Sesión 13.
 
 ## Últimas 3 sesiones
 | Sesión | Fecha | Tarea | Resultado | Commit |
 |---|---|---|---|---|
 | 12 | 2026-09-30, 10-01 y 10-02 | Sprites sin sufijo (D-012), `SH_` · assets del audio y sprites · LK-23 y su cierre · LK-01 y su cierre · alcance recortado · LK-24 y su cierre · LK-14 (D-013) y su cierre · LK-03 y su cierre · LK-13 + LK-17 y su cierre | ✅ LK-23 · ✅ LK-01 · ✅ LK-24 · ✅ LK-14 · ✅ LK-03 · ✅ LK-13 + LK-17 | b4045d2 · ced99b9 · 2a43e80 · 13454a7 · a69d112 · 98ad2a1 · 83ad8a4 · a633f0f · 67564dc · 5dbfa8a · 4219e96 · 0cc38f3 · 952b864 · 96a9f7e · 1f8a619 · dd33d9f · 19d91bc · 6287e99 · bcdb2f8 · 4bb8847 |
 | 13 | 2026-10-28, 29, 11-10, 11 y 12 | Cierre del MVP: render del build y tag `mvp-1.0` · salida del modo sprint (fase 8, LK-53 a LK-59) · `PASOS_UNITY.md` · LK-37 y LK-27 · push · cierre sin commit de tarea · LK-20 a "—" · `_Development/` · criterios de LK-13, LK-14 y LK-24 confirmados · tirón del editor, diagnosticado y cerrado · MCP fijado a `v10.2.0` y su lock · `verificador` en Sonnet · LK-27: exportador | ✅ LK-37 · 🟡 LK-27 | 9bc896e · 5e26f88 · f7b3204 · 4e5734a · b3b754c · 968ada4 · 2332d07 · 326e8ff · eb9decb · be2a80e · a2bf348 · c67e282 · 65a739a |
-| 14 | 2026-11-19 y 25 | Alcance de CLAUDE.md por fases · hoja de ruta de las fases 9 a 12 (LK-60 a LK-64) · diff de `02_Demo_2D` · LK-60: capturas y spec · push de `develop` | 🟠 LK-60 | d69dac0 · aa42a88 · este commit |
+| 14 | 2026-11-19 y 25 | Alcance de CLAUDE.md por fases · hoja de ruta de las fases 9 a 12 (LK-60 a LK-64) · diff de `02_Demo_2D` · LK-60: capturas y spec · push de `develop` · `git restore` de `02_Demo_2D` | 🟠 LK-60 | d69dac0 · aa42a88 · 9400eca · este commit |
 
 Sesiones 00 a 11 archivadas en `docs/archive/sesiones_2026-Q3.md`. El número de sesión cambia al cerrarla aquí; lo hecho no se renumera (usuario, Sesión 12).
 
@@ -19,7 +19,7 @@ Sesiones 00 a 11 archivadas en `docs/archive/sesiones_2026-Q3.md`. El número de
 Criterios sin confirmar (usuario):
 - [ ] LK-27 (spec > Criterios), **con una exportación nueva al cerrar la fase 9** (usuario, Sesión 14): el menú exporta sin errores y sin cambios en git;
   se importa en un proyecto Universal 2D nuevo sin errores ni rosados; Play del menú a la demo y vuelta. Después, Claude lee el paquete. El v0.1.1 del 2026-11-13 no se lee: Dudas > exportador.
-- [ ] LK-60: capturas (`docs/PASOS_UNITY.md`) y casillas ENTRA / FUERA de su spec, que marca el usuario.
+- [ ] LK-60: casillas ENTRA / FUERA de las 21 filas de su spec, que marca el usuario. Capturas hechas (2026-11-25, `docs/PASOS_UNITY.md`).
 
 ## Entorno confirmado
 - Unity 6000.0.83f1 · URP 17.0.4 · Input System 1.19.0 · uGUI 2.0.0 · 2D Sprite 1.0.0.
@@ -83,14 +83,14 @@ Criterios sin confirmar (usuario):
 - **`02_Demo_2D` queda marcada como modificada tras generarla** (LK-14): se guarda con la raíz de `UI_Root` a escala 0 y el lienzo la dimensiona en la siguiente
   actualización del editor. Inofensivo; si la guardas tú, el `.unity` cambia según el tamaño del Game view. Regenerar también cambia el `.unity` (IDs nuevos).
   **2026-11-12:** guardada en disco fuera de Claude, 4 líneas (color y estilo de un texto, `m_SizeDelta` de un `RectTransform` de 100 a 0, canales del `Canvas`). Sin commitear ni deshacer: decide el usuario.
-  **2026-11-25, diff leído:** `ControlsHint` (`m_fontColor32` y `m_TextStyleHashCode`), `MenuButton` (`m_SizeDelta`) y `Canvas` de `UI_Root` (`m_AdditionalShaderChannelsFlag` 0 → 25). Valores que Unity, TMP y el layout recalculan al abrir (usuario, Sesión 14): se captura así; después, `git restore` autorizado una vez, con `01_MainMenu` abierta. Fila en la auditoría de LK-60: el generador debe escribirlos (01 y 02).
+  **2026-11-25, diff leído:** `ControlsHint` (`m_fontColor32` y `m_TextStyleHashCode`), `MenuButton` (`m_SizeDelta`) y `Canvas` de `UI_Root` (`m_AdditionalShaderChannelsFlag` 0 → 25). Valores que Unity, TMP y el layout recalculan al abrir (usuario, Sesión 14): capturada así y restaurada con `git restore` (2026-11-25, `01_MainMenu` abierta, autorización de una vez ya usada). Que el generador los escriba: fila 17 de la spec de LK-60.
 - **`AudioMixer.FindMatchingGroups`, semántica sin confirmar** (LK-23): no sé si `subPath` compara por prefijo. `UIAudioBuilder` filtra además por nombre exacto del grupo.
 - **Bloqueo por acción:** cerrado (2026-09-30). Hook PreToolUse `.claude/hooks/unity-mcp-guard.js`: menús sólo `LumiKit/`, `manage_scene` sin guardar/crear/borrar, `manage_editor` sólo Play, Pausa, Stop y consultas.
   **Límite aceptado para el MVP** (usuario, Sesión 12): si falta Node, el hook da error y deja pasar la llamada.
 - Ramas: `main` (entregas y versiones), `sprint/mvp` (Sesión 11, desde el tag `v0.3-pre-mcp`; en `origin` desde la Sesión 12; cerrada) y `develop` (Sesión 13: rama de trabajo, en `origin`). `feature/LK-XX-*` del GDD §4.9, aún no creadas.
 
 ## Handoff
-**Sesión 14 (2026-11-25):** fase 9 activa. LK-60 🟠: faltan las capturas de `PASOS_UNITY.md`, el `git restore` de `02_Demo_2D.unity` (Dudas) y la spec; luego las casillas del usuario.
+**Sesión 14 (2026-11-25):** fase 9 activa. LK-60 🟠: spec con la auditoría y capturas hechas; faltan las casillas del usuario. Después, Claude pasa cada ENTRA al BACKLOG (spec > Criterios).
   LK-27 🟡: `Assets/Editor/LumiKitExporter.cs` (menú `LumiKit/Exportar paquete (LK-27)`); la importación, con una exportación nueva al cerrar la fase 9; después Claude lee el paquete con `tar`. **LK-13 + LK-17 ✅ (Sesión 12).** Nuevos: `Systems/SceneLoader.cs`, `Systems/SceneMenu.cs`, `Assets/Editor/MainMenuSceneBuilder.cs` (genera y guarda `01_MainMenu`, D-013). Orden: `LumiKit/Audio/Añadir sonido de transición (LK-17)`, luego las dos escenas.
   Regenerar una fuente: atlas → `Import Font Features` → `FontFeatureCleaner` (spec de LK-22b). Regenerar el panel: STATE > Pendiente de verificación.
 No tocar: `Core/` y `Utils/` (LK-09, LK-49, LK-52; salvo `Singleton.cs` en LK-18), `Demo/` (LK-10, LK-12), `SH_Outline2D.shader` y `SH_Glow2D.shader`, los cuatro widgets, `EffectDebugTester.cs` hasta que el usuario pida retirarlo,
