@@ -69,5 +69,5 @@ bajo `Assets/LumiKit/`. Nada fuera de esa carpeta se exporta.
 - Dependencias: UI → Demo → Core. Core NUNCA conoce la UI.
 
 ## Alcance actual
-MVP 2D únicamente. No trabajes en shaders 3D ni VFX aunque el GDD los describa.
+La fase activa del BACKLOG. 3D sólo desde la fase 11. VFX, fuera de la entrega.
 Modo sprint cerrado en la Sesión 13: detalle en STATE > Ahora.
