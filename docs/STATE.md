@@ -1,25 +1,26 @@
 # Estado del proyecto
-Actualizado: 2026-11-25 · Sesión 14 (en curso)
+Actualizado: 2026-11-26 · Sesión 15 (en curso)
 
 ## Ahora
-- **MVP 2D entregado** (2026-10-02): build de Windows, `.unitypackage` (LK-27 🟡: falta la prueba de importación) y vídeo (LK-37 ✅, Sesión 13). Tag `mvp-1.0` en `9bc896e`. Fases 0 a 7 cerradas (tags `cp-01` a `cp-06`; LK-20, sin Lumi, pasa a "—"); LK-02, en la fase 10.
+- **MVP 2D entregado** (2026-10-02): build de Windows, `.unitypackage` (LK-27 🟡: falta la prueba de importación) y vídeo (LK-37 ✅, Sesión 13). Tag `mvp-1.0` en `9bc896e`. Fases 0 a 7 cerradas (tags `cp-01` a `cp-06`; LK-20, sin Lumi, pasa a "—"); LK-02, en la fase 9.
 - **Modo sprint cerrado** (Sesión 13, sin decisión nueva): alcance en `docs/archive/MVP_SCOPE_2026-10.md`; lo aparcado y lo de fuera, en el BACKLOG (LK-53 a LK-59). Cómo verificar en Unity: `docs/PASOS_UNITY.md`.
-- **Fase activa: 9** (Interfaz final y audio; fases 9 a 12 en el BACKLOG, Sesión 14). Tarea activa: **LK-60 🟠** (spec `docs/specs/LK-60_InterfazFinal.md`, auditoría con 21 filas; capturas hechas); sale de 🟠 cuando el usuario marque sus casillas. **LK-27 🟡**, en la fase 12. **Siguiente tarea:** LK-18 por el BACKLOG. Rama de trabajo: `develop`, creada desde `main` tras la fusión de la Sesión 13.
+- **Modo entrega** (usuario, Sesión 15): congelación el sábado 2026-11-28 a las 14:00; lo que no esté en ✅ se queda fuera. Si una tarea pasa del doble de su tiempo máximo (BACKLOG > fase 9), Claude para y avisa.
+- **Fase activa: 9** (Entrega SENA 2026-11-28; orden y tiempos en el BACKLOG, Sesión 15). **LK-60 🟡** (casillas marcadas por el usuario, 2026-11-26). Tarea activa: **LK-18**, plan pendiente de aprobación. **LK-27 🟡**, último paso de la fase 9, tras la congelación. Rama de trabajo: `develop`, creada desde `main` tras la fusión de la Sesión 13.
 
 ## Últimas 3 sesiones
 | Sesión | Fecha | Tarea | Resultado | Commit |
 |---|---|---|---|---|
-| 12 | 2026-09-30, 10-01 y 10-02 | Sprites sin sufijo (D-012), `SH_` · assets del audio y sprites · LK-23 y su cierre · LK-01 y su cierre · alcance recortado · LK-24 y su cierre · LK-14 (D-013) y su cierre · LK-03 y su cierre · LK-13 + LK-17 y su cierre | ✅ LK-23 · ✅ LK-01 · ✅ LK-24 · ✅ LK-14 · ✅ LK-03 · ✅ LK-13 + LK-17 | b4045d2 · ced99b9 · 2a43e80 · 13454a7 · a69d112 · 98ad2a1 · 83ad8a4 · a633f0f · 67564dc · 5dbfa8a · 4219e96 · 0cc38f3 · 952b864 · 96a9f7e · 1f8a619 · dd33d9f · 19d91bc · 6287e99 · bcdb2f8 · 4bb8847 |
 | 13 | 2026-10-28, 29, 11-10, 11 y 12 | Cierre del MVP: render del build y tag `mvp-1.0` · salida del modo sprint (fase 8, LK-53 a LK-59) · `PASOS_UNITY.md` · LK-37 y LK-27 · push · cierre sin commit de tarea · LK-20 a "—" · `_Development/` · criterios de LK-13, LK-14 y LK-24 confirmados · tirón del editor, diagnosticado y cerrado · MCP fijado a `v10.2.0` y su lock · `verificador` en Sonnet · LK-27: exportador | ✅ LK-37 · 🟡 LK-27 | 9bc896e · 5e26f88 · f7b3204 · 4e5734a · b3b754c · 968ada4 · 2332d07 · 326e8ff · eb9decb · be2a80e · a2bf348 · c67e282 · 65a739a |
-| 14 | 2026-11-19 y 25 | Alcance de CLAUDE.md por fases · hoja de ruta de las fases 9 a 12 (LK-60 a LK-64) · diff de `02_Demo_2D` · LK-60: capturas y spec · push de `develop` · `git restore` de `02_Demo_2D` · regla de push de `chore` | 🟠 LK-60 | d69dac0 · aa42a88 · 9400eca · 5bc06fd · 2012f9a · este commit |
+| 14 | 2026-11-19 y 25 | Alcance de CLAUDE.md por fases · hoja de ruta de las fases 9 a 12 (LK-60 a LK-64) · diff de `02_Demo_2D` · LK-60: capturas y spec · push de `develop` · `git restore` de `02_Demo_2D` · regla de push de `chore` | 🟠 LK-60 | d69dac0 · aa42a88 · 9400eca · 5bc06fd · 2012f9a · 3b7fc5b |
+| 15 | 2026-11-26 | MCP reconectado · modo entrega: la fase 9 pasa a Entrega SENA 2026-11-28 (LK-65 a LK-67; fases 10 a 12 a la 9 o a v1.1) · LK-60: casillas · plan de LK-18 | 🟡 LK-60 | este commit |
 
-Sesiones 00 a 11 archivadas en `docs/archive/sesiones_2026-Q3.md`. El número de sesión cambia al cerrarla aquí; lo hecho no se renumera (usuario, Sesión 12).
+Sesiones 00 a 12 archivadas en `docs/archive/sesiones_2026-Q3.md`. El número de sesión cambia al cerrarla aquí; lo hecho no se renumera (usuario, Sesión 12).
 
 ## Pendiente de verificación en Unity
 Criterios sin confirmar (usuario):
 - [ ] LK-27 (spec > Criterios), **con una exportación nueva al cerrar la fase 9** (usuario, Sesión 14): el menú exporta sin errores y sin cambios en git;
   se importa en un proyecto Universal 2D nuevo sin errores ni rosados; Play del menú a la demo y vuelta. Después, Claude lee el paquete. El v0.1.1 del 2026-11-13 no se lee: Dudas > exportador.
-- [ ] LK-60: casillas ENTRA / FUERA de las 21 filas de su spec, que marca el usuario. Capturas hechas (2026-11-25, `docs/PASOS_UNITY.md`).
+- [ ] LK-60: cada ENTRA de las 23 filas de su spec, en el BACKLOG (spec > Criterios). Casillas marcadas por el usuario (2026-11-26). Se cierra con "verificado LK-60".
 
 ## Entorno confirmado
 - Unity 6000.0.83f1 · URP 17.0.4 · Input System 1.19.0 · uGUI 2.0.0 · 2D Sprite 1.0.0.
@@ -34,22 +35,22 @@ Criterios sin confirmar (usuario):
 
 ## Dudas abiertas y bloqueos
 - **LK-13 + LK-17, sin certeza:** `Application.CanStreamedLevelBeLoaded` (existe en 6000.0, sin ver si está obsoleto) y `characterSpacing` de TMP en centésimas de em.
-- **LK-03, limitación conocida** (usuario, 2026-10-02): a intensidad alta el halo muestra capas (cebolla, 4 anillos de muestras). Máximo del `EFF` a 2, medido en una simulación en CPU (capas tenues desde 2, claras desde 2,5), no en Unity; **a 2 siguen** (usuario, cierre de LK-13). Arreglo: LK-53 (fase 10).
+- **LK-03, limitación conocida** (usuario, 2026-10-02): a intensidad alta el halo muestra capas (cebolla, 4 anillos de muestras). Máximo del `EFF` a 2, medido en una simulación en CPU (capas tenues desde 2, claras desde 2,5), no en Unity; **a 2 siguen** (usuario, cierre de LK-13). Arreglo: LK-53 (v1.1).
 - **Audio (LK-23).** Por LFS: `Audio/SFX/` con los cinco `SFX_UI_*`, recortados por el usuario (Sesión 12), y `Audio/Music/MUS_Ambient_Loop.mp3`.
   **`SFX_UI_Error` y `SFX_UI_Transition` no entran en LK-23**: el primero espera avisos en pantalla y el segundo el cambio de escena de LK-17. Música en MP3 (usuario, Sesión 09): de WAV (64 MB) a MP3 (4 MB), Streaming, Vorbis al 70 %, sin preload; en WAV no bajaba de 5 MB y recortar
-  el bucle lo rompía. `*.mp3` por LFS; nada referenciaba el `.wav`. Hueco en el bucle → el usuario la pasa a OGG. `MUS_` en CONVENTIONS (Sesión 12). Mixer del usuario (D-011): `Assets/LumiKit/Audio/Mixers/AMX_LumiKit.mixer`, grupos UI (−6 dB) y Music. Hover: al usuario le suena algo raro; probablemente no se cambia (Sesión 12).
+  el bucle lo rompía. `*.mp3` por LFS; nada referenciaba el `.wav`. Hueco en el bucle → el usuario la pasa a OGG. `MUS_` en CONVENTIONS (Sesión 12). Mixer del usuario (D-011): `Assets/LumiKit/Audio/Mixers/AMX_LumiKit.mixer`, grupos UI (−6 dB) y Music. Hover: se quita en LK-18 (fila 20 de LK-60, GDD línea 229).
 - **`LumiButton` pinta `Selected` como reposo** (usuario, Sesión 10; con el cursor encima, como hover): así un usuario de teclado o mando no ve qué botón tiene el foco. Mismo coste en el campo del slider (LK-52), que suelta la selección al terminar de editar. El GDD no define ese estado. Se decide antes de publicar.
-- **Aviso de rango ancho, al llegar el `EFF_` de LK-02:** el campo del valor (LK-52) muestra 6 caracteres (`-10.00`); con 7 o más, la máscara corta. Que el validador (LK-49) avise cuando el rango de un `Float` los necesite.
+- **Aviso de rango ancho, al llegar el `EFF_` de LK-02:** el campo del valor (LK-52) muestra 6 caracteres (`-10.00`); con 7 o más, la máscara corta. Que el validador (LK-49) avise cuando el rango de un `Float` los necesite: fila 21 de LK-60, FUERA.
 - **El pack no tiene dónde poner un script de editor propio.** `Assets/Editor/` no se exporta (CONVENTIONS) y ningún script bajo
   `Assets/LumiKit/` puede hacer `using UnityEditor`. Sale a la luz con LK-50: su `LumiButtonEditor` funcionará aquí pero el comprador
-  no verá los campos del componente en el Inspector. Segunda herramienta, `FontFeatureCleaner` (LK-22b): D-009 da los `.ttf` al comprador, pero si regenera sin él sus fuentes vuelven a pesar 20 MB o más. Haría falta un tercer asmdef sólo-editor dentro del pack. Se decide en LK-58.
+  no verá los campos del componente en el Inspector. Segunda herramienta, `FontFeatureCleaner` (LK-22b): D-009 da los `.ttf` al comprador, pero si regenera sin él sus fuentes vuelven a pesar 20 MB o más. Haría falta un tercer asmdef sólo-editor dentro del pack. Se decide en LK-58 (v1.1).
 - **El `.unitypackage` v0.1 del 2026-10-02 trae 10 scripts de fuera del pack** (LK-27): los 7 de `Assets/Editor/` sin su asmdef, 2 de `TutorialInfo/` y `EffectDebugTester.cs`.
   Si se entregó a alguien, lo sustituye v0.1.1. Para LK-26: TMP Essentials, lista del build y capa 6 `Selectable` (spec de LK-27 > Fuera de alcance).
 - **El exportador no sobrescribe** (`Assets/Editor/LumiKitExporter.cs:57`; nombre fijo `LumiKit_MVP_v0.1.1`): `Exports/LumiKit_MVP_v0.1.1.unitypackage` existe (2026-11-13) y no se lee (usuario, Sesión 14).
   La exportación nueva de LK-27 abortaría mientras siga ahí. Al cerrar la fase 9, el nombre sale de `PlayerSettings.bundleVersion` (hoy `0.1.0` en `ProjectSettings.asset`), no de la constante (usuario, Sesión 14; BACKLOG > LK-27).
 - **Aviso amarillo en cada cambio de escena:** `[LumiKit] Ya existe una instancia de UIAudioManager. Se destruye la duplicada en 'PRF_UIAudioManager'.` (`Assets/LumiKit/Runtime/Scripts/Utils/Singleton.cs:26`; confirmado por el usuario).
   Es el diseño de LK-23: `MainMenuSceneBuilder` y `DemoSceneBuilder` ponen `PRF_UIAudioManager` en su escena y la base destruye el duplicado. Se quita en LK-18 (usuario, Sesión 14): único cambio autorizado en `Singleton.cs`.
-- **LK-02, spec frente a D-010** (para el inicio de la fase 10): su línea 24 usa el subgrafo `SUB_NoiseSampler` (GDD línea 828); con D-010 el shader es HLSL. En lo demás gana la spec: una textura de ruido fija, sin control en el panel (usuario, Sesión 14). La spec no se toca antes.
+- **LK-02, spec frente a D-010** (al llegar LK-02, paso 3 de la fase 9; notas en el BACKLOG): su línea 24 usa el subgrafo `SUB_NoiseSampler` (GDD línea 828); con D-010 el shader es HLSL. En lo demás gana la spec: una textura de ruido fija, sin control en el panel (usuario, Sesión 14). La spec no se toca antes.
 - **`Assets/_Development/` tras cerrar la Fase 5** (usuario, Sesión 13). No se borra ni se toca ningún asset todavía.
   `EFF_Debug.asset` y `MAT_Debug.mat` **se quedan**: los usa TestBench, y el `_BaseColor` de `EFF_Debug` es el control negativo permanente de LK-49.
   `EffectDebugTester.cs` se retira cuando lo pida el usuario (LK-24 ya confirmada, 2026-11-10): ya no es el único que llama a `SetEffectEnabled` (también `ComparisonToggle`) y al retirarlo se cierra el issue `OnGUI` de la Sesión 02. Exige quitar el componente de `TestBench.unity` en Unity: irá en su propio PASOS_UNITY.
@@ -65,7 +66,7 @@ Criterios sin confirmar (usuario):
 - **`MAT_Debug.mat` usa `Universal Render Pipeline/Unlit`** (usuario, Sesión 06; en disco, GUID `650dd952…`): sin iluminación, lo acordado en LK-09 para poder cerrar el criterio de Linear.
 - **Los topes no se suben** (usuario, Sesión 05): al llegar al tope se condensa (Sesión 07: `ui-style.md`, D-001 a D-003, por D-009).
 - `SPR_Crystal.png` y `SPR_RuneCoin.png` **definitivos** (LK-20, D-012): en `Assets/LumiKit/Sprites/`, 1024×1024, PPU 512, sin sufijo.
-  Movidos por el usuario desde `_Development/` (mismo GUID). Siguen de marcadores en TestBench. `SPR_Lumi` entra si llega, sin bloquear LK-14.
+  Movidos por el usuario desde `_Development/` (mismo GUID). Siguen de marcadores en TestBench. `SPR_Lumi.png`, importado por el usuario (2026-11-26) y sin commitear: su `.meta` difiere del de `SPR_Crystal` en `textureCompression` (1 frente a 0). Objeto demo de LK-02.
   Full Rect por LK-01 (`83ad8a4`). El PPU a 256 fue por un collider viejo, no por diseño: vuelve a 512 y D-012 se mantiene (usuario, Sesión 12).
 - **Nombres y posiciones de TestBench:** la spec de LK-12 escribió `Marker_Crystal` en (-3,0,0) y `Marker_RuneCoin` en (3,0,0). El estado
   real, confirmado en la Sesión 03, es `SPR_Crystal` en (3,0,0) y `SPR_RuneCoin` en (-3,0,0). LK-10 usa los nombres reales; LK-12 no se toca.
@@ -83,15 +84,15 @@ Criterios sin confirmar (usuario):
 - **`02_Demo_2D` queda marcada como modificada tras generarla** (LK-14): se guarda con la raíz de `UI_Root` a escala 0 y el lienzo la dimensiona en la siguiente
   actualización del editor. Inofensivo; si la guardas tú, el `.unity` cambia según el tamaño del Game view. Regenerar también cambia el `.unity` (IDs nuevos).
   **2026-11-12:** guardada en disco fuera de Claude, 4 líneas (color y estilo de un texto, `m_SizeDelta` de un `RectTransform` de 100 a 0, canales del `Canvas`). Sin commitear ni deshacer: decide el usuario.
-  **2026-11-25, diff leído:** `ControlsHint` (`m_fontColor32` y `m_TextStyleHashCode`), `MenuButton` (`m_SizeDelta`) y `Canvas` de `UI_Root` (`m_AdditionalShaderChannelsFlag` 0 → 25). Valores que Unity, TMP y el layout recalculan al abrir (usuario, Sesión 14): capturada así y restaurada con `git restore` (2026-11-25, `01_MainMenu` abierta, autorización de una vez ya usada). Que el generador los escriba: fila 17 de la spec de LK-60.
+  **2026-11-25, diff leído:** `ControlsHint` (`m_fontColor32` y `m_TextStyleHashCode`), `MenuButton` (`m_SizeDelta`) y `Canvas` de `UI_Root` (`m_AdditionalShaderChannelsFlag` 0 → 25). Valores que Unity, TMP y el layout recalculan al abrir (usuario, Sesión 14): capturada así y restaurada con `git restore` (2026-11-25, `01_MainMenu` abierta, autorización de una vez ya usada). Que el generador los escriba (fila 17 de LK-60): FUERA (usuario, 2026-11-26).
 - **`AudioMixer.FindMatchingGroups`, semántica sin confirmar** (LK-23): no sé si `subPath` compara por prefijo. `UIAudioBuilder` filtra además por nombre exacto del grupo.
 - **Bloqueo por acción:** cerrado (2026-09-30). Hook PreToolUse `.claude/hooks/unity-mcp-guard.js`: menús sólo `LumiKit/`, `manage_scene` sin guardar/crear/borrar, `manage_editor` sólo Play, Pausa, Stop y consultas.
   **Límite aceptado para el MVP** (usuario, Sesión 12): si falta Node, el hook da error y deja pasar la llamada.
 - Ramas: `main` (entregas y versiones), `sprint/mvp` (Sesión 11, desde el tag `v0.3-pre-mcp`; en `origin` desde la Sesión 12; cerrada) y `develop` (Sesión 13: rama de trabajo, en `origin`). `feature/LK-XX-*` del GDD §4.9, aún no creadas.
 
 ## Handoff
-**Sesión 14 (2026-11-25):** fase 9 activa. LK-60 🟠: spec con la auditoría y capturas hechas; faltan las casillas del usuario. Después, Claude pasa cada ENTRA al BACKLOG (spec > Criterios).
+**Sesión 15 (2026-11-26):** modo entrega, fase 9. LK-60 🟡: casillas y BACKLOG hechos; falta "verificado LK-60". LK-18: plan mostrado, sin código; tras aprobarlo, spec y `PASOS_UNITY.md` (el usuario expone los parámetros del mixer).
   LK-27 🟡: `Assets/Editor/LumiKitExporter.cs` (menú `LumiKit/Exportar paquete (LK-27)`); la importación, con una exportación nueva al cerrar la fase 9; después Claude lee el paquete con `tar`. **LK-13 + LK-17 ✅ (Sesión 12).** Nuevos: `Systems/SceneLoader.cs`, `Systems/SceneMenu.cs`, `Assets/Editor/MainMenuSceneBuilder.cs` (genera y guarda `01_MainMenu`, D-013). Orden: `LumiKit/Audio/Añadir sonido de transición (LK-17)`, luego las dos escenas.
   Regenerar una fuente: atlas → `Import Font Features` → `FontFeatureCleaner` (spec de LK-22b). Regenerar el panel: STATE > Pendiente de verificación.
 No tocar: `Core/` y `Utils/` (LK-09, LK-49, LK-52; salvo `Singleton.cs` en LK-18), `Demo/` (LK-10, LK-12), `SH_Outline2D.shader` y `SH_Glow2D.shader`, los cuatro widgets, `EffectDebugTester.cs` hasta que el usuario pida retirarlo,
-`ProjectSettings/` (la lista del build la pone el usuario), `Packages/manifest.json`, nada de 3D antes de la fase 11 ni de VFX. Las escenas generadas, sólo por sus generadores.
+`ProjectSettings/` (la lista del build la pone el usuario), `Packages/manifest.json`, nada de 3D ni de VFX en esta entrega. Las escenas generadas, sólo por sus generadores.
