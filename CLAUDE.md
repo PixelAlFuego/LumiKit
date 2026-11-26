@@ -42,6 +42,8 @@ bajo `Assets/LumiKit/`. Nada fuera de esa carpeta se exporta.
   `Packages/manifest.json`. Escenas y prefabs se construyen con scripts de editor.
 - Git prohibido: `reset --hard`, `checkout -- .`, `clean -fd`, `push --force`, `rebase`.
   Permitido: `status`, `diff`, `log`, `add`, `commit`. `tag` y `push` con tags, sólo al cerrar una tarea en ✅.
+  Los commits que sólo sean `chore(docs)` o `chore(tooling)` se suben a `develop` al final de cada sesión, aunque la
+  tarea siga abierta. El código sigue subiendo sólo al cerrar en ✅.
 
 ## Honestidad — anti-alucinación
 - No puedes ejecutar Unity ni compilar. Nunca escribas "funciona", "probado" o
