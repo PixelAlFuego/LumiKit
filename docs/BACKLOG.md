@@ -33,7 +33,7 @@ Una tarea por sesión. No adelantar fases. 3D: post-entrega (v1.1). VFX: fuera d
 | LK-15 | Escena `03_Demo_3D` construida y poblada | Escena | v1.1 | ⬜ |
 | LK-16 | Escena `04_Demo_VFX` construida y poblada | Escena | — | ⬜ fuera de alcance |
 | LK-17 | Carga asíncrona entre escenas | Sistema | 7 | ✅ |
-| LK-18 | Pantalla de configuración: audio (Música, Efectos y silencio), desde el menú (fila 5 de LK-60). Quitar el sonido de hover (fila 20). Calidad y resolución: LK-64; idioma: LK-19. Quitar el aviso `Ya existe una instancia de UIAudioManager` en cada cambio de escena; el comprador lo vería como un error. Exige tocar `Singleton.cs` (`Utils/`): autorizado sólo para eso dentro de LK-18 | UI | 9 | ⬜ |
+| LK-18 | Pantalla de configuración: audio (Música, Efectos y silencio), desde el menú (fila 5 de LK-60). Quitar el sonido de hover (fila 20). Calidad y resolución: LK-64; idioma: LK-19. Quitar el aviso `Ya existe una instancia de UIAudioManager` en cada cambio de escena; el comprador lo vería como un error. Exige tocar `Singleton.cs` (`Utils/`): autorizado sólo para eso dentro de LK-18 | UI | 9 | 🟡 |
 | LK-19 | Localización ES / EN, con el selector de idioma de Ajustes (sale de LK-18) | Sistema | — | ⬜ |
 | LK-20 | Objetos demo 2D (Lumi, cristal, runa). Cristal y Runa definitivos; falta Lumi, la dibuja el usuario | Arte | — | ⬜ |
 | LK-21 | Objetos demo 3D low-poly en Blender | Arte | v1.1 | ⬜ |

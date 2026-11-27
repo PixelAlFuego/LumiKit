@@ -5,7 +5,7 @@ using UnityEngine.UI;
 namespace LumiKit.Systems
 {
     /// <summary>
-    /// Hover y Click de un control de interfaz (LK-23). Va en el mismo GameObject que el
+    /// Click de un control de interfaz (LK-23), y Hover si se activa (LK-18). Va en el mismo GameObject que el
     /// Selectable: ExecuteEvents entrega el evento a todos los componentes del objeto, así que
     /// suena sin tocar el Button, el Toggle ni el widget.
     /// </summary>
@@ -17,8 +17,13 @@ namespace LumiKit.Systems
     [DisallowMultipleComponent]
     public class UISoundTrigger : MonoBehaviour, IPointerEnterHandler, IPointerClickHandler, ISubmitHandler
     {
-        [Tooltip("Si suena Click al pulsar con el botón izquierdo o con Submit. Hover suena siempre.")]
+        [Tooltip("Si suena Click al pulsar con el botón izquierdo o con Submit.")]
         [SerializeField] private bool _playClick = true;
+
+        // LK-18: apagado por defecto. El GDD (línea 229) pide sonido sólo en selección, copia y reset.
+        // Los prefabs generados antes no guardan el campo, así que callan sin regenerarlos.
+        [Tooltip("Si suena Hover al pasar el puntero por encima.")]
+        [SerializeField] private bool _playHover;
 
         private Selectable _selectable;
 
@@ -34,7 +39,7 @@ namespace LumiKit.Systems
         public void OnPointerEnter(PointerEventData eventData)
         {
             // Arrastrar el canal R por encima de G y B no suena.
-            if (eventData.dragging)
+            if (!_playHover || eventData.dragging)
             {
                 return;
             }

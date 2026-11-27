@@ -31,6 +31,8 @@ namespace LumiKit.Editor
         private const string DEMO_SCENE_PATH = "Assets/LumiKit/Scenes/02_Demo_2D.unity";
         private const string DEMO_SCENE_NAME = "02_Demo_2D";
         private const string AUDIO_PREFAB_PATH = "Assets/LumiKit/Prefabs/Systems/PRF_UIAudioManager.prefab";
+        // LK-18: lo genera ParameterPanelBuilder (LumiKit/UI/Generar panel de Ajustes).
+        private const string SETTINGS_PREFAB_PATH = "Assets/LumiKit/Prefabs/UI/PRF_SettingsPanel.prefab";
 
         // Familias de ui-style.md > Tipografía. Display es Bold en el GDD; el pack sólo trae Medium.
         private const string FONT_DISPLAY_PATH = "Assets/LumiKit/Fonts/SpaceGrotesk-Medium SDF.asset";
@@ -72,6 +74,8 @@ namespace LumiKit.Editor
         private static readonly EntrySpec[] MainEntries =
         {
             new EntrySpec("Demo 2D", LumiButtonStyle.Primary, MenuAction.LoadScene, DEMO_SCENE_NAME),
+            // LK-18: el panel lo enlaza MountSettingsPanel; un static no guarda objetos de la escena.
+            new EntrySpec("Ajustes", LumiButtonStyle.Secondary, MenuAction.OpenPanel, string.Empty),
             new EntrySpec("Salir", LumiButtonStyle.Secondary, MenuAction.Quit, string.Empty)
         };
 
@@ -89,6 +93,7 @@ namespace LumiKit.Editor
             List<string> missing = new List<string>();
             AddIfMissing(missing, AssetDatabase.LoadAssetAtPath<SceneAsset>(SCENE_PATH), SCENE_PATH);
             AddIfMissing(missing, AssetDatabase.LoadAssetAtPath<GameObject>(AUDIO_PREFAB_PATH), AUDIO_PREFAB_PATH);
+            AddIfMissing(missing, AssetDatabase.LoadAssetAtPath<GameObject>(SETTINGS_PREFAB_PATH), SETTINGS_PREFAB_PATH);
             AddIfMissing(missing, AssetDatabase.LoadAssetAtPath<TMP_FontAsset>(FONT_DISPLAY_PATH), FONT_DISPLAY_PATH);
             AddIfMissing(missing, AssetDatabase.LoadAssetAtPath<TMP_FontAsset>(FONT_LABEL_PATH), FONT_LABEL_PATH);
             AddIfMissing(missing, AssetDatabase.LoadAssetAtPath<TMP_FontAsset>(FONT_CAPTION_PATH), FONT_CAPTION_PATH);
@@ -110,6 +115,7 @@ namespace LumiKit.Editor
             BuildEventSystem();
             BuildMenuColumn(canvas.transform);
             BuildVersion(canvas.transform);
+            MountSettingsPanel(canvas.transform);
 
             // En la raíz: DontDestroyOnLoad no funciona en un hijo. Sin ObjectSelector en el menú,
             // UIAudioBuilder.MountInScene no sirve aquí.
@@ -340,6 +346,63 @@ namespace LumiKit.Editor
             fitter.verticalFit = ContentSizeFitter.FitMode.PreferredSize;
         }
 
+        /// <summary>
+        /// PRF_SettingsPanel (LK-18), cerrado y último hijo del lienzo para quedar encima de todo, y
+        /// enlazado como objeto de cada entrada OpenPanel, buscada por su acción y no por índice.
+        /// </summary>
+        private static void MountSettingsPanel(Transform canvas)
+        {
+            GameObject prefab = AssetDatabase.LoadAssetAtPath<GameObject>(SETTINGS_PREFAB_PATH);
+            GameObject panel = (GameObject)PrefabUtility.InstantiatePrefab(prefab, canvas);
+            panel.transform.SetAsLastSibling();
+            panel.SetActive(false);
+
+            // Sin SceneMenu no hay a quién enlazarlo: CheckBuilt lo informa y no se guarda.
+            SceneMenu menu = canvas.GetComponentInChildren<SceneMenu>(true);
+            if (menu == null)
+            {
+                return;
+            }
+
+            SerializedObject serialized = new SerializedObject(menu);
+            SerializedProperty list = serialized.FindProperty("_entries");
+            for (int i = 0; i < list.arraySize; i++)
+            {
+                SerializedProperty element = list.GetArrayElementAtIndex(i);
+                if (element.FindPropertyRelative("_action").enumValueIndex == (int)MenuAction.OpenPanel)
+                {
+                    element.FindPropertyRelative("_target").objectReferenceValue = panel;
+                }
+            }
+
+            serialized.ApplyModifiedPropertiesWithoutUndo();
+        }
+
+        /// <summary>Hay al menos una entrada OpenPanel y todas apuntan a un AudioSettingsPanel.</summary>
+        private static bool HasSettingsTarget(SceneMenu menu)
+        {
+            SerializedProperty list = new SerializedObject(menu).FindProperty("_entries");
+            bool found = false;
+            for (int i = 0; i < list.arraySize; i++)
+            {
+                SerializedProperty element = list.GetArrayElementAtIndex(i);
+                if (element.FindPropertyRelative("_action").enumValueIndex != (int)MenuAction.OpenPanel)
+                {
+                    continue;
+                }
+
+                GameObject target = element.FindPropertyRelative("_target").objectReferenceValue as GameObject;
+                if (target == null || target.GetComponent<AudioSettingsPanel>() == null)
+                {
+                    return false;
+                }
+
+                found = true;
+            }
+
+            return found;
+        }
+
         /// <summary>Lo que tiene que haber antes de guardar. Si falta algo, la escena no se guarda.</summary>
         private static bool CheckBuilt()
         {
@@ -353,6 +416,10 @@ namespace LumiKit.Editor
             else if (new SerializedObject(menu).FindProperty("_entries").arraySize != MainEntries.Length)
             {
                 missing.Add("entradas del SceneMenu");
+            }
+            else if (!HasSettingsTarget(menu))
+            {
+                missing.Add("panel de Ajustes enlazado a la entrada OpenPanel (LK-18)");
             }
 
             if (Object.FindFirstObjectByType<UIAudioManager>(FindObjectsInactive.Include) == null)

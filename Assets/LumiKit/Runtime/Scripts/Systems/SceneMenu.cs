@@ -11,7 +11,9 @@ namespace LumiKit.Systems
     public enum MenuAction
     {
         LoadScene,
-        Quit
+        Quit,
+        // LK-18. Al final: el enum se guarda como índice en las escenas ya generadas.
+        OpenPanel
     }
 
     /// <summary>Una entrada de SceneMenu: un botón.</summary>
@@ -25,10 +27,14 @@ namespace LumiKit.Systems
         [Tooltip("Sólo con LoadScene: nombre de la escena, como figura en la lista del build.")]
         [SerializeField] private string _sceneName;
 
+        [Tooltip("Sólo con OpenPanel: objeto de la escena que se activa (el panel de Ajustes).")]
+        [SerializeField] private GameObject _target;
+
         public string Label => _label;
         public LumiButtonStyle Style => _style;
         public MenuAction Action => _action;
         public string SceneName => _sceneName;
+        public GameObject Target => _target;
     }
 
     /// <summary>
@@ -37,7 +43,7 @@ namespace LumiKit.Systems
     /// </summary>
     /// <remarks>
     /// En Systems y no en UI: llama a SceneLoader, y Systems está por encima de UI (GDD §4.4),
-    /// como UISoundTrigger. Los sonidos de hover y clic vienen con la plantilla (UISoundTrigger).
+    /// como UISoundTrigger. El sonido de clic viene con la plantilla (UISoundTrigger); el de hover, apagado (LK-18).
     /// </remarks>
     [AddComponentMenu("LumiKit/Scene Menu")]
     [DisallowMultipleComponent]
@@ -104,6 +110,15 @@ namespace LumiKit.Systems
             {
                 case MenuAction.Quit:
                     SceneLoader.Quit();
+                    break;
+                case MenuAction.OpenPanel:
+                    if (entry.Target == null)
+                    {
+                        Debug.LogWarning($"[LumiKit] La entrada '{entry.Label}' de SceneMenu no tiene objeto que abrir.");
+                        break;
+                    }
+
+                    entry.Target.SetActive(true);
                     break;
                 default:
                     SceneLoader.Load(entry.SceneName);

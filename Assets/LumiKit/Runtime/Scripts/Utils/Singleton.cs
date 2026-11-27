@@ -23,9 +23,7 @@ namespace LumiKit.Utils
         {
             if (_instance != null && _instance != this)
             {
-                Debug.LogWarning(
-                    $"[LumiKit] Ya existe una instancia de {typeof(T).Name}. Se destruye la duplicada en '{name}'.",
-                    this);
+                // Sin aviso (LK-18): el duplicado es lo esperado al volver a una escena que trae su prefab.
                 Destroy(gameObject);
                 return;
             }

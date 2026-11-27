@@ -949,6 +949,212 @@ namespace LumiKit.Editor
             }
         }
 
+        // ── Prefab del panel de Ajustes (LK-18) ────────────────────────────────────────
+        // Sólo código añadido: ningún método anterior cambia (usuario, Sesión 15).
+
+        private const string SETTINGS_PREFAB_PATH = PREFAB_FOLDER + "/PRF_SettingsPanel.prefab";
+        private const string SETTINGS_TITLE = "Ajustes";
+        private const string SETTINGS_MUTE_TEXT = "Silenciar";
+
+        /// <summary>
+        /// Panel de Ajustes de audio (LK-18) como prefab: lo monta MainMenuSceneBuilder y, en LK-65,
+        /// la barra de la demo. Menú aparte porque el de los prefabs del panel aborta si existe alguno.
+        /// </summary>
+        /// <remarks>
+        /// Sin diálogos: lo lanza también el verificador por Unity MCP. Por eso no llama a
+        /// HasDefaultFont, RequireFonts ni RequireSprites, que abren uno si algo falta.
+        /// </remarks>
+        [MenuItem("LumiKit/UI/Generar panel de Ajustes (LK-18)", false, 102)]
+        public static void GenerateSettingsPanel()
+        {
+            if (!CanBuildSettingsPanel())
+            {
+                return;
+            }
+
+            GameObject root = BuildSettingsPanel();
+            GameObject asset = PrefabUtility.SaveAsPrefabAsset(root, SETTINGS_PREFAB_PATH);
+            Object.DestroyImmediate(root);
+
+            if (asset == null)
+            {
+                Debug.LogError($"{LOG}No se pudo guardar '{SETTINGS_PREFAB_PATH}'.");
+                return;
+            }
+
+            AssetDatabase.SaveAssets();
+            Debug.Log($"{LOG}Generado '{SETTINGS_PREFAB_PATH}'. Se monta al regenerar 01_MainMenu. Sin verificar en el editor.");
+        }
+
+        /// <summary>Lo que el panel usa, comprobado sólo por consola. No sobrescribe el prefab.</summary>
+        private static bool CanBuildSettingsPanel()
+        {
+            if (AssetExists(SETTINGS_PREFAB_PATH))
+            {
+                Debug.LogError($"{LOG}No se sobrescribe nada: ya existe '{SETTINGS_PREFAB_PATH}'. Bórralo a mano para regenerar.");
+                return false;
+            }
+
+            List<string> missing = new List<string>();
+            if (TMP_Settings.defaultFontAsset == null)
+            {
+                missing.Add("TMP Essential Resources");
+            }
+
+            string[] fonts = { FONT_DISPLAY, FONT_LABEL };
+            for (int i = 0; i < fonts.Length; i++)
+            {
+                if (AssetDatabase.LoadAssetAtPath<TMP_FontAsset>(fonts[i]) == null)
+                {
+                    missing.Add(fonts[i]);
+                }
+            }
+
+            // El riel (SPRITE_TRACK) es opcional, como en el slider del panel.
+            string[] sprites = { SPRITE_RECT_R6, SPRITE_RECT_R6_OUTLINE, SPRITE_CIRCLE };
+            for (int i = 0; i < sprites.Length; i++)
+            {
+                if (AssetDatabase.LoadAssetAtPath<Sprite>(sprites[i]) == null)
+                {
+                    missing.Add(sprites[i]);
+                }
+            }
+
+            if (missing.Count == 0)
+            {
+                return true;
+            }
+
+            Debug.LogError($"{LOG}Faltan: {string.Join(", ", missing)}. No se ha tocado nada.");
+            return false;
+        }
+
+        /// <summary>
+        /// Raíz a pantalla completa que bloquea el ratón, y en el centro la superficie con el
+        /// título, los sliders Música y Efectos y los botones Silenciar y Cerrar. Nace cerrado.
+        /// </summary>
+        private static GameObject BuildSettingsPanel()
+        {
+            Image blocker = CreateImage("SettingsPanel", null, LumiTheme.Transparent, null, Image.Type.Simple);
+            GameObject root = blocker.gameObject;
+            RectTransform rootRect = blocker.rectTransform;
+            rootRect.anchorMin = Vector2.zero;
+            rootRect.anchorMax = Vector2.one;
+            rootRect.offsetMin = Vector2.zero;
+            rootRect.offsetMax = Vector2.zero;
+
+            // Transparente pero recibe los clics: con cullTransparentMesh y alfa 0 el CanvasRenderer
+            // se descarta y el GraphicRaycaster podría no verlo (sin certeza; criterio en la spec).
+            blocker.raycastTarget = true;
+            blocker.canvasRenderer.cullTransparentMesh = false;
+
+            Image surface = CreateImage("Surface", root.transform, LumiTheme.Surface, SPRITE_RECT_R6, Image.Type.Sliced);
+            RectTransform surfaceRect = surface.rectTransform;
+            surfaceRect.anchorMin = new Vector2(0.5f, 0.5f);
+            surfaceRect.anchorMax = new Vector2(0.5f, 0.5f);
+            surfaceRect.pivot = new Vector2(0.5f, 0.5f);
+            surfaceRect.anchoredPosition = Vector2.zero;
+            surfaceRect.sizeDelta = new Vector2(LumiTheme.PANEL_WIDTH, 0f);
+            surface.raycastTarget = true;
+
+            Image border = CreateImage("Border", surface.transform, LumiTheme.Border, SPRITE_RECT_R6_OUTLINE, Image.Type.Sliced);
+            RectTransform borderRect = border.rectTransform;
+            borderRect.anchorMin = Vector2.zero;
+            borderRect.anchorMax = Vector2.one;
+            borderRect.offsetMin = Vector2.zero;
+            borderRect.offsetMax = Vector2.zero;
+            border.raycastTarget = false;
+            border.gameObject.AddComponent<LayoutElement>().ignoreLayout = true;
+
+            int padding = (int)LumiTheme.PANEL_PADDING;
+            VerticalLayoutGroup group = surface.gameObject.AddComponent<VerticalLayoutGroup>();
+            group.padding = new RectOffset(padding, padding, padding, padding);
+            group.spacing = LumiTheme.WIDGET_ROW_SPACING;
+            group.childAlignment = TextAnchor.UpperCenter;
+            group.childControlWidth = true;
+            group.childControlHeight = true;
+            group.childForceExpandWidth = true;
+            group.childForceExpandHeight = false;
+
+            ContentSizeFitter fitter = surface.gameObject.AddComponent<ContentSizeFitter>();
+            fitter.horizontalFit = ContentSizeFitter.FitMode.Unconstrained;
+            fitter.verticalFit = ContentSizeFitter.FitMode.PreferredSize;
+
+            TextMeshProUGUI title = CreateText(
+                "Title", surface.transform, FontFamily.Display, LumiTheme.TEXT_H2, LumiTheme.TextPrimary, TextAlignmentOptions.MidlineLeft);
+            title.text = SETTINGS_TITLE;
+
+            Slider music = CreateVolumeRow(surface.transform, "Row_Music", "Música");
+            Slider effects = CreateVolumeRow(surface.transform, "Row_Effects", "Efectos");
+
+            // Efectos suena al soltar, de muestra: arrastrar un slider puede acabar en OnPointerClick
+            // (UISoundTrigger), que aquí sí se quiere. CreateSlider ya le puso el trigger, sin clic.
+            UISoundTrigger effectsTrigger = effects.GetComponent<UISoundTrigger>();
+            if (effectsTrigger != null)
+            {
+                SerializedObject trigger = new SerializedObject(effectsTrigger);
+                trigger.FindProperty("_playClick").boolValue = true;
+                trigger.ApplyModifiedPropertiesWithoutUndo();
+            }
+
+            Button mute = CreateButton("Mute", surface.transform, SETTINGS_MUTE_TEXT);
+            Button close = CreateButton("Close", surface.transform, "Cerrar");
+
+            // Navegación cerrada dentro del panel: con la automática, las flechas llegarían a los
+            // botones del menú que quedan detrás.
+            LinkVerticalNavigation(music, effects, mute, close);
+
+            AudioSettingsPanel panel = root.AddComponent<AudioSettingsPanel>();
+            SerializedObject serialized = new SerializedObject(panel);
+            serialized.FindProperty("_musicSlider").objectReferenceValue = music;
+            serialized.FindProperty("_uiSlider").objectReferenceValue = effects;
+            serialized.FindProperty("_muteButton").objectReferenceValue = mute;
+            serialized.FindProperty("_muteLabel").objectReferenceValue = mute.GetComponentInChildren<TextMeshProUGUI>(true);
+            serialized.FindProperty("_closeButton").objectReferenceValue = close;
+            serialized.ApplyModifiedPropertiesWithoutUndo();
+
+            // Nace cerrado: lo abre la entrada "Ajustes" del menú (OpenPanel).
+            root.SetActive(false);
+            return root;
+        }
+
+        /// <summary>Fila de volumen: etiqueta arriba a todo el ancho y slider 0-1 abajo, sin campo de valor.</summary>
+        private static Slider CreateVolumeRow(Transform parent, string name, string labelText)
+        {
+            // CreateRow nace sin padre: es la raíz de los prefabs de widget.
+            GameObject row = CreateRow(name, LumiTheme.WIDGET_ROW_HEIGHT, out _);
+            row.transform.SetParent(parent, false);
+
+            TextMeshProUGUI label = CreateRowLabel(row.transform, 0f, LumiTheme.WIDGET_LABEL_HEIGHT);
+            label.text = labelText;
+
+            Slider slider = CreateSlider("Slider", row.transform);
+            RectTransform sliderRect = slider.GetComponent<RectTransform>();
+            sliderRect.anchorMin = new Vector2(0f, 0f);
+            sliderRect.anchorMax = new Vector2(1f, 0f);
+            sliderRect.offsetMin = Vector2.zero;
+            sliderRect.offsetMax = new Vector2(0f, LumiTheme.SLIDER_HANDLE_SIZE);
+            return slider;
+        }
+
+        /// <summary>
+        /// Arriba y abajo, en cadena y sin salir de ella. Izquierda y derecha quedan vacías: así
+        /// el Slider las usa para mover su valor.
+        /// </summary>
+        private static void LinkVerticalNavigation(params Selectable[] chain)
+        {
+            for (int i = 0; i < chain.Length; i++)
+            {
+                Navigation navigation = new Navigation
+                {
+                    mode = Navigation.Mode.Explicit,
+                    selectOnUp = i > 0 ? chain[i - 1] : null,
+                    selectOnDown = i < chain.Length - 1 ? chain[i + 1] : null
+                };
+                chain[i].navigation = navigation;
+            }
+        }
+
         // ── Utilidades ─────────────────────────────────────────────────────────────────
 
         private static bool AssetExists(string path)
