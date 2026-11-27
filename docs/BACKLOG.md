@@ -33,7 +33,7 @@ Una tarea por sesión. No adelantar fases. 3D: post-entrega (v1.1). VFX: fuera d
 | LK-15 | Escena `03_Demo_3D` construida y poblada | Escena | v1.1 | ⬜ |
 | LK-16 | Escena `04_Demo_VFX` construida y poblada | Escena | — | ⬜ fuera de alcance |
 | LK-17 | Carga asíncrona entre escenas | Sistema | 7 | ✅ |
-| LK-18 | Pantalla de configuración: audio (Música, Efectos y silencio), desde el menú (fila 5 de LK-60). Quitar el sonido de hover (fila 20). Calidad y resolución: LK-64; idioma: LK-19. Quitar el aviso `Ya existe una instancia de UIAudioManager` en cada cambio de escena; el comprador lo vería como un error. Exige tocar `Singleton.cs` (`Utils/`): autorizado sólo para eso dentro de LK-18 | UI | 9 | 🟡 |
+| LK-18 | Pantalla de configuración: audio (Música, Efectos y silencio), desde el menú (fila 5 de LK-60). Quitar el sonido de hover (fila 20). Calidad y resolución: LK-64; idioma: LK-19. Quitar el aviso `Ya existe una instancia de UIAudioManager` en cada cambio de escena; el comprador lo vería como un error. Exige tocar `Singleton.cs` (`Utils/`): autorizado sólo para eso dentro de LK-18 | UI | 9 | ✅ |
 | LK-19 | Localización ES / EN, con el selector de idioma de Ajustes (sale de LK-18) | Sistema | — | ⬜ |
 | LK-20 | Objetos demo 2D (Lumi, cristal, runa). Cristal y Runa definitivos; falta Lumi, la dibuja el usuario | Arte | — | ⬜ |
 | LK-21 | Objetos demo 3D low-poly en Blender | Arte | v1.1 | ⬜ |
@@ -62,10 +62,10 @@ Una tarea por sesión. No adelantar fases. 3D: post-entrega (v1.1). VFX: fuera d
 | LK-54 | Botón "Comparar" en pantalla e indicador de controles (GDD líneas 59 y 137; fila 9 de LK-60); quita el texto fijo de `02_Demo_2D` | UI | 9 | ⬜ |
 | LK-55 | Composición de `02_Demo_2D` a 4:3 | Escena | v1.1 | ⬜ |
 | LK-56 | Versiones Shader Graph de LK-01, LK-02 y LK-03 (D-010) | Futura v1.1 | — | ⬜ |
-| LK-57 | Foco visible de `LumiButton` y del campo del slider (teclado y mando) | UI | v1.1 | ⬜ |
+| LK-57 | Foco visible de `LumiButton` y del campo del slider (teclado y mando). Observado también en el panel de Ajustes (usuario, LK-18, 2026-11-26): con teclado, el foco no se ve | UI | v1.1 | ⬜ |
 | LK-58 | asmdef sólo-editor dentro del pack (`LumiButtonEditor`, `FontFeatureCleaner`) | Distrib. | v1.1 | ⬜ |
 | LK-59 | `LumiSkin`: arte de UI cambiable sin regenerar (spec de LK-51, línea 78) | UI | — | ⬜ |
-| LK-60 | Interfaz final: capturas y auditoría de menú, demo y Ajustes contra el GDD; casillas ENTRA / FUERA | UI | 9 | 🟡 |
+| LK-60 | Interfaz final: capturas y auditoría de menú, demo y Ajustes contra el GDD; casillas ENTRA / FUERA | UI | 9 | ✅ |
 | LK-61 | Retirar `EffectDebugTester` de `TestBench` (cierra el issue `OnGUI` de la Sesión 02) | Sistema | v1.1 | ⬜ |
 | LK-62 | Cámara orbital 3D | Sistema | v1.1 | ⬜ |
 | LK-63 | Selección de objetos 3D | Sistema | v1.1 | ⬜ |

@@ -1,5 +1,5 @@
 # LK-60 — Interfaz final
-Estado: 🟡 implementado sin verificar (Sesión 15, 2026-11-26): casillas marcadas; se cierra con "verificado LK-60" · Depende de: LK-13, LK-14, LK-17, LK-24 (✅) · Diseño: GDD §1.6 (líneas 129-142), §1.11 (240-251), §3.2 y §3.3 (655-702, estimaciones)
+Estado: ✅ verificado por el usuario (Sesión 15, 2026-11-26): casillas marcadas y pasadas al BACKLOG · Depende de: LK-13, LK-14, LK-17, LK-24 (✅) · Diseño: GDD §1.6 (líneas 129-142), §1.11 (240-251), §3.2 y §3.3 (655-702, estimaciones)
 
 ## Objetivo
 Comparar la interfaz actual (menú y demo 2D) con el GDD y decidir qué entra en la fase 9. Sin código: el usuario marca una casilla por fila y Claude pasa lo que entra al BACKLOG.
@@ -65,9 +65,9 @@ Sin casilla, post-entrega (v1.1): foco visible de `Selected` (LK-57) y composici
 - Consola sin errores ni avisos en las tres. `02_Demo_2D` capturada con sus 4 líneas sin commitear y restaurada después (STATE > Dudas).
 
 ## Criterios de aceptación
-- [ ] Las filas 1 a 23 tienen una casilla marcada por el usuario.
-- [ ] Claude pasa cada ENTRA al BACKLOG: si ya tiene LK, esa LK pasa a la fase 9; si no tiene, se suma a una LK de la fase 9 o va a una LK nueva en la fase 9. FUERA no cambia nada.
-- [ ] El BACKLOG sigue en 80 líneas o menos.
+- [x] Las filas 1 a 23 tienen una casilla marcada por el usuario.
+- [x] Claude pasa cada ENTRA al BACKLOG: si ya tiene LK, esa LK pasa a la fase 9; si no tiene, se suma a una LK de la fase 9 o va a una LK nueva en la fase 9. FUERA no cambia nada.
+- [x] El BACKLOG sigue en 80 líneas o menos.
 
 ## Fuera de alcance
 - Programar o tocar escenas: lo hacen las tareas que salgan de aquí.

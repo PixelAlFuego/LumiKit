@@ -1,5 +1,5 @@
 # LK-18 — Ajustes de audio
-Estado: 🟡 implementado sin verificar (Sesión 15, 2026-11-26) · Depende de: LK-13, LK-17, LK-23 (✅) · Diseño: GDD §1.11 (línea 246) y línea 229; spec de LK-60 (filas 5 y 20, Requisitos fijos > Ajustes)
+Estado: ✅ verificado por el usuario (Sesión 15, 2026-11-26; foco con teclado no visible: LK-57) · Depende de: LK-13, LK-17, LK-23 (✅) · Diseño: GDD §1.11 (línea 246) y línea 229; spec de LK-60 (filas 5 y 20, Requisitos fijos > Ajustes)
 
 ## Objetivo
 Panel de Ajustes en `01_MainMenu`: volumen de Música y de Efectos (grupo `UI`) y silencio, guardados en `PlayerPrefs`. Quita el sonido de hover y el aviso del `UIAudioManager` duplicado. Tiempo máximo: 3 h (BACKLOG > fase 9).
@@ -27,14 +27,14 @@ Desviación del GDD: sin SettingsManager; el audio lo lleva UIAudioManager.
 `01_MainMenu` en Play, pasos en `docs/PASOS_UNITY.md`. Ajustes en la demo: LK-65.
 
 ## Criterios de aceptación
-- [ ] Consola sin errores ni avisos al generar el panel y la escena, y en Play.
-- [ ] Música cambia al momento; Efectos se oye al soltar su slider.
-- [ ] Con el panel abierto, un clic sobre "Salir" (detrás) no hace nada; con teclado, la selección no sale del panel.
-- [ ] Silenciar y quitar el silencio devuelve los volúmenes de antes.
-- [ ] Tras Stop y Play, los volúmenes y el silencio se conservan.
-- [ ] Demo y vuelta: sin el aviso amarillo de `UIAudioManager` y la música no se corta.
-- [ ] El hover no suena en el menú, el panel ni la demo.
-- [ ] Tras Stop, `git status` sin cambios en `AMX_LumiKit.mixer`.
+- [x] Consola sin errores ni avisos al generar el panel y la escena, y en Play.
+- [x] Música cambia al momento; Efectos se oye al soltar su slider.
+- [x] Con el panel abierto, un clic sobre "Salir" (detrás) no hace nada; con teclado, la selección no sale del panel.
+- [x] Silenciar y quitar el silencio devuelve los volúmenes de antes.
+- [x] Tras Stop y Play, los volúmenes y el silencio se conservan.
+- [x] Demo y vuelta: sin el aviso amarillo de `UIAudioManager` y la música no se corta.
+- [x] El hover no suena en el menú, el panel ni la demo.
+- [x] Tras Stop, `git status` sin cambios en `AMX_LumiKit.mixer`.
 
 ## Fuera de alcance
 Ajustes en la demo (LK-65), calidad y resolución (LK-64), idioma (LK-19), cerrar con ESC, valor numérico en los sliders.
