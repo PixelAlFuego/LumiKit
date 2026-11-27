@@ -14,8 +14,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _displayNameEs: Brillo 2D
   _displayNameEn: Glow 2D
-  _descriptionEs: Brillo interior y exterior alrededor de la silueta, con pulso opcional.
-  _descriptionEn: Inner and outer glow around the silhouette, with optional pulse.
+  _descriptionEs: "A\xF1ade un halo de luz por dentro y por fuera del sprite, con
+    pulso opcional. Para cristales, magia y objetos de valor."
+  _descriptionEn: Adds a glowing halo inside and outside the sprite, with an optional
+    pulse. For crystals, magic and valuables.
   _shader: {fileID: 4800000, guid: 86365df4dfaf6cb4b9039663dd173d2a, type: 3}
   _parameters:
   - _displayNameEs: Color del brillo

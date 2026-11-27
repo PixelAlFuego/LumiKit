@@ -14,8 +14,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _displayNameEs: Contorno 2D
   _displayNameEn: Outline 2D
-  _descriptionEs: Contorno de color alrededor de la silueta del sprite.
-  _descriptionEn: Colored outline around the sprite silhouette.
+  _descriptionEs: Dibuja un borde alrededor del sprite. Ideal para resaltar objetos
+    interactivos o seleccionados.
+  _descriptionEn: Draws an outline around the sprite. Ideal for highlighting interactive
+    or selected objects.
   _shader: {fileID: 4800000, guid: 2fca8711674efc14b96731a42dff620a, type: 3}
   _parameters:
   - _displayNameEs: Color del contorno

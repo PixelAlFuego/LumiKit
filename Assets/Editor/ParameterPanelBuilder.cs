@@ -61,8 +61,8 @@ namespace LumiKit.Editor
         private const string FONT_DISPLAY = FONT_FOLDER + "/SpaceGrotesk-Medium SDF.asset";
         private const string FONT_LABEL = FONT_FOLDER + "/Inter-Medium SDF.asset";
         private const string FONT_MONO = FONT_FOLDER + "/JetBrainsMono-Regular SDF.asset";
-        // Ningún texto del panel la usa todavía: entra con la familia Body en LK-25. Hasta entonces
-        // RequireFonts() no la exige, porque el generador exige sólo lo que usa.
+        // Familia Body: la usa la descripción del efecto bajo el título (LK-67), y por eso
+        // RequireFonts() ya la exige: el generador exige sólo lo que usa.
         private const string FONT_BODY = FONT_FOLDER + "/Inter-Regular SDF.asset";
 
         /// <summary>
@@ -73,7 +73,9 @@ namespace LumiKit.Editor
         {
             Display,
             Label,
-            Mono
+            Mono,
+            // LK-67: la descripción del efecto.
+            Body
         }
 
         // ── Menús ──────────────────────────────────────────────────────────────────────
@@ -761,6 +763,9 @@ namespace LumiKit.Editor
             fitter.horizontalFit = ContentSizeFitter.FitMode.Unconstrained;
             fitter.verticalFit = ContentSizeFitter.FitMode.PreferredSize;
 
+            // LK-67: descripción bajo el título; Content pasa dentro de Body sin otro cambio.
+            TextMeshProUGUI description = BuildDescription(surface.transform, contentRect);
+
             Button resetButton = BuildFooter(surface.transform);
 
             ParameterPanelUI panel = root.AddComponent<ParameterPanelUI>();
@@ -768,6 +773,7 @@ namespace LumiKit.Editor
             serialized.FindProperty("_surface").objectReferenceValue = surface.gameObject;
             serialized.FindProperty("_content").objectReferenceValue = contentRect;
             serialized.FindProperty("_effectNameLabel").objectReferenceValue = effectName;
+            serialized.FindProperty("_descriptionLabel").objectReferenceValue = description;
             serialized.FindProperty("_floatWidgetPrefab").objectReferenceValue = slider;
             serialized.FindProperty("_colorWidgetPrefab").objectReferenceValue = color;
             serialized.FindProperty("_toggleWidgetPrefab").objectReferenceValue = toggle;
@@ -1188,11 +1194,11 @@ namespace LumiKit.Editor
         /// </summary>
         /// <remarks>
         /// Se carga como TMP_FontAsset: otro tipo de asset en esa ruta cuenta como ausente.
-        /// FONT_BODY no está: ningún texto la usa todavía.
+        /// FONT_BODY entra con la descripción del efecto (LK-67).
         /// </remarks>
         private static bool RequireFonts()
         {
-            string[] required = { FONT_DISPLAY, FONT_LABEL, FONT_MONO };
+            string[] required = { FONT_DISPLAY, FONT_LABEL, FONT_MONO, FONT_BODY };
 
             List<string> missing = new List<string>();
             for (int i = 0; i < required.Length; i++)
@@ -1329,10 +1335,168 @@ namespace LumiKit.Editor
                     return AssetDatabase.LoadAssetAtPath<TMP_FontAsset>(FONT_DISPLAY);
                 case FontFamily.Mono:
                     return AssetDatabase.LoadAssetAtPath<TMP_FontAsset>(FONT_MONO);
+                case FontFamily.Body:
+                    return AssetDatabase.LoadAssetAtPath<TMP_FontAsset>(FONT_BODY);
                 case FontFamily.Label:
                 default:
                     return AssetDatabase.LoadAssetAtPath<TMP_FontAsset>(FONT_LABEL);
             }
+        }
+
+        // ── Descripción del efecto (LK-67) ─────────────────────────────────────────────
+        // Sólo para ese texto (usuario, Sesión 16): BuildDescription, que llama también BuildPanel,
+        // y el menú que la añade al prefab existente.
+
+        /// <summary>
+        /// Añade la descripción a PRF_ParameterPanel en su sitio: mismo GUID y mismos objetos, así
+        /// que TestBench y 02_Demo_2D siguen enlazados sin borrar los seis prefabs.
+        /// </summary>
+        /// <remarks>
+        /// Sin diálogos: lo lanza también el verificador por Unity MCP. Por eso no llama a
+        /// HasDefaultFont ni a RequireFonts, que abren uno si algo falta. No sobrescribe: si el
+        /// panel ya tiene descripción, aborta sin tocarlo.
+        /// </remarks>
+        [MenuItem("LumiKit/UI/Añadir descripción al panel (LK-67)", false, 104)]
+        public static void AddDescriptionToPanel()
+        {
+            if (!CanAddDescription())
+            {
+                return;
+            }
+
+            GameObject root = PrefabUtility.LoadPrefabContents(PANEL_PREFAB_PATH);
+            try
+            {
+                ParameterPanelUI panel = root.GetComponent<ParameterPanelUI>();
+                if (panel == null)
+                {
+                    Debug.LogError($"{LOG}'{PANEL_PREFAB_PATH}' no tiene ParameterPanelUI en la raíz. No se ha tocado nada.");
+                    return;
+                }
+
+                SerializedObject serialized = new SerializedObject(panel);
+                if (serialized.FindProperty("_descriptionLabel").objectReferenceValue != null)
+                {
+                    Debug.LogError($"{LOG}'{PANEL_PREFAB_PATH}' ya tiene descripción. No se ha tocado nada.");
+                    return;
+                }
+
+                GameObject surface = serialized.FindProperty("_surface").objectReferenceValue as GameObject;
+                RectTransform content = serialized.FindProperty("_content").objectReferenceValue as RectTransform;
+                if (surface == null || content == null || content.parent != surface.transform)
+                {
+                    Debug.LogError(
+                        $"{LOG}'{PANEL_PREFAB_PATH}': falta _surface o _content, o Content no es hijo de Surface. No se ha tocado nada.");
+                    return;
+                }
+
+                TextMeshProUGUI description = BuildDescription(surface.transform, content);
+                serialized.FindProperty("_descriptionLabel").objectReferenceValue = description;
+                serialized.ApplyModifiedPropertiesWithoutUndo();
+
+                PrefabUtility.SaveAsPrefabAsset(root, PANEL_PREFAB_PATH, out bool saved);
+                if (!saved)
+                {
+                    Debug.LogError($"{LOG}No se pudo guardar '{PANEL_PREFAB_PATH}'.");
+                    return;
+                }
+            }
+            finally
+            {
+                PrefabUtility.UnloadPrefabContents(root);
+            }
+
+            AssetDatabase.SaveAssets();
+            Debug.Log($"{LOG}Descripción añadida a '{PANEL_PREFAB_PATH}' en su sitio. Sin verificar en el editor.");
+        }
+
+        /// <summary>
+        /// Comprobaciones por consola antes de abrir el prefab. Sin TMP Essentials, crear un texto
+        /// abriría la ventana de importación y colgaría el MCP.
+        /// </summary>
+        private static bool CanAddDescription()
+        {
+            if (EditorApplication.isPlayingOrWillChangePlaymode)
+            {
+                Debug.LogError($"{LOG}Sal de Play antes de añadir la descripción al panel.");
+                return false;
+            }
+
+            if (PrefabStageUtility.GetCurrentPrefabStage() != null)
+            {
+                Debug.LogError($"{LOG}Hay un prefab abierto en Prefab Mode. Ciérralo antes de añadir la descripción.");
+                return false;
+            }
+
+            List<string> missing = new List<string>();
+            if (TMP_Settings.defaultFontAsset == null)
+            {
+                missing.Add("TMP Essential Resources");
+            }
+
+            if (AssetDatabase.LoadAssetAtPath<TMP_FontAsset>(FONT_BODY) == null)
+            {
+                missing.Add(FONT_BODY);
+            }
+
+            if (AssetDatabase.LoadAssetAtPath<GameObject>(PANEL_PREFAB_PATH) == null)
+            {
+                missing.Add(PANEL_PREFAB_PATH);
+            }
+
+            if (missing.Count == 0)
+            {
+                return true;
+            }
+
+            Debug.LogError($"{LOG}Faltan: {string.Join(", ", missing)}. No se ha tocado nada.");
+            return false;
+        }
+
+        /// <summary>
+        /// Descripción breve del efecto bajo el título (LK-67, GDD línea 136). Body ocupa el sitio
+        /// de Content y apila Description y Content, que se mueve dentro sin otro cambio.
+        /// </summary>
+        /// <remarks>
+        /// Body controla el alto de sus hijos: el de Description sale del ajuste de línea con su
+        /// ancho. Content conserva su ContentSizeFitter (no se borra código): los dos fijan el mismo
+        /// alto preferido; el Inspector de Content avisa del doble control, la consola no.
+        /// </remarks>
+        private static TextMeshProUGUI BuildDescription(Transform surface, RectTransform content)
+        {
+            GameObject body = CreateUIObject("Body", surface);
+            body.transform.SetSiblingIndex(content.GetSiblingIndex());
+
+            // Los valores de Content en BuildPanel: con el pivote arriba, el fitter crece hacia abajo
+            // y no se mete bajo la cabecera.
+            RectTransform bodyRect = body.GetComponent<RectTransform>();
+            bodyRect.anchorMin = new Vector2(0f, 1f);
+            bodyRect.anchorMax = new Vector2(1f, 1f);
+            bodyRect.pivot = new Vector2(0.5f, 1f);
+            bodyRect.anchoredPosition = new Vector2(0f, -LumiTheme.PANEL_HEADER_HEIGHT);
+            bodyRect.sizeDelta = Vector2.zero;
+
+            VerticalLayoutGroup group = body.AddComponent<VerticalLayoutGroup>();
+            group.childAlignment = TextAnchor.UpperLeft;
+            group.childControlWidth = true;
+            group.childControlHeight = true;
+            group.childForceExpandWidth = true;
+            group.childForceExpandHeight = false;
+
+            ContentSizeFitter fitter = body.AddComponent<ContentSizeFitter>();
+            fitter.horizontalFit = ContentSizeFitter.FitMode.Unconstrained;
+            fitter.verticalFit = ContentSizeFitter.FitMode.PreferredSize;
+
+            TextMeshProUGUI description = CreateText(
+                "Description", body.transform, FontFamily.Body, LumiTheme.TEXT_BODY, LumiTheme.TextSecondary,
+                TextAlignmentOptions.TopLeft);
+            description.textWrappingMode = TextWrappingModes.Normal;
+            // Izquierda, arriba, derecha, abajo: el texto se ajusta al ancho menos el relleno del panel.
+            description.margin = new Vector4(LumiTheme.PANEL_PADDING, 0f, LumiTheme.PANEL_PADDING, 0f);
+            description.text = string.Empty;
+
+            content.SetParent(body.transform, false);
+            return description;
         }
     }
 }

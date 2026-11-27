@@ -14,8 +14,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _displayNameEs: "Disoluci\xF3n 2D"
   _displayNameEn: Dissolve 2D
-  _descriptionEs: "Disoluci\xF3n por ruido con borde de luz, a mano o en ciclo."
-  _descriptionEn: Noise dissolve with a glowing edge, by hand or cycling.
+  _descriptionEs: "Hace desaparecer el sprite con un patr\xF3n de ruido y un borde
+    luminoso. Para muertes, teletransportes y apariciones."
+  _descriptionEn: Makes the sprite vanish with a noise pattern and a glowing edge.
+    For deaths, teleports and spawns.
   _shader: {fileID: 4800000, guid: dc57d0ce9a14fc6489fc30f035a34491, type: 3}
   _parameters:
   - _displayNameEs: Cantidad

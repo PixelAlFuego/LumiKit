@@ -157,5 +157,12 @@ namespace LumiKit.UI
         public const float BACKGROUND_GRID_ALPHA = 0.2f;
         public static readonly Color BackgroundGrid = new Color(Border.r, Border.g, Border.b, BACKGROUND_GRID_ALPHA);
         public const int BACKGROUND_GRID_SPACING = 64;
+
+        // ── Marca de selección (LK-67) ─────────────────────────────────────────────────
+        // El GDD no las fija (usuario, LK-67): cuatro esquinas en L alrededor de los bounds del
+        // collider del objeto, en px del lienzo, así que no cambian con el zoom de la cámara.
+        public const float SELECTION_MARKER_THICKNESS = 2f;
+        public const float SELECTION_MARKER_ARM = 16f;
+        public const float SELECTION_MARKER_MARGIN = 8f;
     }
 }

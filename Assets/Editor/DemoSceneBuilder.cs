@@ -90,6 +90,10 @@ namespace LumiKit.Editor
         // Familia Display, la del nombre del efecto en la cabecera del panel.
         private const string ZONE_FONT_PATH = "Assets/LumiKit/Fonts/SpaceGrotesk-Medium SDF.asset";
 
+        // Marca de selección (LK-67): cuatro esquinas en L. Medidas y color, de LumiTheme.
+        private const string SELECTION_MARKER_NAME = "SelectionMarker";
+        private const string SELECTION_FRAME_NAME = "Frame";
+
         // ── Menús ──────────────────────────────────────────────────────────────────────
 
         [MenuItem("LumiKit/Escenas/Generar 02_Demo_2D (LK-14)", false, 400)]
@@ -149,6 +153,8 @@ namespace LumiKit.Editor
             ParameterPanelBuilder.BuildSceneRig();
             UIAudioBuilder.MountInScene();
             BuildControlsHint(assets.HintFont);
+            // LK-67: primer hijo del lienzo, detrás del panel, la barra y Ajustes.
+            BuildSelectionMarker(camera, selector);
             BuildMenuButton();
             // LK-65: "Menú" pasa a la barra; el panel de parámetros baja bajo ella y Ajustes, encima de todo.
             SceneMenu settingsMenu = BuildTopBar(assets.ZoneFont);
@@ -651,6 +657,121 @@ namespace LumiKit.Editor
             return found;
         }
 
+        /// <summary>
+        /// Marca de selección (LK-67): SelectionMarker a pantalla completa como primer hijo del
+        /// lienzo (el panel, la barra y Ajustes se pintan encima), con un marco y cuatro esquinas en
+        /// L. El marco nace apagado: lo enciende y lo coloca el componente en Play.
+        /// </summary>
+        /// <remarks>
+        /// Sin gráfico en la raíz ni en el marco, y las ocho Image sin raycastTarget: nunca bloquea
+        /// un clic. Sin sprite: el blanco de uGUI teñido de LumiCyan, ningún arte nuevo.
+        /// </remarks>
+        private static void BuildSelectionMarker(Camera camera, ObjectSelector selector)
+        {
+            GameObject canvas = GameObject.Find(CANVAS_NAME);
+            if (canvas == null)
+            {
+                // CheckMounted lo da por fallo: sin lienzo tampoco hay panel.
+                return;
+            }
+
+            GameObject root = CreateUIObject(SELECTION_MARKER_NAME, canvas.transform);
+            root.transform.SetAsFirstSibling();
+            RectTransform rootRect = (RectTransform)root.transform;
+            rootRect.anchorMin = Vector2.zero;
+            rootRect.anchorMax = Vector2.one;
+            rootRect.offsetMin = Vector2.zero;
+            rootRect.offsetMax = Vector2.zero;
+
+            GameObject frame = CreateUIObject(SELECTION_FRAME_NAME, root.transform);
+            RectTransform frameRect = (RectTransform)frame.transform;
+            frameRect.anchorMin = new Vector2(0.5f, 0.5f);
+            frameRect.anchorMax = new Vector2(0.5f, 0.5f);
+            frameRect.pivot = new Vector2(0.5f, 0.5f);
+            frameRect.anchoredPosition = Vector2.zero;
+            frameRect.sizeDelta = Vector2.zero;
+
+            BuildMarkerCorner(frame.transform, "TopLeft", new Vector2(0f, 1f));
+            BuildMarkerCorner(frame.transform, "TopRight", new Vector2(1f, 1f));
+            BuildMarkerCorner(frame.transform, "BottomLeft", new Vector2(0f, 0f));
+            BuildMarkerCorner(frame.transform, "BottomRight", new Vector2(1f, 0f));
+            frame.SetActive(false);
+
+            SelectionMarker marker = root.AddComponent<SelectionMarker>();
+            SerializedObject serialized = new SerializedObject(marker);
+            serialized.FindProperty("_selector").objectReferenceValue = selector;
+            serialized.FindProperty("_camera").objectReferenceValue = camera;
+            serialized.FindProperty("_frame").objectReferenceValue = frameRect;
+            serialized.ApplyModifiedPropertiesWithoutUndo();
+        }
+
+        /// <summary>
+        /// Una L: brazo horizontal y brazo vertical, anclados y con el pivote en la misma esquina del
+        /// marco, así que siguen a la esquina cuando el marco cambia de tamaño.
+        /// </summary>
+        private static void BuildMarkerCorner(Transform frame, string name, Vector2 corner)
+        {
+            float arm = LumiTheme.SELECTION_MARKER_ARM;
+            float thickness = LumiTheme.SELECTION_MARKER_THICKNESS;
+            BuildMarkerBar(frame, name + "_H", corner, new Vector2(arm, thickness));
+            BuildMarkerBar(frame, name + "_V", corner, new Vector2(thickness, arm));
+        }
+
+        private static void BuildMarkerBar(Transform frame, string name, Vector2 corner, Vector2 size)
+        {
+            GameObject go = CreateUIObject(name, frame);
+            RectTransform rect = (RectTransform)go.transform;
+            rect.anchorMin = corner;
+            rect.anchorMax = corner;
+            rect.pivot = corner;
+            rect.anchoredPosition = Vector2.zero;
+            rect.sizeDelta = size;
+
+            Image image = go.AddComponent<Image>();
+            image.color = LumiTheme.LumiCyan;
+            image.raycastTarget = false;
+        }
+
+        /// <summary>
+        /// Lo que LK-67 tiene que dejar: la marca, primer hijo del lienzo, enlazada al selector, a la
+        /// cámara y a su marco apagado, y ninguna de sus Image con raycastTarget.
+        /// </summary>
+        private static void CheckSelectionMarker(List<string> missing, ObjectSelector selector)
+        {
+            SelectionMarker marker = Object.FindFirstObjectByType<SelectionMarker>(FindObjectsInactive.Include);
+            if (marker == null)
+            {
+                missing.Add($"{SELECTION_MARKER_NAME} (LK-67)");
+                return;
+            }
+
+            if (marker.transform.GetSiblingIndex() != 0)
+            {
+                missing.Add($"{SELECTION_MARKER_NAME} como primer hijo del lienzo");
+            }
+
+            SerializedObject serialized = new SerializedObject(marker);
+            RectTransform frame = serialized.FindProperty("_frame").objectReferenceValue as RectTransform;
+            if (serialized.FindProperty("_selector").objectReferenceValue != selector ||
+                serialized.FindProperty("_camera").objectReferenceValue == null ||
+                frame == null || frame.parent != marker.transform || frame.gameObject.activeSelf)
+            {
+                missing.Add($"{SELECTION_MARKER_NAME} con selector, cámara y marco apagado");
+            }
+
+            Image[] images = marker.GetComponentsInChildren<Image>(true);
+            bool anyRaycast = images.Length != 8;
+            for (int i = 0; i < images.Length; i++)
+            {
+                anyRaycast |= images[i].raycastTarget;
+            }
+
+            if (anyRaycast)
+            {
+                missing.Add($"ocho Image de {SELECTION_MARKER_NAME} sin raycastTarget");
+            }
+        }
+
         private static GameObject CreateUIObject(string name, Transform parent)
         {
             GameObject go = new GameObject(name, typeof(RectTransform));
@@ -708,6 +829,7 @@ namespace LumiKit.Editor
             }
 
             CheckTopBar(missing);
+            CheckSelectionMarker(missing, selector);
 
             EffectController[] controllers = Object.FindObjectsByType<EffectController>(FindObjectsSortMode.None);
             for (int i = 0; i < controllers.Length; i++)

@@ -31,6 +31,8 @@ namespace LumiKit.UI
         [Tooltip("Padre de los widgets. No debe contener nada más: se vacía en cada reconstrucción.")]
         [SerializeField] private RectTransform _content;
         [SerializeField] private TMP_Text _effectNameLabel;
+        [Tooltip("Opcional (LK-67): descripción breve bajo el título. Sin descripción, se apaga.")]
+        [SerializeField] private TMP_Text _descriptionLabel;
 
         [Header("Prefabs de widget")]
         [Tooltip("Widget del tipo Float.")]
@@ -179,6 +181,15 @@ namespace LumiKit.UI
                 _effectNameLabel.text = string.IsNullOrEmpty(definition.DisplayNameEs)
                     ? definition.name
                     : definition.DisplayNameEs;
+            }
+
+            // LK-67: en español, como el título (el inglés llega con LK-19). Vacía, no ocupa sitio.
+            if (_descriptionLabel != null)
+            {
+                string description = definition.DescriptionEs;
+                bool hasDescription = !string.IsNullOrEmpty(description);
+                _descriptionLabel.text = hasDescription ? description : string.Empty;
+                _descriptionLabel.gameObject.SetActive(hasDescription);
             }
 
             if (_content == null)
