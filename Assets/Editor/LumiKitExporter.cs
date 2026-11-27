@@ -16,13 +16,15 @@ namespace LumiKit.Editor
     /// _Development). En su lugar comprueba antes de exportar que nada del pack dependa de un asset de
     /// Assets/ que no viaja, y aborta si lo hay.
     /// No guarda nada: exporta lo que hay en disco. No sobrescribe: si el archivo existe, aborta.
+    /// El nombre es LumiKit_MVP_v más Player Settings > Version (bundleVersion).
     /// </remarks>
     public static class LumiKitExporter
     {
         private const string ROOT = "Assets/LumiKit";
         private const string ASSETS_ROOT = "Assets";
         private const string TMP_ROOT = "Assets/TextMesh Pro";
-        private const string PACKAGE_NAME = "LumiKit_MVP_v0.1.1";
+        // Prefijo; la versión sale de Player Settings > Version al exportar (LK-27).
+        private const string PACKAGE_PREFIX = "LumiKit_MVP_v";
         private const string OUTPUT_FOLDER = "Exports";
         private const int MAX_LISTED = 20;
         private const string LOG = "[LumiKit] ";
@@ -53,10 +55,22 @@ namespace LumiKit.Editor
             }
 
             string projectRoot = Path.GetDirectoryName(Application.dataPath);
-            string outputPath = Path.Combine(projectRoot, OUTPUT_FOLDER, PACKAGE_NAME + ".unitypackage");
+
+            // Misma fuente que la versión del menú (LK-66), que la graba al generar 01_MainMenu: si se
+            // cambia Version sin regenerar la escena, el menú y el paquete no coinciden.
+            string version = (PlayerSettings.bundleVersion ?? string.Empty).Trim();
+            if (version.Length == 0 || version.IndexOfAny(Path.GetInvalidFileNameChars()) >= 0)
+            {
+                Abort($"Player Settings > Version ('{PlayerSettings.bundleVersion}') está vacía o no vale para un nombre de archivo. " +
+                      "No se exporta nada.");
+                return;
+            }
+
+            string outputPath = Path.Combine(projectRoot, OUTPUT_FOLDER, PACKAGE_PREFIX + version + ".unitypackage");
             if (File.Exists(outputPath))
             {
-                Abort($"Ya existe '{outputPath}' y no se ha tocado. Bórralo a mano o cambia la versión para exportar otro.");
+                Abort($"Ya existe '{outputPath}' y no se ha tocado. Bórralo a mano, o cambia Player Settings > Version " +
+                      "y regenera 01_MainMenu, para exportar otro.");
                 return;
             }
 

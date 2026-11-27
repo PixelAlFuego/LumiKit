@@ -13,7 +13,7 @@ y `_Development/Tests/EffectDebugTester.cs`. Su contenido de `Assets/LumiKit/` n
 
 ## Contrato
 Clase estática `LumiKitExporter`. Menú `LumiKit/Exportar paquete (LK-27)`, prioridad 500. Sin diálogos (lo lanza también el verificador por MCP).
-Constantes: raíz `Assets/LumiKit`, nombre `LumiKit_MVP_v0.1.1` (usuario) y escenas excluidas por ruta completa: `Assets/LumiKit/Scenes/00_Splash.unity`,
+Constantes: raíz `Assets/LumiKit`, prefijo `LumiKit_MVP_v` más Player Settings > Version (`bundleVersion`; 2026-11-27, antes `LumiKit_MVP_v0.1.1` fijo, usuario) y escenas excluidas por ruta completa: `Assets/LumiKit/Scenes/00_Splash.unity`,
 `03_Demo_3D.unity` y `04_Demo_VFX.unity` (vacías; entran cuando tengan contenido). "Bajo X" = `p == X || p.StartsWith(X + "/")`, nunca un prefijo suelto.
 
 1. En Play o entrando en Play, compilando (`isCompiling`) o refrescando assets (`isUpdating`): aborta.
@@ -25,7 +25,7 @@ Constantes: raíz `Assets/LumiKit`, nombre `LumiKit_MVP_v0.1.1` (usuario) y esce
    - Fuera de `Assets/` (`Packages/`, recursos internos): se ignora; llega con los paquetes del comprador.
 4. Escena abierta, o prefab abierto en Prefab Mode, bajo la raíz y con cambios sin guardar: aviso. Se exporta lo que hay en disco. No llama a `AssetDatabase.SaveAssets`
    (guardaría assets que Unity reescribe solo, como `LiberationSans SDF - Fallback`).
-5. Destino: `<proyecto>/Exports/<nombre>.unitypackage`, fuera de `Assets/`. Si existe, aborta sin tocarlo. Crea la carpeta si falta.
+5. Destino: `<proyecto>/Exports/LumiKit_MVP_v<Version>.unitypackage`, fuera de `Assets/`. Version vacía o con caracteres no válidos en un nombre de archivo: aborta. Si existe, aborta sin tocarlo. Crea la carpeta si falta.
 6. `AssetDatabase.ExportPackage(lista, destino, ExportPackageOptions.Default)`: sin `Recurse` (la lista ya va completa) y **sin `IncludeDependencies`**,
    que en v0.1 metió todos los `.cs` del proyecto. Se aparta del paso 5 del GDD §4.10; la comprobación 3 sustituye a `Select Dependencies` (paso 1).
 7. Log final: número de rutas, ruta del archivo y peso en MB. Si el archivo no aparece tras exportar: error.
