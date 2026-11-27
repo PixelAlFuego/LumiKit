@@ -71,5 +71,5 @@ bajo `Assets/LumiKit/`. Nada fuera de esa carpeta se exporta.
 - Dependencias: UI → Demo → Core. Core NUNCA conoce la UI.
 
 ## Alcance actual
-La fase activa del BACKLOG. 3D sólo desde la fase 11. VFX, fuera de la entrega.
+La fase activa del BACKLOG. 3D: post-entrega (v1.1). VFX, fuera de la entrega.
 Modo sprint cerrado en la Sesión 13: detalle en STATE > Ahora.
