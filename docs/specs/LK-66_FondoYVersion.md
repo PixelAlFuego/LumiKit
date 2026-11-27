@@ -1,5 +1,5 @@
 # LK-66 — Fondo de escena y versión del menú
-Estado: 🟡 implementado sin verificar (Sesión 15, 2026-11-26) · Depende de: LK-13, LK-14, LK-18 (✅) · Diseño: GDD §2.6 (línea 543), líneas 430, 863 y 1134; spec de LK-60 (filas 22 y 23)
+Estado: ✅ verificado por el usuario (Sesión 15, 2026-11-26) · Depende de: LK-13, LK-14, LK-18 (✅) · Diseño: GDD §2.6 (línea 543), líneas 430, 863 y 1134; spec de LK-60 (filas 22 y 23)
 
 ## Objetivo
 Fondo del GDD en `01_MainMenu` y `02_Demo_2D`, fijo a la pantalla y detrás de todo, sin bloquear clics. El texto "v0.1 MVP" del menú pasa a "v" + `Application.version`. Tiempo máximo: 1,5 h (BACKLOG > fase 9).
@@ -26,13 +26,13 @@ Desviación del GDD (línea 1134), aceptada por el usuario: el degradado sin com
 Orden: texturas → `01_MainMenu` → `02_Demo_2D` (verificador, MCP). Usuario: `docs/PASOS_UNITY.md`.
 
 ## Criterios de aceptación
-- [ ] Consola sin errores ni avisos al generar las texturas y las dos escenas, y en Play.
-- [ ] Fondo con degradado (oscuro arriba) y retícula en las dos escenas, detrás de todo.
-- [ ] Captura de la demo a 1920×1080 (verificador): 64 px entre dos líneas de la retícula.
-- [ ] En la demo, paneo y zoom: el fondo no se mueve; selección, paneo y zoom como antes.
-- [ ] El panel de Ajustes se ve por encima del fondo.
-- [ ] El menú dice "v1.0.0".
-- [ ] El fondo tiene cámara asignada (sin ella taparía la escena).
+- [x] Consola sin errores ni avisos al generar las texturas y las dos escenas, y en Play.
+- [x] Fondo con degradado (oscuro arriba) y retícula en las dos escenas, detrás de todo.
+- [x] Captura de la demo a 1920×1080 (verificador): 64 px entre dos líneas de la retícula.
+- [x] En la demo, paneo y zoom: el fondo no se mueve; selección, paneo y zoom como antes.
+- [x] El panel de Ajustes se ve por encima del fondo.
+- [x] El menú dice "v1.0.0".
+- [x] El fondo tiene cámara asignada (sin ella taparía la escena).
 
 ## Fuera de alcance
 Escalones del degradado (si se ven, v1.1), fondo en otras escenas, retícula que se mueva con el mundo, shader propio.
