@@ -34,6 +34,9 @@ namespace LumiKit.Editor
         private const string OUTLINE_DEFINITION_PATH = "Assets/LumiKit/Runtime/Data/Effects/EFF_Outline2D.asset";
         private const string GLOW_MATERIAL_PATH = "Assets/LumiKit/Materials/2D/MAT_Glow2D_Default.mat";
         private const string GLOW_DEFINITION_PATH = "Assets/LumiKit/Runtime/Data/Effects/EFF_Glow2D.asset";
+        private const string LUMI_SPRITE_PATH = "Assets/LumiKit/Sprites/SPR_Lumi.png";
+        private const string DISSOLVE_MATERIAL_PATH = "Assets/LumiKit/Materials/2D/MAT_Dissolve2D_Default.mat";
+        private const string DISSOLVE_DEFINITION_PATH = "Assets/LumiKit/Runtime/Data/Effects/EFF_Dissolve2D.asset";
         private const string PANEL_PREFAB_PATH = "Assets/LumiKit/Prefabs/UI/PRF_ParameterPanel.prefab";
         private const string AUDIO_PREFAB_PATH = "Assets/LumiKit/Prefabs/Systems/PRF_UIAudioManager.prefab";
         // Familia Label (ui-style.md > Tipografía), la misma que hornea ParameterPanelBuilder.
@@ -44,6 +47,10 @@ namespace LumiKit.Editor
         private const string CANVAS_NAME = "UI_Root";
         private const string CRYSTAL_NAME = "SPR_Crystal";
         private const string RUNE_NAME = "SPR_RuneCoin";
+        private const string LUMI_NAME = "SPR_Lumi";
+        // Lumi (LK-02), en el centro, entre el cristal y la runa, que no se mueven. Su dibujo ocupa
+        // x de −0,44 a 0,50 del sprite: a 1920×1080 queda a 104 px del cristal y a 67 px de la runa.
+        private const float LUMI_X = 0f;
         private const string SYSTEMS_NAME = "Systems";
 
         // Composición de partida: se ajusta aquí y se regenera. Con Size 2,5 los dos sprites
@@ -89,7 +96,8 @@ namespace LumiKit.Editor
             }
 
             // Sin forma física, el collider saldría vacío y el objeto no se podría seleccionar.
-            if (check.Crystal.GetPhysicsShapeCount() == 0 || check.Rune.GetPhysicsShapeCount() == 0)
+            if (check.Crystal.GetPhysicsShapeCount() == 0 || check.Rune.GetPhysicsShapeCount() == 0 ||
+                check.Lumi.GetPhysicsShapeCount() == 0)
             {
                 Abort("Un sprite no tiene forma física (Generate Physics Shape en su import). No se ha tocado nada.");
                 return;
@@ -113,6 +121,9 @@ namespace LumiKit.Editor
             BuildDemoObject(
                 CRYSTAL_NAME, assets.Crystal, -OBJECT_OFFSET_X, selectableLayer, assets.GlowMaterial, assets.GlowDefinition);
             BuildDemoObject(RUNE_NAME, assets.Rune, OBJECT_OFFSET_X, selectableLayer, assets.Material, assets.Definition);
+            // Lumi, tercer objeto, con la disolución (usuario, LK-02).
+            BuildDemoObject(
+                LUMI_NAME, assets.Lumi, LUMI_X, selectableLayer, assets.DissolveMaterial, assets.DissolveDefinition);
             // Antes que el HUD y el audio: los dos montajes buscan el ObjectSelector en la escena.
             ObjectSelector selector = BuildSystems(camera, selectableLayer);
 
@@ -449,6 +460,9 @@ namespace LumiKit.Editor
             public EffectDefinition Definition { get; private set; }
             public Material GlowMaterial { get; private set; }
             public EffectDefinition GlowDefinition { get; private set; }
+            public Sprite Lumi { get; private set; }
+            public Material DissolveMaterial { get; private set; }
+            public EffectDefinition DissolveDefinition { get; private set; }
             public TMP_FontAsset HintFont { get; private set; }
 
             public static DemoAssets Load()
@@ -461,6 +475,9 @@ namespace LumiKit.Editor
                     Definition = AssetDatabase.LoadAssetAtPath<EffectDefinition>(OUTLINE_DEFINITION_PATH),
                     GlowMaterial = AssetDatabase.LoadAssetAtPath<Material>(GLOW_MATERIAL_PATH),
                     GlowDefinition = AssetDatabase.LoadAssetAtPath<EffectDefinition>(GLOW_DEFINITION_PATH),
+                    Lumi = AssetDatabase.LoadAssetAtPath<Sprite>(LUMI_SPRITE_PATH),
+                    DissolveMaterial = AssetDatabase.LoadAssetAtPath<Material>(DISSOLVE_MATERIAL_PATH),
+                    DissolveDefinition = AssetDatabase.LoadAssetAtPath<EffectDefinition>(DISSOLVE_DEFINITION_PATH),
                     HintFont = AssetDatabase.LoadAssetAtPath<TMP_FontAsset>(HINT_FONT_PATH)
                 };
             }
@@ -474,6 +491,9 @@ namespace LumiKit.Editor
                 AddIfMissing(missing, Definition, OUTLINE_DEFINITION_PATH);
                 AddIfMissing(missing, GlowMaterial, GLOW_MATERIAL_PATH);
                 AddIfMissing(missing, GlowDefinition, GLOW_DEFINITION_PATH);
+                AddIfMissing(missing, Lumi, LUMI_SPRITE_PATH);
+                AddIfMissing(missing, DissolveMaterial, DISSOLVE_MATERIAL_PATH);
+                AddIfMissing(missing, DissolveDefinition, DISSOLVE_DEFINITION_PATH);
                 AddIfMissing(missing, HintFont, HINT_FONT_PATH);
                 return missing;
             }

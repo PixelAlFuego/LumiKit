@@ -7,7 +7,7 @@ Una tarea por sesión. No adelantar fases. 3D: post-entrega (v1.1). VFX: fuera d
 | Fase | Tareas | Entregable |
 |---|---|---|
 | 0–7 | Andamiaje, LK-09, LK-12, LK-10, LK-11a, LK-11b, LK-49, LK-22a, LK-50, LK-51, LK-22b, LK-52, LK-23, LK-01, LK-24, LK-03, LK-20, LK-14, LK-13, LK-17 | MVP 2D, cerradas; detalle en `docs/archive/MVP_SCOPE_2026-10.md` y en el tag `mvp-1.0`. LK-20, sin Lumi, pasa a "—" (Sesión 13) |
-| 9 | LK-60 · en orden, con su tiempo máximo: 1. LK-18 (3 h) · 2. LK-66 (1,5 h) · 3. LK-02 (4 h) · 4. LK-65 (2 h) · 5. LK-67 (2 h) · 6. LK-54 (1,5 h) · 7. LK-25 (1 h) · 8. LK-27 (tras la congelación) | Entrega SENA 2026-11-28 (sustentación: 2026-11-30). **Activa (Sesión 15)**. Congelación: sábado 2026-11-28, 14:00; lo que no esté en ✅ se queda fuera. Tarea que pase del doble de su tiempo: Claude para y avisa |
+| 9 | LK-60 · en orden, con su tiempo máximo: 1. LK-18 (3 h) · 2. LK-66 (1,5 h) · 3. LK-02 (5 h, usuario, 2026-11-26) · 4. LK-65 (2 h) · 5. LK-67 (2 h) · 6. LK-54 (1,5 h) · 7. LK-25 (1 h) · 8. LK-27 (tras la congelación) | Entrega SENA 2026-11-28 (sustentación: 2026-11-30). **Activa (Sesión 15)**. Congelación: sábado 2026-11-28, 14:00; lo que no esté en ✅ se queda fuera. Tarea que pase del doble de su tiempo: Claude para y avisa |
 | v1.1 | LK-62, LK-63, LK-21, LK-04, LK-05, LK-15, LK-53, LK-58, LK-61, LK-55, LK-57 | Post-entrega |
 | — | LK-06, LK-07, LK-08, LK-16 | VFX: fuera de la entrega SENA |
 
@@ -16,7 +16,7 @@ Una tarea por sesión. No adelantar fases. 3D: post-entrega (v1.1). VFX: fuera d
 | ID | Funcionalidad | Cat. | Fase | Estado |
 |---|---|---|---|---|
 | LK-01 | Outline Shader 2D: color, grosor, modo | Shader | 5 | ✅ |
-| LK-02 | Dissolve Shader 2D: ruido + borde emisivo. Objeto demo: Lumi (`SPR_Lumi`), no el cristal. HLSL (D-010), sin `SUB_NoiseSampler`. `_EdgeColor` sin HDR (el widget va de 0 a 1) y un Float `_EdgeIntensity`. Una textura de ruido fija, generada por un script de editor; nunca un widget de textura. La spec se reescribe al llegar | Shader | 9 | ⬜ |
+| LK-02 | Dissolve Shader 2D: ruido + borde emisivo. Objeto demo: Lumi (`SPR_Lumi`), no el cristal. HLSL (D-010), sin `SUB_NoiseSampler`. `_EdgeColor` sin HDR (el widget va de 0 a 1) y un Float `_EdgeIntensity`. Una textura de ruido fija, generada por un script de editor; nunca un widget de textura. La spec se reescribe al llegar | Shader | 9 | 🟡 |
 | LK-03 | Glow / Inner Glow Shader 2D: intensidad, pulso | Shader | 5 | ✅ |
 | LK-04 | Toon / Cel Shader 3D con bandas | Shader | v1.1 | ⬜ |
 | LK-05 | Water Shader 3D: ondas + transparencia | Shader | v1.1 | ⬜ |
