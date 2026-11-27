@@ -1,5 +1,5 @@
 # LK-67 — Marca de selección y descripción del efecto
-Estado: 🟡 implementado sin verificar (Sesión 16, 2026-11-27; revisor: aprobado con 8 cambios, aplicados; verificador: todo lo de MCP en orden) · Depende de: LK-09, LK-10, LK-11a, LK-12, LK-14, LK-65 (✅) · Diseño: GDD §1.6 (línea 136), líneas 409, 421 y 427; spec de LK-60 (filas 6 y 19)
+Estado: ✅ verificado por el usuario (Sesión 16, 2026-11-27; revisor: aprobado con 8 cambios, aplicados) · Depende de: LK-09, LK-10, LK-11a, LK-12, LK-14, LK-65 (✅) · Diseño: GDD §1.6 (línea 136), líneas 409, 421 y 427; spec de LK-60 (filas 6 y 19)
 
 ## Objetivo
 Marca propia del objeto seleccionado: cuatro esquinas en L en `LumiCyan`, no un contorno (chocaría con el Outline de la runa). Y descripción breve del efecto bajo el título del panel. Tiempo máximo: 2 h (BACKLOG > fase 9).
@@ -16,8 +16,8 @@ Marca propia del objeto seleccionado: cuatro esquinas en L en `LumiCyan`, no un 
 | `PRF_ParameterPanel.prefab`, `EFF_Outline2D`, `EFF_Glow2D`, `EFF_Dissolve2D`, `02_Demo_2D.unity` | Los escriben los menús anteriores |
 
 `Core/` no se toca: `EffectDefinition` ya tiene `_descriptionEs` / `_descriptionEn` (LK-09) y los generadores de efectos ya los rellenan.
-Relanzar `Generar Outline / Glow / Dissolve` devuelve la descripción vieja: después, relanzar `Escribir descripciones`. Unificarlo: LK-68 (decidido por Code).
-El panel se cambia **en su sitio** (mismo GUID y mismos objetos), no borrando los seis prefabs: TestBench y la demo siguen enlazados (decidido por Code; precedente: LK-17 en `PRF_UIAudioManager`).
+Relanzar `Generar Outline / Glow / Dissolve` devuelve la descripción vieja: después, relanzar `Escribir descripciones`. Unificarlo: LK-68 (decidido por Code, aceptado por el usuario).
+El panel se cambia **en su sitio** (mismo GUID y mismos objetos), no borrando los seis prefabs: TestBench y la demo siguen enlazados (decidido por Code, aceptado por el usuario; precedente: LK-17 en `PRF_UIAudioManager`).
 
 ## Contrato
 **Marca.** Objeto `SelectionMarker` (capa UI), **primer hijo** de `UI_Root`: el panel, la barra y Ajustes se pintan encima. A pantalla completa, sin gráfico propio. Hijo `Frame` (anclas y pivote al centro) con cuatro esquinas; cada esquina, dos `Image` (brazo × grosor y grosor × brazo) ancladas y con el pivote en su esquina del marco: forman la L.
@@ -45,14 +45,14 @@ Sin probar: `BuildPanel` con `BuildDescription` (menú de los seis prefabs), que
 
 ## Criterios de aceptación
 Verificador (MCP):
-- [ ] Compila sin errores ni avisos; los tres menús, sin errores. Relanzar el del panel aborta sin tocarlo, con su `LogError` "ya tiene descripción" (el único esperado); relanzar el de descripciones no cambia los `EFF_`.
-- [ ] Los tres `EFF_` con los textos exactos de la tabla. `PRF_ParameterPanel` con el mismo GUID, `Body` > `Description` y `Content`, `_descriptionLabel` enlazado, Inter Regular. `TestBench.unity` no cambia en git.
-- [ ] `02_Demo_2D`: `SelectionMarker` primer hijo de `UI_Root`, con `_selector`, `_camera` y `_frame`; ocho `Image` `LumiCyan` sin `raycastTarget`; `Frame` apagado.
-- [ ] Play sin entradas de consola; captura a 1920×1080; ningún `.mat` cambia tras Play y Stop.
+- [x] Compila sin errores ni avisos; los tres menús, sin errores. Relanzar el del panel aborta sin tocarlo, con su `LogError` "ya tiene descripción" (el único esperado); relanzar el de descripciones no cambia los `EFF_`.
+- [x] Los tres `EFF_` con los textos exactos de la tabla. `PRF_ParameterPanel` con el mismo GUID, `Body` > `Description` y `Content`, `_descriptionLabel` enlazado, Inter Regular. `TestBench.unity` no cambia en git.
+- [x] `02_Demo_2D`: `SelectionMarker` primer hijo de `UI_Root`, con `_selector`, `_camera` y `_frame`; ocho `Image` `LumiCyan` sin `raycastTarget`; `Frame` apagado.
+- [x] Play sin entradas de consola; captura a 1920×1080; ningún `.mat` cambia tras Play y Stop.
 Usuario:
-- [ ] Las esquinas, ceñidas al dibujo de los tres objetos; siguen al objeto al panear y al hacer zoom, con el mismo grosor.
-- [ ] Desaparecen al deseleccionar; no impiden seleccionar otro objeto.
-- [ ] Cada efecto muestra su descripción completa, sin cortes, con tildes y eñes; el resto del panel, igual. Consola limpia.
+- [x] Las esquinas, ceñidas al dibujo de los tres objetos; siguen al objeto al panear y al hacer zoom, con el mismo grosor.
+- [x] Desaparecen al deseleccionar; no impiden seleccionar otro objeto.
+- [x] Cada efecto muestra su descripción completa, sin cortes, con tildes y eñes; el resto del panel, igual. Consola limpia.
 
 ## Fuera de alcance
 Descripción en inglés en pantalla (LK-19), interlineado 1,5, animación de la marca, marca en TestBench, etiqueta flotante (LK-31), objetos rotados (la caja es la alineada a los ejes), tocar `EffectAssetBuilder` o `DissolveAssetBuilder` (LK-68).
