@@ -1,5 +1,5 @@
 # LK-65 — Barra superior de la demo
-Estado: 🟡 implementado sin verificar (Sesión 16, 2026-11-27; revisor: aprobado con 5 cambios, aplicados; verificador: todo lo de MCP en orden) · Depende de: LK-13, LK-14, LK-18, LK-10, LK-12, LK-24 (✅) · Diseño: GDD §1.6 (línea 135), líneas 566 y 609; spec de LK-60 (filas 1, 2, 5 y 18)
+Estado: ✅ verificado por el usuario (Sesión 16, 2026-11-27; revisor: aprobado con 5 cambios, aplicados) · Depende de: LK-13, LK-14, LK-18, LK-10, LK-12, LK-24 (✅) · Diseño: GDD §1.6 (línea 135), líneas 566 y 609; spec de LK-60 (filas 1, 2, 5 y 18)
 
 ## Objetivo
 Barra fija arriba de `02_Demo_2D` (no en el menú): ancho completo, 48 px, con "Menú", el nombre de la zona y "Ajustes". Ajustes abre `PRF_SettingsPanel`, el mismo del menú.
@@ -15,7 +15,7 @@ Con Ajustes abierto, ni cámara (WASD, paneo, rueda), ni selección, ni TAB. Sin
 | `Assets/Editor/DemoSceneBuilder.cs` | Monta la barra, `PRF_SettingsPanel` y baja el panel de parámetros 48 px. `BuildMenuButton`: sólo `Secondary` y sin `ContentSizeFitter`; `BuildTopBar` lo pasa a la barra (revisor: sin borrar código) |
 | `Scenes/02_Demo_2D.unity` | Regenerada por su generador |
 
-`ParameterPanelBuilder` (✅) no se toca: el desplazamiento se aplica al montaje de la demo, no al menú genérico "Montar HUD" que usa también TestBench (decidido por Code).
+`ParameterPanelBuilder` (✅) no se toca: el desplazamiento se aplica al montaje de la demo, no al menú genérico "Montar HUD" que usa también TestBench (decidido por Code, aceptado por el usuario).
 `ModalPanel` en `Demo/` y no en `UI/` ni en `Systems/`: lo leen la cámara, el selector y TAB, y Demo no puede depender de capas superiores. No se toca `AudioSettingsPanel` (✅): el generador añade `ModalPanel` a la instancia de la escena.
 
 ## Contrato
@@ -30,15 +30,15 @@ Con Ajustes abierto, ni cámara (WASD, paneo, rueda), ni selección, ni TAB. Sin
 
 ## Criterios de aceptación
 Verificador (MCP):
-- [ ] Compila sin errores ni avisos; el menú regenera la escena sin errores; Play sin entradas de consola.
-- [ ] Jerarquía: `TopBar` de 48 px con fondo y borde sin `raycastTarget`, los dos botones `Secondary` y "Demo 2D"; `PRF_SettingsPanel` inactivo, último hijo, con `ModalPanel` y enlazado; raíz del panel con `offsetMax.y` −48.
-- [ ] Captura a 1920×1080: barra visible a lo ancho; los tres objetos a la vista y fuera de la barra. Ningún `.mat` cambia tras Play y Stop.
+- [x] Compila sin errores ni avisos; el menú regenera la escena sin errores; Play sin entradas de consola.
+- [x] Jerarquía: `TopBar` de 48 px con fondo y borde sin `raycastTarget`, los dos botones `Secondary` y "Demo 2D"; `PRF_SettingsPanel` inactivo, último hijo, con `ModalPanel` y enlazado; raíz del panel con `offsetMax.y` −48.
+- [x] Captura a 1920×1080: barra visible a lo ancho; los tres objetos a la vista y fuera de la barra. Ningún `.mat` cambia tras Play y Stop.
 Usuario:
-- [ ] "Menú" vuelve al menú. "Ajustes" abre el panel.
-- [ ] Con el panel abierto: WASD, rueda y clic derecho no mueven la cámara; el clic no selecciona; TAB no hace nada. Al cerrarlo, todo vuelve.
-- [ ] El panel de parámetros empieza bajo la barra, no debajo de ella.
-- [ ] Un objeto llevado bajo la barra (paneo) se selecciona con un clic en la barra fuera de los botones.
-- [ ] Ajustes de la demo y del menú son los mismos: cambiar el volumen en uno se ve en el otro. Consola limpia.
+- [x] "Menú" vuelve al menú. "Ajustes" abre el panel.
+- [x] Con el panel abierto: WASD, rueda y clic derecho no mueven la cámara; el clic no selecciona; TAB no hace nada. Al cerrarlo, todo vuelve.
+- [x] El panel de parámetros empieza bajo la barra, no debajo de ella.
+- [x] Un objeto llevado bajo la barra (paneo) se selecciona con un clic en la barra fuera de los botones.
+- [x] Ajustes de la demo y del menú son los mismos: cambiar el volumen en uno se ve en el otro. Consola limpia.
 
 ## Fuera de alcance
 Pestañas 2D/3D/VFX, iconos del GDD (líneas 491-493), `PRF_TopBar` como prefab (GDD línea 905: la barra sólo existe en la demo), cerrar Ajustes con ESC (spec de LK-18), foco visible (LK-57), recomponer la cámara (LK-55), barra en el menú principal.

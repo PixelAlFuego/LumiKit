@@ -30,7 +30,7 @@ Una tarea por sesión. No adelantar fases. 3D: post-entrega (v1.1). VFX: fuera d
 | LK-12 | Controlador de cámara (ortográfica 2D) | Sistema | 2 | ✅ |
 | LK-13 | Escena de menú principal con navegación | UI | 7 | ✅ |
 | LK-14 | Escena `02_Demo_2D` construida y poblada | Escena | 7 | ✅ |
-| LK-15 | Escena `03_Demo_3D` construida y poblada | Escena | v1.1 | ⬜ |
+| LK-15 | Escena `03_Demo_3D` construida y poblada. La escena 3D tendrá que montar su propia barra y el desplazamiento de 48 px del panel: no hay `PRF_TopBar` (usuario, LK-65) | Escena | v1.1 | ⬜ |
 | LK-16 | Escena `04_Demo_VFX` construida y poblada | Escena | — | ⬜ fuera de alcance |
 | LK-17 | Carga asíncrona entre escenas | Sistema | 7 | ✅ |
 | LK-18 | Pantalla de configuración: audio (Música, Efectos y silencio), desde el menú (fila 5 de LK-60). Quitar el sonido de hover (fila 20). Calidad y resolución: LK-64; idioma: LK-19. Quitar el aviso `Ya existe una instancia de UIAudioManager` en cada cambio de escena; el comprador lo vería como un error. Exige tocar `Singleton.cs` (`Utils/`): autorizado sólo para eso dentro de LK-18 | UI | 9 | ✅ |
@@ -70,7 +70,7 @@ Una tarea por sesión. No adelantar fases. 3D: post-entrega (v1.1). VFX: fuera d
 | LK-62 | Cámara orbital 3D | Sistema | v1.1 | ⬜ |
 | LK-63 | Selección de objetos 3D | Sistema | v1.1 | ⬜ |
 | LK-64 | Calidad y resolución en Ajustes (salen de LK-18) | UI | — | ⬜ |
-| LK-65 | Barra superior de `02_Demo_2D` (filas 1, 2 y 18 de LK-60): 48 px, nombre de la zona, "Menú" dentro y botón Ajustes; sin pestañas. Con Ajustes abierto en la demo, el panel bloquea también la cámara (WASD, rueda) y la selección, no sólo los clics | UI | 9 | 🟡 |
+| LK-65 | Barra superior de `02_Demo_2D` (filas 1, 2 y 18 de LK-60): 48 px, nombre de la zona, "Menú" dentro y botón Ajustes; sin pestañas. Con Ajustes abierto en la demo, el panel bloquea también la cámara (WASD, rueda) y la selección, no sólo los clics | UI | 9 | ✅ |
 | LK-66 | Fondo del GDD (línea 543) en `01_MainMenu` y `02_Demo_2D` (fila 22 de LK-60) y versión del menú desde `PlayerSettings.bundleVersion` (fila 23) | Escena | 9 | ✅ |
 | LK-67 | Marca de selección que no sea un contorno cian (fila 19 de LK-60) y descripción breve del efecto en el panel (fila 6) | UI | 9 | ⬜ |
 | LK-68 | Unificar `DissolveAssetBuilder` con `EffectAssetBuilder` (deuda de LK-02: repite sus cuatro utilidades) | Sistema | v1.1 | ⬜ |
