@@ -37,10 +37,18 @@ Shader "LumiKit/2D/Glow"
         #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
         #include "Packages/com.unity.render-pipelines.universal/Shaders/2D/Include/Core2D.hlsl"
 
-        // Muestras del brillo: GLOW_DIRECTIONS direcciones en GLOW_RINGS anillos, más el centro.
-        // Si se ven escalones en el halo, se suben; no cambian el contrato.
-        #define GLOW_DIRECTIONS 24
-        #define GLOW_RINGS 4
+        // Muestras del brillo (LK-53): GLOW_SAMPLES en espiral de ángulo áureo, cada una a su radio,
+        // y la espiral girada en cada píxel. Los 4 anillos × 24 direcciones de LK-03 daban bandas y
+        // un borde poligonal (24 copias de la silueta). Con el sprite y el centro: 62 lecturas.
+        #define GLOW_SAMPLES 60
+        // Radio de la primera muestra (fracción de GLOW_RADIUS) y peso del centro: ajustados para
+        // que, a los valores por defecto, el halo tenga el tamaño y la fuerza de los anillos.
+        #define GLOW_FIRST_RADIUS 0.15
+        #define GLOW_CENTER_WEIGHT 0.6
+        // Peso = GLOW_WEIGHT_OFFSET − u: la rampa de LK-03, 1 − (anillo − 0,5) / 4 en u = anillo / 4.
+        #define GLOW_WEIGHT_OFFSET 1.125
+        // Prefijo propio: GOLDEN_ANGLE ya existe en Fibonacci.hlsl del core, con otros dígitos.
+        #define GLOW_GOLDEN_ANGLE 2.39996323
         // Radio del halo en unidades de mundo. El sprite necesita al menos este margen transparente.
         #define GLOW_RADIUS 0.2
         // El brillo interior, a la mitad: los detalles del sprite siguen legibles.
@@ -138,27 +146,29 @@ Shader "LumiKit/2D/Glow"
             // exterior no se ve a través del cuerpo.
             float centerAlpha = SampleAlpha(i.uv);
 
-            // Alfa difuminado: media ponderada alrededor, con más peso cerca. Los anillos impares
-            // giran media dirección para que las muestras no se alineen en rayos.
-            float weightedSum = centerAlpha;
-            float totalWeight = 1.0;
+            // Alfa difuminado: media ponderada alrededor, con más peso cerca (LK-53). Cada muestra de la
+            // espiral tiene su radio y su ángulo, así que cruzan el borde una a una y no por anillos.
+            // La espiral gira en cada píxel con ruido de gradiente entrelazado (Jimenez 2014, el de
+            // Random.hlsl del core): el error de muestreo queda como grano fino de 1 px, fijo a la
+            // pantalla, y no como copias de la silueta.
+            float glowNoise = frac(52.9829189 * frac(dot(i.positionCS.xy, float2(0.06711056, 0.00583715))));
+            float2 spin;
+            sincos(glowNoise * TWO_PI, spin.y, spin.x);
+            float2x2 rotation = float2x2(spin.x, -spin.y, spin.y, spin.x);
+
+            float weightedSum = centerAlpha * GLOW_CENTER_WEIGHT;
+            float totalWeight = GLOW_CENTER_WEIGHT;
 
             UNITY_UNROLL
-            for (int ring = 1; ring <= GLOW_RINGS; ring++)
+            for (int k = 0; k < GLOW_SAMPLES; k++)
             {
-                float ringRadius = GLOW_RADIUS * ring / GLOW_RINGS;
-                float ringWeight = 1.0 - (ring - 0.5) / GLOW_RINGS;
-                float angleOffset = (ring % 2) * 0.5;
-
-                UNITY_UNROLL
-                for (int k = 0; k < GLOW_DIRECTIONS; k++)
-                {
-                    float2 direction;
-                    sincos((k + angleOffset) * (TWO_PI / GLOW_DIRECTIONS), direction.y, direction.x);
-                    float2 offset = mul(uvPerWorld, direction * ringRadius);
-                    weightedSum += SampleAlpha(i.uv + offset) * ringWeight;
-                    totalWeight += ringWeight;
-                }
+                float u = GLOW_FIRST_RADIUS + (1.0 - GLOW_FIRST_RADIUS) * (k + 0.5) / GLOW_SAMPLES;
+                float weight = GLOW_WEIGHT_OFFSET - u;
+                float2 direction;
+                sincos(k * GLOW_GOLDEN_ANGLE, direction.y, direction.x);
+                float2 offset = mul(uvPerWorld, mul(rotation, direction) * (GLOW_RADIUS * u));
+                weightedSum += SampleAlpha(i.uv + offset) * weight;
+                totalWeight += weight;
             }
 
             float blurred = weightedSum / totalWeight;

@@ -58,7 +58,7 @@ Una tarea por sesión. No adelantar fases. 3D: post-entrega (v1.1). VFX: fuera d
 | LK-50 | Componente de botón con la jerarquía del GDD §2.7 | UI | 3 | ✅ |
 | LK-51 | Arte de interfaz: sprites propios del pack | Arte | 3 | ✅ |
 | LK-52 | Valor editable en el slider y foco de texto para los atajos | UI | 4 | ✅ |
-| LK-53 | Halo de LK-03 sin capas (fundido entre anillos o más muestras); máximo del `EFF` de 2 a 5. Vuelve a la fase 9 (usuario, 2026-11-27): el halo se ve escalonado y tosco también a intensidad normal. Tope 1,5 h; si no sale limpio, se descarta | Shader | 9 | ⬜ |
+| LK-53 | Halo de LK-03 sin capas (espiral de 60 muestras girada por píxel). Vuelve a la fase 9 (usuario, 2026-11-27): el halo se ve escalonado y tosco también a intensidad normal. Tope 1,5 h; si no sale limpio, se descarta. El `EFF` no se toca: si a 5 está limpio, su máximo lo sube el usuario en el Inspector | Shader | 9 | 🟡 |
 | LK-54 | Botón "Comparar" en pantalla e indicador de controles (GDD líneas 59 y 137; fila 9 de LK-60); quita el texto fijo de `02_Demo_2D` | UI | 9 | ⬜ |
 | LK-55 | Composición de `02_Demo_2D` a 4:3 | Escena | v1.1 | ⬜ |
 | LK-56 | Versiones Shader Graph de LK-01, LK-02 y LK-03 (D-010) | Futura v1.1 | — | ⬜ |
