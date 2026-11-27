@@ -1,5 +1,5 @@
 # Estado del proyecto
-Actualizado: 2026-11-26 · Sesión 15 (en curso)
+Actualizado: 2026-11-26 · Sesión 15 (cerrada; la 16 empieza con la prueba de LK-02)
 
 ## Ahora
 - **MVP 2D entregado** (2026-10-02): build de Windows, `.unitypackage` (LK-27 🟡: falta la prueba de importación) y vídeo (LK-37 ✅, Sesión 13). Tag `mvp-1.0` en `9bc896e`. Fases 0 a 7 cerradas (tags `cp-01` a `cp-06`; LK-20, sin Lumi, pasa a "—"); LK-02, en la fase 9.
@@ -90,7 +90,7 @@ Criterios sin confirmar (usuario):
 - Ramas: `main` (entregas y versiones), `sprint/mvp` (Sesión 11, desde el tag `v0.3-pre-mcp`; en `origin` desde la Sesión 12; cerrada) y `develop` (Sesión 13: rama de trabajo, en `origin`). `feature/LK-XX-*` del GDD §4.9, aún no creadas.
 
 ## Handoff
-**Sesión 15 (2026-11-26):** modo entrega, fase 9. LK-60 y LK-18 ✅ (`cp-07-ajustes`); LK-66 ✅ (`cp-08-fondo`); LK-02 🟡, falta la prueba del usuario. Regenerar el Dissolve: `LumiKit/Efectos/Generar Dissolve 2D (LK-02)`, luego `02_Demo_2D`. Regenerar el fondo: `LumiKit/UI/Generar texturas del fondo (LK-66)`, luego las dos escenas. Regenerar Ajustes: borrar el prefab, `LumiKit/UI/Generar panel de Ajustes (LK-18)`, luego `01_MainMenu`.
+**Sesión 15 (2026-11-26):** modo entrega, fase 9. LK-60 y LK-18 ✅ (`cp-07-ajustes`); LK-66 ✅ (`cp-08-fondo`); LK-02 🟡, falta la prueba del usuario (`docs/PASOS_UNITY.md`): con "verificado LK-02", cierre, tag y push de `develop`, que sube también este `chore(docs)`; después, LK-65 (2 h). Regenerar el Dissolve: `LumiKit/Efectos/Generar Dissolve 2D (LK-02)`, luego `02_Demo_2D`. Regenerar el fondo: `LumiKit/UI/Generar texturas del fondo (LK-66)`, luego las dos escenas. Regenerar Ajustes: borrar el prefab, `LumiKit/UI/Generar panel de Ajustes (LK-18)`, luego `01_MainMenu`.
   LK-27 🟡: `Assets/Editor/LumiKitExporter.cs` (menú `LumiKit/Exportar paquete (LK-27)`); la importación, con una exportación nueva al cerrar la fase 9; después Claude lee el paquete con `tar`. **LK-13 + LK-17 ✅ (Sesión 12).** Nuevos: `Systems/SceneLoader.cs`, `Systems/SceneMenu.cs`, `Assets/Editor/MainMenuSceneBuilder.cs` (genera y guarda `01_MainMenu`, D-013). Orden: `LumiKit/Audio/Añadir sonido de transición (LK-17)`, luego las dos escenas.
   Regenerar una fuente: atlas → `Import Font Features` → `FontFeatureCleaner` (spec de LK-22b). Regenerar el panel: STATE > Pendiente de verificación.
 No tocar: `Core/` y `Utils/` (LK-09, LK-49, LK-52, LK-18), `Demo/` (LK-10, LK-12), `SH_Outline2D.shader` y `SH_Glow2D.shader`, los cuatro widgets, `EffectDebugTester.cs` hasta que el usuario pida retirarlo,
