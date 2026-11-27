@@ -7,8 +7,8 @@ Una tarea por sesión. No adelantar fases. 3D: post-entrega (v1.1). VFX: fuera d
 | Fase | Tareas | Entregable |
 |---|---|---|
 | 0–7 | Andamiaje, LK-09, LK-12, LK-10, LK-11a, LK-11b, LK-49, LK-22a, LK-50, LK-51, LK-22b, LK-52, LK-23, LK-01, LK-24, LK-03, LK-20, LK-14, LK-13, LK-17 | MVP 2D, cerradas; detalle en `docs/archive/MVP_SCOPE_2026-10.md` y en el tag `mvp-1.0`. LK-20, sin Lumi, pasa a "—" (Sesión 13) |
-| 9 | LK-60 · en orden, con su tiempo máximo: 1. LK-18 (3 h) · 2. LK-66 (1,5 h) · 3. LK-02 (5 h, usuario, 2026-11-26) · 4. LK-65 (2 h) · 5. LK-67 (2 h) · 6. LK-54 (1,5 h) · 7. LK-25 (1 h) · 8. LK-27 (tras la congelación) | Entrega SENA 2026-11-28 (sustentación: 2026-11-30). **Activa (Sesión 15)**. Congelación: sábado 2026-11-28, 14:00; lo que no esté en ✅ se queda fuera. Tarea que pase del doble de su tiempo: Claude para y avisa |
-| v1.1 | LK-62, LK-63, LK-21, LK-04, LK-05, LK-15, LK-53, LK-58, LK-61, LK-55, LK-57, LK-68 | Post-entrega |
+| 9 | LK-60 · en orden, con su tiempo máximo: 1. LK-18 (3 h) · 2. LK-66 (1,5 h) · 3. LK-02 (5 h, usuario, 2026-11-26) · 4. LK-65 (2 h) · 5. LK-67 (2 h) · 6. LK-53 (1,5 h; si no sale limpio, se descarta y el Glow queda como está) · 7. LK-54 (1,5 h) · 8. ensayo de LK-27, sábado 9:00 (exportar, importar en un proyecto URP vacío y probar los tres efectos) · 9. LK-25 (1 h) · 10. LK-27 (tras la congelación). Orden del 4 al 9: usuario, 2026-11-27 | Entrega SENA 2026-11-28 (sustentación: 2026-11-30). **Activa (Sesión 15)**. Congelación: sábado 2026-11-28, 14:00; lo que no esté en ✅ se queda fuera. Tarea que pase del doble de su tiempo: Claude para y avisa |
+| v1.1 | LK-62, LK-63, LK-21, LK-04, LK-05, LK-15, LK-58, LK-61, LK-55, LK-57, LK-68 | Post-entrega |
 | — | LK-06, LK-07, LK-08, LK-16 | VFX: fuera de la entrega SENA |
 
 ## Ítems
@@ -58,7 +58,7 @@ Una tarea por sesión. No adelantar fases. 3D: post-entrega (v1.1). VFX: fuera d
 | LK-50 | Componente de botón con la jerarquía del GDD §2.7 | UI | 3 | ✅ |
 | LK-51 | Arte de interfaz: sprites propios del pack | Arte | 3 | ✅ |
 | LK-52 | Valor editable en el slider y foco de texto para los atajos | UI | 4 | ✅ |
-| LK-53 | Halo de LK-03 sin capas (fundido entre anillos o más muestras); máximo del `EFF` de 2 a 5 | Shader | v1.1 | ⬜ |
+| LK-53 | Halo de LK-03 sin capas (fundido entre anillos o más muestras); máximo del `EFF` de 2 a 5. Vuelve a la fase 9 (usuario, 2026-11-27): el halo se ve escalonado y tosco también a intensidad normal. Tope 1,5 h; si no sale limpio, se descarta | Shader | 9 | ⬜ |
 | LK-54 | Botón "Comparar" en pantalla e indicador de controles (GDD líneas 59 y 137; fila 9 de LK-60); quita el texto fijo de `02_Demo_2D` | UI | 9 | ⬜ |
 | LK-55 | Composición de `02_Demo_2D` a 4:3 | Escena | v1.1 | ⬜ |
 | LK-56 | Versiones Shader Graph de LK-01, LK-02 y LK-03 (D-010) | Futura v1.1 | — | ⬜ |

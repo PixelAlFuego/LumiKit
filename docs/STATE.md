@@ -5,14 +5,14 @@ Actualizado: 2026-11-27 · Sesión 16 (en curso)
 - **MVP 2D entregado** (2026-10-02): build de Windows, `.unitypackage` (LK-27 🟡: falta la prueba de importación) y vídeo (LK-37 ✅, Sesión 13). Tag `mvp-1.0` en `9bc896e`. Fases 0 a 7 cerradas (tags `cp-01` a `cp-06`; LK-20, sin Lumi, pasa a "—"); LK-02, en la fase 9.
 - **Modo sprint cerrado** (Sesión 13, sin decisión nueva): alcance en `docs/archive/MVP_SCOPE_2026-10.md`; lo aparcado y lo de fuera, en el BACKLOG (LK-53 a LK-59). Cómo verificar en Unity: `docs/PASOS_UNITY.md`.
 - **Modo entrega** (usuario, Sesión 15): congelación el sábado 2026-11-28 a las 14:00; lo que no esté en ✅ se queda fuera. Si una tarea pasa del doble de su tiempo máximo (BACKLOG > fase 9), Claude para y avisa. Push: todos los `chore(...)` suben a `develop` al final de cada sesión; el código, sólo al cerrar en ✅ (usuario, Sesión 15).
-- **Fase activa: 9** (Entrega SENA 2026-11-28; orden y tiempos en el BACKLOG, Sesión 15). **LK-60 ✅** y **LK-18 ✅** (usuario, 2026-11-26; tag `cp-07-ajustes`). **LK-66 ✅** (usuario, 2026-11-26; tag `cp-08-fondo`). **LK-02 ✅** (usuario, 2026-11-27; tag `cp-09-dissolve`). **Siguiente tarea:** LK-65. **LK-27 🟡**, último paso de la fase 9, tras la congelación. Rama de trabajo: `develop`, creada desde `main` tras la fusión de la Sesión 13.
+- **Fase activa: 9** (Entrega SENA 2026-11-28; orden y tiempos en el BACKLOG, Sesión 15). **LK-60 ✅** y **LK-18 ✅** (usuario, 2026-11-26; tag `cp-07-ajustes`). **LK-66 ✅** (usuario, 2026-11-26; tag `cp-08-fondo`). **LK-02 ✅** (usuario, 2026-11-27; tag `cp-09-dissolve`). **Siguiente tarea:** LK-65. **LK-27 🟡**: ensayo el sábado a las 9:00, antes de LK-25; la exportación final, tras la congelación (BACKLOG > fase 9). Rama de trabajo: `develop`, creada desde `main` tras la fusión de la Sesión 13.
 
 ## Últimas 3 sesiones
 | Sesión | Fecha | Tarea | Resultado | Commit |
 |---|---|---|---|---|
 | 14 | 2026-11-19 y 25 | Alcance de CLAUDE.md por fases · hoja de ruta de las fases 9 a 12 (LK-60 a LK-64) · diff de `02_Demo_2D` · LK-60: capturas y spec · push de `develop` · `git restore` de `02_Demo_2D` · regla de push de `chore` | 🟠 LK-60 | d69dac0 · aa42a88 · 9400eca · 5bc06fd · 2012f9a · 3b7fc5b |
 | 15 | 2026-11-26 | MCP reconectado · modo entrega: la fase 9 pasa a Entrega SENA 2026-11-28 (LK-65 a LK-67; fases 10 a 12 a la 9 o a v1.1) · LK-60: casillas · `SPR_Lumi` · mixer expuesto · LK-18 · cierre de LK-60 y LK-18 · Version 1.0.0 · LK-66 · LK-02 | ✅ LK-60 · ✅ LK-18 · ✅ LK-66 · 🟡 LK-02 | 5204c6a · 01ab617 · f304e50 · a33fb41 · f0271fd · 60b5321 · 470290a · d42d37b · 6a1ac9b · 8bd1d1b · 5d103a3 · 6c49ef0 |
-| 16 | 2026-11-27 | Cierre de LK-02 (LK-68, deuda de LK-02) | ✅ LK-02 | este commit |
+| 16 | 2026-11-27 | Cierre de LK-02 · fase 9: vuelve LK-53 y ensayo de LK-27 (LK-68, deuda de LK-02) | ✅ LK-02 | este commit |
 
 Sesiones 00 a 12 archivadas en `docs/archive/sesiones_2026-Q3.md`; desde la 13, en `docs/archive/sesiones_2026-Q4.md`. El número de sesión cambia al cerrarla aquí; lo hecho no se renumera (usuario, Sesión 12).
 
@@ -33,7 +33,7 @@ Criterios sin confirmar (usuario):
 
 ## Dudas abiertas y bloqueos
 - **LK-13 + LK-17, sin certeza:** `Application.CanStreamedLevelBeLoaded` (existe en 6000.0, sin ver si está obsoleto) y `characterSpacing` de TMP en centésimas de em.
-- **LK-03, limitación conocida** (usuario, 2026-10-02): a intensidad alta el halo muestra capas (cebolla, 4 anillos de muestras). Máximo del `EFF` a 2, medido en una simulación en CPU (capas tenues desde 2, claras desde 2,5), no en Unity; **a 2 siguen** (usuario, cierre de LK-13). Arreglo: LK-53 (v1.1).
+- **LK-03, limitación conocida** (usuario, 2026-10-02): a intensidad alta el halo muestra capas (cebolla, 4 anillos de muestras). Máximo del `EFF` a 2, medido en una simulación en CPU (capas tenues desde 2, claras desde 2,5), no en Unity; **a 2 siguen** (usuario, cierre de LK-13). Arreglo: LK-53, de vuelta en la fase 9 (usuario, 2026-11-27: escalonado también a intensidad normal; 1,5 h o se descarta).
 - **Audio (LK-23).** Por LFS: `Audio/SFX/` con los cinco `SFX_UI_*`, recortados por el usuario (Sesión 12), y `Audio/Music/MUS_Ambient_Loop.mp3`.
   **`SFX_UI_Error` y `SFX_UI_Transition` no entran en LK-23**: el primero espera avisos en pantalla y el segundo el cambio de escena de LK-17. Música en MP3 (usuario, Sesión 09): de WAV (64 MB) a MP3 (4 MB), Streaming, Vorbis al 70 %, sin preload; en WAV no bajaba de 5 MB y recortar
   el bucle lo rompía. `*.mp3` por LFS; nada referenciaba el `.wav`. Hueco en el bucle → el usuario la pasa a OGG. `MUS_` en CONVENTIONS (Sesión 12). Mixer del usuario (D-011): `Assets/LumiKit/Audio/Mixers/AMX_LumiKit.mixer`, grupos UI (−6 dB) y Music. Hover: quitado en LK-18 (`_playHover`, apagado).
@@ -45,7 +45,7 @@ Criterios sin confirmar (usuario):
 - **El `.unitypackage` v0.1 del 2026-10-02 trae 10 scripts de fuera del pack** (LK-27): los 7 de `Assets/Editor/` sin su asmdef, 2 de `TutorialInfo/` y `EffectDebugTester.cs`.
   Si se entregó a alguien, lo sustituye v0.1.1. Para LK-26: TMP Essentials, lista del build y capa 6 `Selectable` (spec de LK-27 > Fuera de alcance).
 - **El exportador no sobrescribe** (`Assets/Editor/LumiKitExporter.cs:57`; nombre fijo `LumiKit_MVP_v0.1.1`): `Exports/LumiKit_MVP_v0.1.1.unitypackage` existe (2026-11-13) y no se lee (usuario, Sesión 14).
-  La exportación nueva de LK-27 abortaría mientras siga ahí. Al cerrar la fase 9, el nombre sale de `PlayerSettings.bundleVersion` (`1.0.0`, usuario, `d42d37b`), no de la constante (usuario, Sesión 14; BACKLOG > LK-27).
+  La exportación nueva de LK-27 abortaría mientras siga ahí. Antes del ensayo (sábado 9:00; usuario, 2026-11-27), el nombre sale de `PlayerSettings.bundleVersion` (`1.0.0`, usuario, `d42d37b`), no de la constante (usuario, Sesión 14; BACKLOG > LK-27).
 - **LK-02, decisiones aceptadas** (usuario, 2026-11-27; spec > Fórmula, Ruido y Posición): `DissolveAssetBuilder` aparte, que repite las cuatro utilidades de `EffectAssetBuilder` (deuda: unificarlos, LK-68, v1.1) · Lumi en (0, 0), escala 1 · Ciclo de 4 s · borde como emisión sumada (intensidad 0, sin borde) y grosor 0,05 · ruido ecualizado y con desplazamiento por octava · PNG RGBA y no PNG-8 (GDD línea 1131) · compresión Normal Quality, sin escalones con zoom máximo · `_NoiseTexture`, nombre de la spec vieja.
   `SPR_Lumi.png` tiene píxeles sueltos casi transparentes (alfa ≤ 35) en el borde izquierdo y arriba a la derecha: no generan islas en su collider (verificador). Los colliders del cristal (43 caminos) y de la runa (22) sí tienen islas, todas dentro de su dibujo: estaban antes (LK-14).
 - **Comentarios que LK-02 deja obsoletos**, sin tocar: `EffectAssetBuilder.cs:16` ("LK-03 y LK-02 añaden aquí su menú"), `DemoSceneBuilder.cs:56` ("los dos sprites") y `:120` (sólo nombra cristal y runa).
