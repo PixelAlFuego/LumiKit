@@ -43,7 +43,11 @@ AudioMixerController:
   m_SuspendThreshold: -80
   m_EnableSuspend: 1
   m_UpdateMode: 0
-  m_ExposedParameters: []
+  m_ExposedParameters:
+  - guid: 4e6e454350439bc43b8aeb3a54333328
+    name: MusicVolume
+  - guid: 5b4444839b67f7e46a95bef24734ed22
+    name: UIVolume
   m_AudioMixerGroupViews:
   - guids:
     - 75f35dee59204574899dc05ae2707204
