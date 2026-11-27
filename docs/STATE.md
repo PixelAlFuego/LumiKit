@@ -1,24 +1,23 @@
 # Estado del proyecto
-Actualizado: 2026-11-26 · Sesión 15 (cerrada; la 16 empieza con la prueba de LK-02)
+Actualizado: 2026-11-27 · Sesión 16 (en curso)
 
 ## Ahora
 - **MVP 2D entregado** (2026-10-02): build de Windows, `.unitypackage` (LK-27 🟡: falta la prueba de importación) y vídeo (LK-37 ✅, Sesión 13). Tag `mvp-1.0` en `9bc896e`. Fases 0 a 7 cerradas (tags `cp-01` a `cp-06`; LK-20, sin Lumi, pasa a "—"); LK-02, en la fase 9.
 - **Modo sprint cerrado** (Sesión 13, sin decisión nueva): alcance en `docs/archive/MVP_SCOPE_2026-10.md`; lo aparcado y lo de fuera, en el BACKLOG (LK-53 a LK-59). Cómo verificar en Unity: `docs/PASOS_UNITY.md`.
 - **Modo entrega** (usuario, Sesión 15): congelación el sábado 2026-11-28 a las 14:00; lo que no esté en ✅ se queda fuera. Si una tarea pasa del doble de su tiempo máximo (BACKLOG > fase 9), Claude para y avisa. Push: todos los `chore(...)` suben a `develop` al final de cada sesión; el código, sólo al cerrar en ✅ (usuario, Sesión 15).
-- **Fase activa: 9** (Entrega SENA 2026-11-28; orden y tiempos en el BACKLOG, Sesión 15). **LK-60 ✅** y **LK-18 ✅** (usuario, 2026-11-26; tag `cp-07-ajustes`). **LK-66 ✅** (usuario, 2026-11-26; tag `cp-08-fondo`). **LK-02 🟡** (spec `docs/specs/LK-02_Dissolve2D.md`): falta la prueba del usuario. **Siguiente tarea:** LK-65. **LK-27 🟡**, último paso de la fase 9, tras la congelación. Rama de trabajo: `develop`, creada desde `main` tras la fusión de la Sesión 13.
+- **Fase activa: 9** (Entrega SENA 2026-11-28; orden y tiempos en el BACKLOG, Sesión 15). **LK-60 ✅** y **LK-18 ✅** (usuario, 2026-11-26; tag `cp-07-ajustes`). **LK-66 ✅** (usuario, 2026-11-26; tag `cp-08-fondo`). **LK-02 ✅** (usuario, 2026-11-27; tag `cp-09-dissolve`). **Siguiente tarea:** LK-65. **LK-27 🟡**, último paso de la fase 9, tras la congelación. Rama de trabajo: `develop`, creada desde `main` tras la fusión de la Sesión 13.
 
 ## Últimas 3 sesiones
 | Sesión | Fecha | Tarea | Resultado | Commit |
 |---|---|---|---|---|
-| 13 | 2026-10-28, 29, 11-10, 11 y 12 | Cierre del MVP: render del build y tag `mvp-1.0` · salida del modo sprint (fase 8, LK-53 a LK-59) · `PASOS_UNITY.md` · LK-37 y LK-27 · push · cierre sin commit de tarea · LK-20 a "—" · `_Development/` · criterios de LK-13, LK-14 y LK-24 confirmados · tirón del editor, diagnosticado y cerrado · MCP fijado a `v10.2.0` y su lock · `verificador` en Sonnet · LK-27: exportador | ✅ LK-37 · 🟡 LK-27 | 9bc896e · 5e26f88 · f7b3204 · 4e5734a · b3b754c · 968ada4 · 2332d07 · 326e8ff · eb9decb · be2a80e · a2bf348 · c67e282 · 65a739a |
 | 14 | 2026-11-19 y 25 | Alcance de CLAUDE.md por fases · hoja de ruta de las fases 9 a 12 (LK-60 a LK-64) · diff de `02_Demo_2D` · LK-60: capturas y spec · push de `develop` · `git restore` de `02_Demo_2D` · regla de push de `chore` | 🟠 LK-60 | d69dac0 · aa42a88 · 9400eca · 5bc06fd · 2012f9a · 3b7fc5b |
-| 15 | 2026-11-26 | MCP reconectado · modo entrega: la fase 9 pasa a Entrega SENA 2026-11-28 (LK-65 a LK-67; fases 10 a 12 a la 9 o a v1.1) · LK-60: casillas · `SPR_Lumi` · mixer expuesto · LK-18 · cierre de LK-60 y LK-18 · Version 1.0.0 · LK-66 · LK-02 | ✅ LK-60 · ✅ LK-18 · ✅ LK-66 · 🟡 LK-02 | 5204c6a · 01ab617 · f304e50 · a33fb41 · f0271fd · 60b5321 · 470290a · d42d37b · 6a1ac9b · 8bd1d1b · este commit |
+| 15 | 2026-11-26 | MCP reconectado · modo entrega: la fase 9 pasa a Entrega SENA 2026-11-28 (LK-65 a LK-67; fases 10 a 12 a la 9 o a v1.1) · LK-60: casillas · `SPR_Lumi` · mixer expuesto · LK-18 · cierre de LK-60 y LK-18 · Version 1.0.0 · LK-66 · LK-02 | ✅ LK-60 · ✅ LK-18 · ✅ LK-66 · 🟡 LK-02 | 5204c6a · 01ab617 · f304e50 · a33fb41 · f0271fd · 60b5321 · 470290a · d42d37b · 6a1ac9b · 8bd1d1b · 5d103a3 · 6c49ef0 |
+| 16 | 2026-11-27 | Cierre de LK-02 (LK-68, deuda de LK-02) | ✅ LK-02 | este commit |
 
-Sesiones 00 a 12 archivadas en `docs/archive/sesiones_2026-Q3.md`. El número de sesión cambia al cerrarla aquí; lo hecho no se renumera (usuario, Sesión 12).
+Sesiones 00 a 12 archivadas en `docs/archive/sesiones_2026-Q3.md`; desde la 13, en `docs/archive/sesiones_2026-Q4.md`. El número de sesión cambia al cerrarla aquí; lo hecho no se renumera (usuario, Sesión 12).
 
 ## Pendiente de verificación en Unity
 Criterios sin confirmar (usuario):
-- [ ] LK-02 (spec > Criterios), pasos en `docs/PASOS_UNITY.md`. Ya por MCP (verificador, 2026-11-26): compila sin avisos, el menú genera ruido, material y `EFF` y relanzarlo da hashes iguales, collider de Lumi de 1 camino sin islas, Play con 0 entradas, captura a 1920×1080 con los tres a la vista (`Temp/Captures/lk02_demo_play.png`), `.mat` iguales tras Stop. Controles, Ciclo, TAB, selección y zoom, sin comprobar.
 - [ ] LK-27 (spec > Criterios), **con una exportación nueva al cerrar la fase 9** (usuario, Sesión 14): el menú exporta sin errores y sin cambios en git;
   se importa en un proyecto Universal 2D nuevo sin errores ni rosados; Play del menú a la demo y vuelta. Después, Claude lee el paquete. El v0.1.1 del 2026-11-13 no se lee: Dudas > exportador.
 ## Entorno confirmado
@@ -47,7 +46,7 @@ Criterios sin confirmar (usuario):
   Si se entregó a alguien, lo sustituye v0.1.1. Para LK-26: TMP Essentials, lista del build y capa 6 `Selectable` (spec de LK-27 > Fuera de alcance).
 - **El exportador no sobrescribe** (`Assets/Editor/LumiKitExporter.cs:57`; nombre fijo `LumiKit_MVP_v0.1.1`): `Exports/LumiKit_MVP_v0.1.1.unitypackage` existe (2026-11-13) y no se lee (usuario, Sesión 14).
   La exportación nueva de LK-27 abortaría mientras siga ahí. Al cerrar la fase 9, el nombre sale de `PlayerSettings.bundleVersion` (`1.0.0`, usuario, `d42d37b`), no de la constante (usuario, Sesión 14; BACKLOG > LK-27).
-- **LK-02, decidido por Code, revisar** (spec > Fórmula, Ruido y Posición): `DissolveAssetBuilder` aparte, que repite las cuatro utilidades de `EffectAssetBuilder` (✅, sin autorización para tocarlo) · Lumi en (0, 0), escala 1 · Ciclo de 4 s · borde como emisión sumada (intensidad 0, sin borde) · ruido ecualizado y con desplazamiento por octava · PNG RGBA y no PNG-8 (GDD línea 1131) · compresión Normal Quality del GDD: con zoom máximo el usuario mira si hay escalones · `_NoiseTexture`, nombre de la spec vieja.
+- **LK-02, decisiones aceptadas** (usuario, 2026-11-27; spec > Fórmula, Ruido y Posición): `DissolveAssetBuilder` aparte, que repite las cuatro utilidades de `EffectAssetBuilder` (deuda: unificarlos, LK-68, v1.1) · Lumi en (0, 0), escala 1 · Ciclo de 4 s · borde como emisión sumada (intensidad 0, sin borde) y grosor 0,05 · ruido ecualizado y con desplazamiento por octava · PNG RGBA y no PNG-8 (GDD línea 1131) · compresión Normal Quality, sin escalones con zoom máximo · `_NoiseTexture`, nombre de la spec vieja.
   `SPR_Lumi.png` tiene píxeles sueltos casi transparentes (alfa ≤ 35) en el borde izquierdo y arriba a la derecha: no generan islas en su collider (verificador). Los colliders del cristal (43 caminos) y de la runa (22) sí tienen islas, todas dentro de su dibujo: estaban antes (LK-14).
 - **Comentarios que LK-02 deja obsoletos**, sin tocar: `EffectAssetBuilder.cs:16` ("LK-03 y LK-02 añaden aquí su menú"), `DemoSceneBuilder.cs:56` ("los dos sprites") y `:120` (sólo nombra cristal y runa).
 - **`Assets/_Development/` tras cerrar la Fase 5** (usuario, Sesión 13). No se borra ni se toca ningún asset todavía.
@@ -90,7 +89,7 @@ Criterios sin confirmar (usuario):
 - Ramas: `main` (entregas y versiones), `sprint/mvp` (Sesión 11, desde el tag `v0.3-pre-mcp`; en `origin` desde la Sesión 12; cerrada) y `develop` (Sesión 13: rama de trabajo, en `origin`). `feature/LK-XX-*` del GDD §4.9, aún no creadas.
 
 ## Handoff
-**Sesión 15 (2026-11-26):** modo entrega, fase 9. LK-60 y LK-18 ✅ (`cp-07-ajustes`); LK-66 ✅ (`cp-08-fondo`); LK-02 🟡, falta la prueba del usuario (`docs/PASOS_UNITY.md`): con "verificado LK-02", cierre, tag y push de `develop`, que sube también este `chore(docs)`; después, LK-65 (2 h). Regenerar el Dissolve: `LumiKit/Efectos/Generar Dissolve 2D (LK-02)`, luego `02_Demo_2D`. Regenerar el fondo: `LumiKit/UI/Generar texturas del fondo (LK-66)`, luego las dos escenas. Regenerar Ajustes: borrar el prefab, `LumiKit/UI/Generar panel de Ajustes (LK-18)`, luego `01_MainMenu`.
+**Sesión 16 (2026-11-27):** modo entrega, fase 9. LK-60 y LK-18 ✅ (`cp-07-ajustes`); LK-66 ✅ (`cp-08-fondo`); LK-02 ✅ (`cp-09-dissolve`). Siguiente: LK-65 (2 h). Regenerar el Dissolve: `LumiKit/Efectos/Generar Dissolve 2D (LK-02)`, luego `02_Demo_2D`. Regenerar el fondo: `LumiKit/UI/Generar texturas del fondo (LK-66)`, luego las dos escenas. Regenerar Ajustes: borrar el prefab, `LumiKit/UI/Generar panel de Ajustes (LK-18)`, luego `01_MainMenu`.
   LK-27 🟡: `Assets/Editor/LumiKitExporter.cs` (menú `LumiKit/Exportar paquete (LK-27)`); la importación, con una exportación nueva al cerrar la fase 9; después Claude lee el paquete con `tar`. **LK-13 + LK-17 ✅ (Sesión 12).** Nuevos: `Systems/SceneLoader.cs`, `Systems/SceneMenu.cs`, `Assets/Editor/MainMenuSceneBuilder.cs` (genera y guarda `01_MainMenu`, D-013). Orden: `LumiKit/Audio/Añadir sonido de transición (LK-17)`, luego las dos escenas.
   Regenerar una fuente: atlas → `Import Font Features` → `FontFeatureCleaner` (spec de LK-22b). Regenerar el panel: STATE > Pendiente de verificación.
 No tocar: `Core/` y `Utils/` (LK-09, LK-49, LK-52, LK-18), `Demo/` (LK-10, LK-12), `SH_Outline2D.shader` y `SH_Glow2D.shader`, los cuatro widgets, `EffectDebugTester.cs` hasta que el usuario pida retirarlo,
