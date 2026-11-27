@@ -65,6 +65,14 @@ namespace LumiKit.Demo
                 return;
             }
 
+            // LK-65: con un panel modal abierto (Ajustes), ni zoom ni paneo. El paneo en curso se
+            // corta: si no, al cerrar saltaría desde la última posición del cursor.
+            if (ModalPanel.IsAnyOpen)
+            {
+                _isPanning = false;
+                return;
+            }
+
             Keyboard keyboard = Keyboard.current;
             Mouse mouse = Mouse.current;
             bool pointerOverUI = IsPointerOverUI();

@@ -9,6 +9,7 @@ using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.Rendering.Universal;
 using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 
 namespace LumiKit.Editor
 {
@@ -22,6 +23,8 @@ namespace LumiKit.Editor
     /// el propio generador (D-013). Sin diálogos: el verificador lo lanza por Unity MCP.
     /// El HUD y el audio no se duplican aquí: los montan ParameterPanelBuilder y UIAudioBuilder.
     /// El botón "Menú" sale de MainMenuSceneBuilder.BuildSceneMenu (LK-13).
+    /// LK-65: la barra superior ("Menú", la zona y "Ajustes"), PRF_SettingsPanel con ModalPanel y el
+    /// panel de parámetros bajo la barra. Sólo en esta escena: el menú principal no lleva barra.
     /// </remarks>
     public static class DemoSceneBuilder
     {
@@ -72,6 +75,21 @@ namespace LumiKit.Editor
         private const string MENU_BUTTON_LABEL = "Menú";
         private const string MENU_SCENE_NAME = "01_MainMenu";
 
+        // Barra superior (LK-65, GDD línea 135). Mide lo mismo que la cabecera del panel (48, GDD
+        // línea 609): derivada de LumiTheme y no literal (D-007), sin tocar LumiTheme.
+        private const string TOP_BAR_NAME = "TopBar";
+        private const string TOP_BAR_BORDER_NAME = "Border";
+        private const float TOP_BAR_HEIGHT = LumiTheme.PANEL_HEADER_HEIGHT;
+        private const string ZONE_NAME = "ZoneName";
+        private const string ZONE_TEXT = "Demo 2D";
+        private const string SPACER_NAME = "Spacer";
+        private const string SETTINGS_BUTTON_NAME = "SettingsButton";
+        private const string SETTINGS_BUTTON_LABEL = "Ajustes";
+        // LK-18: el mismo prefab que monta MainMenuSceneBuilder.
+        private const string SETTINGS_PREFAB_PATH = "Assets/LumiKit/Prefabs/UI/PRF_SettingsPanel.prefab";
+        // Familia Display, la del nombre del efecto en la cabecera del panel.
+        private const string ZONE_FONT_PATH = "Assets/LumiKit/Fonts/SpaceGrotesk-Medium SDF.asset";
+
         // ── Menús ──────────────────────────────────────────────────────────────────────
 
         [MenuItem("LumiKit/Escenas/Generar 02_Demo_2D (LK-14)", false, 400)]
@@ -87,6 +105,7 @@ namespace LumiKit.Editor
             List<string> missing = check.FindMissing();
             AddIfMissing(missing, AssetDatabase.LoadAssetAtPath<GameObject>(PANEL_PREFAB_PATH), PANEL_PREFAB_PATH);
             AddIfMissing(missing, AssetDatabase.LoadAssetAtPath<GameObject>(AUDIO_PREFAB_PATH), AUDIO_PREFAB_PATH);
+            AddIfMissing(missing, AssetDatabase.LoadAssetAtPath<GameObject>(SETTINGS_PREFAB_PATH), SETTINGS_PREFAB_PATH);
             AddIfMissing(missing, AssetDatabase.LoadAssetAtPath<SceneAsset>(SCENE_PATH), SCENE_PATH);
             SceneBackgroundBuilder.AddMissingAssets(missing);
             if (missing.Count > 0)
@@ -131,6 +150,10 @@ namespace LumiKit.Editor
             UIAudioBuilder.MountInScene();
             BuildControlsHint(assets.HintFont);
             BuildMenuButton();
+            // LK-65: "Menú" pasa a la barra; el panel de parámetros baja bajo ella y Ajustes, encima de todo.
+            SceneMenu settingsMenu = BuildTopBar(assets.ZoneFont);
+            OffsetParameterPanel();
+            MountSettingsPanel(settingsMenu);
 
             if (!CheckMounted(selector))
             {
@@ -352,8 +375,10 @@ namespace LumiKit.Editor
         }
 
         /// <summary>
-        /// Botón "Menú" (LK-13) arriba a la izquierda: un SceneMenu de una entrada que vuelve a
-        /// 01_MainMenu. Último hijo del lienzo, para que nada se pinte ni reciba clics por encima.
+        /// Botón "Menú" (LK-13): un SceneMenu de una entrada que vuelve a 01_MainMenu. Nace en el
+        /// lienzo y BuildTopBar lo pasa a la barra (LK-65), cuyo layout le pone anclas y posición.
+        /// Secondary (LK-65): el Tertiary se veía poco (fila 18 de LK-60). Sin ContentSizeFitter:
+        /// su padre final es un layout group.
         /// </summary>
         private static void BuildMenuButton()
         {
@@ -365,11 +390,11 @@ namespace LumiKit.Editor
             }
 
             SceneMenu menu = MainMenuSceneBuilder.BuildSceneMenu(
-                canvas.transform, MENU_BUTTON_NAME, 0f, true,
+                canvas.transform, MENU_BUTTON_NAME, 0f, false,
                 new[]
                 {
                     new MainMenuSceneBuilder.EntrySpec(
-                        MENU_BUTTON_LABEL, LumiButtonStyle.Tertiary, MenuAction.LoadScene, MENU_SCENE_NAME)
+                        MENU_BUTTON_LABEL, LumiButtonStyle.Secondary, MenuAction.LoadScene, MENU_SCENE_NAME)
                 });
 
             RectTransform rect = (RectTransform)menu.transform;
@@ -378,6 +403,265 @@ namespace LumiKit.Editor
             rect.pivot = new Vector2(0f, 1f);
             rect.anchoredPosition = new Vector2(LumiTheme.PANEL_PADDING, -LumiTheme.PANEL_PADDING);
             rect.SetAsLastSibling();
+        }
+
+        /// <summary>
+        /// Barra superior (LK-65): fija arriba, a lo ancho y de TOP_BAR_HEIGHT, con "Menú", el
+        /// nombre de la zona, un hueco y "Ajustes". Devuelve el SceneMenu de "Ajustes", que enlaza
+        /// MountSettingsPanel.
+        /// </summary>
+        /// <remarks>
+        /// Ni el fondo ni el borde reciben rayos: con el cursor sobre la barra fuera de sus botones,
+        /// IsPointerOverGameObject es false y un objeto que quede debajo se sigue seleccionando.
+        /// </remarks>
+        private static SceneMenu BuildTopBar(TMP_FontAsset zoneFont)
+        {
+            GameObject canvas = GameObject.Find(CANVAS_NAME);
+            if (canvas == null)
+            {
+                // CheckMounted lo da por fallo: sin lienzo tampoco hay panel.
+                return null;
+            }
+
+            GameObject bar = CreateUIObject(TOP_BAR_NAME, canvas.transform);
+            RectTransform rect = (RectTransform)bar.transform;
+            rect.anchorMin = new Vector2(0f, 1f);
+            rect.anchorMax = new Vector2(1f, 1f);
+            rect.pivot = new Vector2(0.5f, 1f);
+            rect.anchoredPosition = Vector2.zero;
+            rect.sizeDelta = new Vector2(0f, TOP_BAR_HEIGHT);
+
+            Image background = bar.AddComponent<Image>();
+            background.color = LumiTheme.Surface;
+            background.raycastTarget = false;
+
+            // Borde inferior de 1 px, como el borde izquierdo del panel. Fuera del layout.
+            GameObject borderObject = CreateUIObject(TOP_BAR_BORDER_NAME, bar.transform);
+            borderObject.AddComponent<LayoutElement>().ignoreLayout = true;
+            RectTransform borderRect = (RectTransform)borderObject.transform;
+            borderRect.anchorMin = Vector2.zero;
+            borderRect.anchorMax = new Vector2(1f, 0f);
+            borderRect.pivot = new Vector2(0.5f, 0f);
+            borderRect.anchoredPosition = Vector2.zero;
+            borderRect.sizeDelta = new Vector2(0f, LumiTheme.PANEL_BORDER);
+            Image border = borderObject.AddComponent<Image>();
+            border.color = LumiTheme.Border;
+            border.raycastTarget = false;
+
+            int padding = (int)LumiTheme.PANEL_PADDING;
+            HorizontalLayoutGroup layout = bar.AddComponent<HorizontalLayoutGroup>();
+            layout.padding = new RectOffset(padding, padding, 0, 0);
+            layout.spacing = LumiTheme.PANEL_PADDING;
+            layout.childAlignment = TextAnchor.MiddleLeft;
+            layout.childControlWidth = true;
+            layout.childControlHeight = true;
+            layout.childForceExpandWidth = false;
+            layout.childForceExpandHeight = false;
+
+            // "Menú" nació en el lienzo (BuildMenuButton): primer hijo con layout de la barra.
+            GameObject menuButton = GameObject.Find(MENU_BUTTON_NAME);
+            if (menuButton != null)
+            {
+                menuButton.transform.SetParent(bar.transform, false);
+                DisableNavigation(menuButton.GetComponent<SceneMenu>());
+            }
+
+            TextMeshProUGUI zone = CreateUIObject(ZONE_NAME, bar.transform).AddComponent<TextMeshProUGUI>();
+            // Asignar la fuente cambia también el material al de su atlas.
+            zone.font = zoneFont;
+            zone.fontSize = LumiTheme.TEXT_H2;
+            zone.color = LumiTheme.TextPrimary;
+            zone.alignment = TextAlignmentOptions.MidlineLeft;
+            zone.textWrappingMode = TextWrappingModes.NoWrap;
+            zone.raycastTarget = false;
+            zone.text = ZONE_TEXT;
+
+            // Hueco flexible: empuja "Ajustes" al borde derecho.
+            CreateUIObject(SPACER_NAME, bar.transform).AddComponent<LayoutElement>().flexibleWidth = 1f;
+
+            SceneMenu settingsMenu = MainMenuSceneBuilder.BuildSceneMenu(
+                bar.transform, SETTINGS_BUTTON_NAME, 0f, false,
+                new[]
+                {
+                    new MainMenuSceneBuilder.EntrySpec(
+                        SETTINGS_BUTTON_LABEL, LumiButtonStyle.Secondary, MenuAction.OpenPanel, string.Empty)
+                });
+            DisableNavigation(settingsMenu);
+
+            bar.transform.SetAsLastSibling();
+            return settingsMenu;
+        }
+
+        /// <summary>
+        /// Botones de la barra sin navegación de teclado (revisor, LK-65). Con Mode None el clic no
+        /// los selecciona (Selectable.OnPointerDown): al cerrar Ajustes el foco no vuelve a la barra,
+        /// y WASD, que es también la acción Navigate de la UI, no lo mueve sin verse (LK-57) hasta
+        /// un slider del panel. Se cambia la plantilla: los botones se clonan de ella en Awake.
+        /// </summary>
+        private static void DisableNavigation(SceneMenu menu)
+        {
+            if (menu == null)
+            {
+                return;
+            }
+
+            LumiButton template =
+                new SerializedObject(menu).FindProperty("_buttonTemplate").objectReferenceValue as LumiButton;
+            if (template == null)
+            {
+                return;
+            }
+
+            Navigation navigation = template.navigation;
+            navigation.mode = Navigation.Mode.None;
+            template.navigation = navigation;
+        }
+
+        /// <summary>
+        /// La raíz del panel de parámetros, a pantalla completa en el prefab, baja TOP_BAR_HEIGHT por
+        /// arriba: la superficie se estira en vertical dentro de ella y empieza bajo la barra (LK-65).
+        /// </summary>
+        /// <remarks>
+        /// Aquí y no en ParameterPanelBuilder: su "Montar HUD" sirve también a escenas sin barra
+        /// (TestBench). Es una instancia de prefab: el cambio se registra como override.
+        /// </remarks>
+        private static void OffsetParameterPanel()
+        {
+            ParameterPanelUI panel = Object.FindFirstObjectByType<ParameterPanelUI>(FindObjectsInactive.Include);
+            if (panel == null)
+            {
+                // CheckMounted lo da por fallo.
+                return;
+            }
+
+            RectTransform rect = (RectTransform)panel.transform;
+            rect.offsetMax = new Vector2(0f, -TOP_BAR_HEIGHT);
+            PrefabUtility.RecordPrefabInstancePropertyModifications(rect);
+        }
+
+        /// <summary>
+        /// PRF_SettingsPanel (LK-18) en la demo, el mismo del menú: cerrado, último hijo del lienzo
+        /// (encima de la barra y del panel), con ModalPanel y enlazado a la entrada "Ajustes".
+        /// </summary>
+        /// <remarks>
+        /// Como MainMenuSceneBuilder.MountSettingsPanel (✅, privado, no se toca), con dos cambios:
+        /// recibe el SceneMenu de "Ajustes" (buscarlo encontraría antes "Menú") y añade ModalPanel
+        /// a la instancia de la escena, sin tocar el prefab ni AudioSettingsPanel.
+        /// </remarks>
+        private static void MountSettingsPanel(SceneMenu settingsMenu)
+        {
+            GameObject canvas = GameObject.Find(CANVAS_NAME);
+            if (canvas == null || settingsMenu == null)
+            {
+                // CheckMounted lo da por fallo.
+                return;
+            }
+
+            GameObject prefab = AssetDatabase.LoadAssetAtPath<GameObject>(SETTINGS_PREFAB_PATH);
+            GameObject panel = (GameObject)PrefabUtility.InstantiatePrefab(prefab, canvas.transform);
+            panel.transform.SetAsLastSibling();
+            panel.SetActive(false);
+            panel.AddComponent<ModalPanel>();
+
+            SerializedObject serialized = new SerializedObject(settingsMenu);
+            SerializedProperty list = serialized.FindProperty("_entries");
+            for (int i = 0; i < list.arraySize; i++)
+            {
+                SerializedProperty element = list.GetArrayElementAtIndex(i);
+                if (element.FindPropertyRelative("_action").enumValueIndex == (int)MenuAction.OpenPanel)
+                {
+                    element.FindPropertyRelative("_target").objectReferenceValue = panel;
+                }
+            }
+
+            serialized.ApplyModifiedPropertiesWithoutUndo();
+        }
+
+        /// <summary>
+        /// Lo que LK-65 tiene que dejar: barra sin rayos con sus dos botones, Ajustes cerrado,
+        /// último, con ModalPanel y enlazado, y el panel de parámetros bajo la barra.
+        /// </summary>
+        private static void CheckTopBar(List<string> missing)
+        {
+            GameObject bar = GameObject.Find(TOP_BAR_NAME);
+            if (bar == null)
+            {
+                missing.Add($"{TOP_BAR_NAME} (LK-65)");
+                return;
+            }
+
+            Image background = bar.GetComponent<Image>();
+            Transform borderTransform = bar.transform.Find(TOP_BAR_BORDER_NAME);
+            Image border = borderTransform != null ? borderTransform.GetComponent<Image>() : null;
+            if (background == null || background.raycastTarget || border == null || border.raycastTarget)
+            {
+                missing.Add("fondo y borde de la barra sin raycastTarget");
+            }
+
+            if (bar.transform.Find(MENU_BUTTON_NAME) == null)
+            {
+                missing.Add($"{MENU_BUTTON_NAME} dentro de la barra");
+            }
+
+            Transform settingsButton = bar.transform.Find(SETTINGS_BUTTON_NAME);
+            SceneMenu settingsMenu = settingsButton != null ? settingsButton.GetComponent<SceneMenu>() : null;
+            AudioSettingsPanel settings = Object.FindFirstObjectByType<AudioSettingsPanel>(FindObjectsInactive.Include);
+            if (settingsMenu == null || settings == null || !IsLinked(settingsMenu, settings.gameObject))
+            {
+                missing.Add("PRF_SettingsPanel enlazado a la entrada \"Ajustes\" de la barra");
+            }
+            else
+            {
+                Transform panelTransform = settings.transform;
+                bool isLast = panelTransform.GetSiblingIndex() == panelTransform.parent.childCount - 1;
+                if (settings.gameObject.activeSelf || !isLast || settings.GetComponent<ModalPanel>() == null)
+                {
+                    missing.Add("PRF_SettingsPanel cerrado, último hijo del lienzo y con ModalPanel");
+                }
+            }
+
+            ParameterPanelUI panel = Object.FindFirstObjectByType<ParameterPanelUI>(FindObjectsInactive.Include);
+            if (panel != null && !Mathf.Approximately(((RectTransform)panel.transform).offsetMax.y, -TOP_BAR_HEIGHT))
+            {
+                missing.Add("panel de parámetros bajo la barra");
+            }
+        }
+
+        /// <summary>Hay al menos una entrada OpenPanel y todas apuntan a target.</summary>
+        private static bool IsLinked(SceneMenu menu, GameObject target)
+        {
+            SerializedProperty list = new SerializedObject(menu).FindProperty("_entries");
+            bool found = false;
+            for (int i = 0; i < list.arraySize; i++)
+            {
+                SerializedProperty element = list.GetArrayElementAtIndex(i);
+                if (element.FindPropertyRelative("_action").enumValueIndex != (int)MenuAction.OpenPanel)
+                {
+                    continue;
+                }
+
+                if (element.FindPropertyRelative("_target").objectReferenceValue != target)
+                {
+                    return false;
+                }
+
+                found = true;
+            }
+
+            return found;
+        }
+
+        private static GameObject CreateUIObject(string name, Transform parent)
+        {
+            GameObject go = new GameObject(name, typeof(RectTransform));
+            int uiLayer = LayerMask.NameToLayer(UI_LAYER);
+            if (uiLayer >= 0)
+            {
+                go.layer = uiLayer;
+            }
+
+            go.transform.SetParent(parent, false);
+            return go;
         }
 
         /// <summary>
@@ -423,6 +707,8 @@ namespace LumiKit.Editor
                 missing.Add($"SceneMenu ({MENU_BUTTON_NAME})");
             }
 
+            CheckTopBar(missing);
+
             EffectController[] controllers = Object.FindObjectsByType<EffectController>(FindObjectsSortMode.None);
             for (int i = 0; i < controllers.Length; i++)
             {
@@ -464,6 +750,7 @@ namespace LumiKit.Editor
             public Material DissolveMaterial { get; private set; }
             public EffectDefinition DissolveDefinition { get; private set; }
             public TMP_FontAsset HintFont { get; private set; }
+            public TMP_FontAsset ZoneFont { get; private set; }
 
             public static DemoAssets Load()
             {
@@ -478,7 +765,8 @@ namespace LumiKit.Editor
                     Lumi = AssetDatabase.LoadAssetAtPath<Sprite>(LUMI_SPRITE_PATH),
                     DissolveMaterial = AssetDatabase.LoadAssetAtPath<Material>(DISSOLVE_MATERIAL_PATH),
                     DissolveDefinition = AssetDatabase.LoadAssetAtPath<EffectDefinition>(DISSOLVE_DEFINITION_PATH),
-                    HintFont = AssetDatabase.LoadAssetAtPath<TMP_FontAsset>(HINT_FONT_PATH)
+                    HintFont = AssetDatabase.LoadAssetAtPath<TMP_FontAsset>(HINT_FONT_PATH),
+                    ZoneFont = AssetDatabase.LoadAssetAtPath<TMP_FontAsset>(ZONE_FONT_PATH)
                 };
             }
 
@@ -495,6 +783,7 @@ namespace LumiKit.Editor
                 AddIfMissing(missing, DissolveMaterial, DISSOLVE_MATERIAL_PATH);
                 AddIfMissing(missing, DissolveDefinition, DISSOLVE_DEFINITION_PATH);
                 AddIfMissing(missing, HintFont, HINT_FONT_PATH);
+                AddIfMissing(missing, ZoneFont, ZONE_FONT_PATH);
                 return missing;
             }
         }

@@ -61,8 +61,9 @@ namespace LumiKit.Demo
                 return;
             }
 
-            // El clic sobre la UI no toca la selección: ni selecciona ni deselecciona.
-            if (IsPointerOverUI())
+            // El clic sobre la UI no toca la selección: ni selecciona ni deselecciona. Tampoco con
+            // un panel modal abierto (LK-65).
+            if (IsPointerOverUI() || ModalPanel.IsAnyOpen)
             {
                 return;
             }

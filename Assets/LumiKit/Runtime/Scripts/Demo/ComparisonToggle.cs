@@ -100,12 +100,14 @@ namespace LumiKit.Demo
 
         /// <summary>
         /// Objeto que debe verse sin efecto en este frame: el seleccionado mientras TAB está
-        /// pulsado, salvo que se esté escribiendo en un campo de texto (LK-52). Si no, null.
+        /// pulsado, salvo que se esté escribiendo en un campo de texto (LK-52) o haya un panel
+        /// modal abierto (LK-65). Si no, null.
         /// </summary>
         private EffectController GetDesiredTarget()
         {
             Keyboard keyboard = Keyboard.current;
-            if (keyboard == null || !keyboard.tabKey.isPressed || TextInputFocus.IsTyping)
+            if (keyboard == null || !keyboard.tabKey.isPressed || TextInputFocus.IsTyping ||
+                ModalPanel.IsAnyOpen)
             {
                 return null;
             }
