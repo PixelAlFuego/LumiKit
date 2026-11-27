@@ -4,7 +4,7 @@ Actualizado: 2026-11-26 · Sesión 15 (en curso)
 ## Ahora
 - **MVP 2D entregado** (2026-10-02): build de Windows, `.unitypackage` (LK-27 🟡: falta la prueba de importación) y vídeo (LK-37 ✅, Sesión 13). Tag `mvp-1.0` en `9bc896e`. Fases 0 a 7 cerradas (tags `cp-01` a `cp-06`; LK-20, sin Lumi, pasa a "—"); LK-02, en la fase 9.
 - **Modo sprint cerrado** (Sesión 13, sin decisión nueva): alcance en `docs/archive/MVP_SCOPE_2026-10.md`; lo aparcado y lo de fuera, en el BACKLOG (LK-53 a LK-59). Cómo verificar en Unity: `docs/PASOS_UNITY.md`.
-- **Modo entrega** (usuario, Sesión 15): congelación el sábado 2026-11-28 a las 14:00; lo que no esté en ✅ se queda fuera. Si una tarea pasa del doble de su tiempo máximo (BACKLOG > fase 9), Claude para y avisa.
+- **Modo entrega** (usuario, Sesión 15): congelación el sábado 2026-11-28 a las 14:00; lo que no esté en ✅ se queda fuera. Si una tarea pasa del doble de su tiempo máximo (BACKLOG > fase 9), Claude para y avisa. Push: todos los `chore(...)` suben a `develop` al final de cada sesión; el código, sólo al cerrar en ✅ (usuario, Sesión 15).
 - **Fase activa: 9** (Entrega SENA 2026-11-28; orden y tiempos en el BACKLOG, Sesión 15). **LK-60 🟡** (casillas marcadas por el usuario, 2026-11-26). Tarea activa: **LK-18**, plan pendiente de aprobación. **LK-27 🟡**, último paso de la fase 9, tras la congelación. Rama de trabajo: `develop`, creada desde `main` tras la fusión de la Sesión 13.
 
 ## Últimas 3 sesiones

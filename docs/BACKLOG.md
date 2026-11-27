@@ -70,7 +70,7 @@ Una tarea por sesión. No adelantar fases. 3D: post-entrega (v1.1). VFX: fuera d
 | LK-62 | Cámara orbital 3D | Sistema | v1.1 | ⬜ |
 | LK-63 | Selección de objetos 3D | Sistema | v1.1 | ⬜ |
 | LK-64 | Calidad y resolución en Ajustes (salen de LK-18) | UI | — | ⬜ |
-| LK-65 | Barra superior de `02_Demo_2D` (filas 1, 2 y 18 de LK-60): 48 px, nombre de la zona, "Menú" dentro y botón Ajustes; sin pestañas | UI | 9 | ⬜ |
+| LK-65 | Barra superior de `02_Demo_2D` (filas 1, 2 y 18 de LK-60): 48 px, nombre de la zona, "Menú" dentro y botón Ajustes; sin pestañas. Con Ajustes abierto en la demo, el panel bloquea también la cámara (WASD, rueda) y la selección, no sólo los clics | UI | 9 | ⬜ |
 | LK-66 | Fondo del GDD (línea 543) en `01_MainMenu` y `02_Demo_2D` (fila 22 de LK-60) y versión del menú desde `PlayerSettings.bundleVersion` (fila 23) | Escena | 9 | ⬜ |
 | LK-67 | Marca de selección que no sea un contorno cian (fila 19 de LK-60) y descripción breve del efecto en el panel (fila 6) | UI | 9 | ⬜ |
 
