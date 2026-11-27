@@ -65,10 +65,11 @@ namespace LumiKit.Editor
         private const float OBJECT_OFFSET_X = 1.5f;
         private static readonly Rect CameraBounds = new Rect(-4f, -3f, 8f, 6f);
 
-        // Temporal (usuario, Sesión 12): sin él, quien abra el build no sabe que existe TAB. Se quita
-        // cuando llegue el indicador de controles del GDD (línea 137). "·" está en el atlas (183).
+        // Indicador de controles (LK-54, GDD línea 137): ControlsIndicator lo desvanece a los 10 s y
+        // H lo trae o lo quita. "·" está en el atlas (183), y "H" también (72).
         private const string CONTROLS_HINT_NAME = "ControlsHint";
-        private const string CONTROLS_HINT_TEXT = "Clic: seleccionar · Clic derecho: mover · Rueda: zoom · TAB: comparar";
+        private const string CONTROLS_HINT_TEXT =
+            "Clic: seleccionar · Clic derecho: mover · Rueda: zoom · TAB: comparar · H: ayuda";
 
         // Botón de vuelta al menú (LK-13). Escape no: está reservado.
         private const string MENU_BUTTON_NAME = "MenuButton";
@@ -334,7 +335,7 @@ namespace LumiKit.Editor
         }
 
         /// <summary>
-        /// Texto fijo con los controles, abajo a la izquierda y sin entrar bajo el panel. Primer hijo
+        /// Indicador de controles (LK-54), abajo a la izquierda y sin entrar bajo el panel. Primer hijo
         /// del lienzo: si se cruzan, el panel se pinta encima.
         /// </summary>
         /// <remarks>
@@ -378,6 +379,12 @@ namespace LumiKit.Editor
             text.textWrappingMode = TextWrappingModes.NoWrap;
             text.raycastTarget = false;
             text.text = CONTROLS_HINT_TEXT;
+
+            // LK-54: fundido a los 10 s y tecla H. El grupo no bloquea rayos ni es interactuable.
+            CanvasGroup group = go.AddComponent<CanvasGroup>();
+            group.interactable = false;
+            group.blocksRaycasts = false;
+            go.AddComponent<ControlsIndicator>();
         }
 
         /// <summary>
@@ -818,9 +825,10 @@ namespace LumiKit.Editor
                 missing.Add("fondo de escena con cámara y sin raycast (LK-66)");
             }
 
-            if (GameObject.Find(CONTROLS_HINT_NAME) == null)
+            GameObject hint = GameObject.Find(CONTROLS_HINT_NAME);
+            if (hint == null || hint.GetComponent<ControlsIndicator>() == null)
             {
-                missing.Add(CONTROLS_HINT_NAME);
+                missing.Add($"{CONTROLS_HINT_NAME} con ControlsIndicator (LK-54)");
             }
 
             if (Object.FindFirstObjectByType<SceneMenu>(FindObjectsInactive.Include) == null)

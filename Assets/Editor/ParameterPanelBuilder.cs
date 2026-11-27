@@ -792,8 +792,8 @@ namespace LumiKit.Editor
         /// Devuelve ese botón, que es lo único que el panel necesita cablear.
         /// </summary>
         /// <remarks>
-        /// Nace con un solo hijo y childForceExpandWidth: hoy Reset ocupa el ancho útil y el
-        /// Copiar de LK-29 entra como segundo hijo sin tocar este layout.
+        /// childForceExpandWidth: los botones se reparten el ancho útil. Reset y, a su derecha,
+        /// Comparar (LK-54); el Copiar de LK-29 entraría como tercer hijo sin tocar este layout.
         /// </remarks>
         private static Button BuildFooter(Transform surface)
         {
@@ -827,7 +827,10 @@ namespace LumiKit.Editor
             group.childForceExpandWidth = true;
             group.childForceExpandHeight = false;
 
-            return CreateButton("Reset", footer.transform, "Reset");
+            Button reset = CreateButton("Reset", footer.transform, "Reset");
+            // LK-54: "Comparar", junto a Reset.
+            BuildCompareButton(footer.transform);
+            return reset;
         }
 
         /// <summary>
@@ -1497,6 +1500,135 @@ namespace LumiKit.Editor
 
             content.SetParent(body.transform, false);
             return description;
+        }
+
+        // ── Botón Comparar (LK-54) ─────────────────────────────────────────────────────
+        // Sólo para añadir Comparar al pie (usuario, Sesión 16): BuildCompareButton, que llama
+        // también BuildFooter, y el menú que lo añade al prefab existente.
+
+        /// <summary>
+        /// Añade "Comparar" al pie de PRF_ParameterPanel en su sitio: mismo GUID y mismos objetos,
+        /// así que TestBench y 02_Demo_2D siguen enlazados sin borrar los seis prefabs (como LK-67).
+        /// </summary>
+        /// <remarks>
+        /// Sin diálogos: lo lanza también el verificador por Unity MCP. No sobrescribe: si el panel
+        /// ya tiene Comparar, aborta sin tocarlo.
+        /// </remarks>
+        [MenuItem("LumiKit/UI/Añadir Comparar al panel (LK-54)", false, 105)]
+        public static void AddCompareToPanel()
+        {
+            if (!CanAddCompare())
+            {
+                return;
+            }
+
+            GameObject root = PrefabUtility.LoadPrefabContents(PANEL_PREFAB_PATH);
+            try
+            {
+                ParameterPanelUI panel = root.GetComponent<ParameterPanelUI>();
+                if (panel == null)
+                {
+                    Debug.LogError($"{LOG}'{PANEL_PREFAB_PATH}' no tiene ParameterPanelUI en la raíz. No se ha tocado nada.");
+                    return;
+                }
+
+                if (root.GetComponentInChildren<ComparisonButton>(true) != null)
+                {
+                    Debug.LogError($"{LOG}'{PANEL_PREFAB_PATH}' ya tiene Comparar. No se ha tocado nada.");
+                    return;
+                }
+
+                SerializedObject serialized = new SerializedObject(panel);
+                Button reset = serialized.FindProperty("_resetButton").objectReferenceValue as Button;
+                Transform footer = reset != null ? reset.transform.parent : null;
+                if (footer == null || footer.GetComponent<HorizontalLayoutGroup>() == null)
+                {
+                    Debug.LogError(
+                        $"{LOG}'{PANEL_PREFAB_PATH}': falta _resetButton o su padre no es el pie (HorizontalLayoutGroup). No se ha tocado nada.");
+                    return;
+                }
+
+                // Último hijo del pie: tras el separador (fuera del layout) y Reset.
+                BuildCompareButton(footer);
+
+                PrefabUtility.SaveAsPrefabAsset(root, PANEL_PREFAB_PATH, out bool saved);
+                if (!saved)
+                {
+                    Debug.LogError($"{LOG}No se pudo guardar '{PANEL_PREFAB_PATH}'.");
+                    return;
+                }
+            }
+            finally
+            {
+                PrefabUtility.UnloadPrefabContents(root);
+            }
+
+            AssetDatabase.SaveAssets();
+            Debug.Log($"{LOG}Comparar añadido a '{PANEL_PREFAB_PATH}' en su sitio. Sin verificar en el editor.");
+        }
+
+        /// <summary>
+        /// Comprobaciones por consola antes de abrir el prefab, como CanAddDescription. Sin TMP
+        /// Essentials, crear un texto abriría la ventana de importación y colgaría el MCP.
+        /// </summary>
+        private static bool CanAddCompare()
+        {
+            if (EditorApplication.isPlayingOrWillChangePlaymode)
+            {
+                Debug.LogError($"{LOG}Sal de Play antes de añadir Comparar al panel.");
+                return false;
+            }
+
+            if (PrefabStageUtility.GetCurrentPrefabStage() != null)
+            {
+                Debug.LogError($"{LOG}Hay un prefab abierto en Prefab Mode. Ciérralo antes de añadir Comparar.");
+                return false;
+            }
+
+            List<string> missing = new List<string>();
+            if (TMP_Settings.defaultFontAsset == null)
+            {
+                missing.Add("TMP Essential Resources");
+            }
+
+            if (AssetDatabase.LoadAssetAtPath<TMP_FontAsset>(FONT_LABEL) == null)
+            {
+                missing.Add(FONT_LABEL);
+            }
+
+            if (AssetDatabase.LoadAssetAtPath<Sprite>(SPRITE_RECT_R6_OUTLINE) == null)
+            {
+                missing.Add(SPRITE_RECT_R6_OUTLINE);
+            }
+
+            if (AssetDatabase.LoadAssetAtPath<Sprite>(SPRITE_RECT_R6) == null)
+            {
+                missing.Add(SPRITE_RECT_R6);
+            }
+
+            if (AssetDatabase.LoadAssetAtPath<GameObject>(PANEL_PREFAB_PATH) == null)
+            {
+                missing.Add(PANEL_PREFAB_PATH);
+            }
+
+            if (missing.Count == 0)
+            {
+                return true;
+            }
+
+            Debug.LogError($"{LOG}Faltan: {string.Join(", ", missing)}. No se ha tocado nada.");
+            return false;
+        }
+
+        /// <summary>
+        /// "Comparar" (GDD línea 59): el mismo botón secundario que Reset, con ComparisonButton en
+        /// su raíz. Mantenerlo pulsado compara como TAB; no tiene onClick.
+        /// </summary>
+        private static Button BuildCompareButton(Transform footer)
+        {
+            Button button = CreateButton("Compare", footer, "Comparar");
+            button.gameObject.AddComponent<ComparisonButton>();
+            return button;
         }
     }
 }

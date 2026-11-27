@@ -31,6 +31,24 @@ namespace LumiKit.Demo
         private EffectController _comparing;
         private bool _savedEnabled;
 
+        // LK-54: el botón "Comparar" del panel, mantenido, compara igual que TAB.
+        private bool _heldByButton;
+
+        /// <summary>
+        /// Botón "Comparar" pulsado (LK-54): compara hasta EndComparison, como TAB mantenido.
+        /// TAB y el botón no se pisan: basta con que uno de los dos esté pulsado.
+        /// </summary>
+        public void BeginComparison()
+        {
+            _heldByButton = true;
+        }
+
+        /// <summary>Botón "Comparar" soltado, puntero fuera del botón o botón oculto (LK-54).</summary>
+        public void EndComparison()
+        {
+            _heldByButton = false;
+        }
+
         private void Awake()
         {
             if (_selector == null)
@@ -67,6 +85,7 @@ namespace LumiKit.Demo
         private void OnDisable()
         {
             Restore();
+            _heldByButton = false;
 
             if (_active == this)
             {
@@ -99,15 +118,15 @@ namespace LumiKit.Demo
         }
 
         /// <summary>
-        /// Objeto que debe verse sin efecto en este frame: el seleccionado mientras TAB está
-        /// pulsado, salvo que se esté escribiendo en un campo de texto (LK-52) o haya un panel
-        /// modal abierto (LK-65). Si no, null.
+        /// Objeto que debe verse sin efecto en este frame: el seleccionado mientras TAB o el botón
+        /// "Comparar" (LK-54) están pulsados, salvo que se esté escribiendo en un campo de texto
+        /// (LK-52) o haya un panel modal abierto (LK-65). Si no, null.
         /// </summary>
         private EffectController GetDesiredTarget()
         {
             Keyboard keyboard = Keyboard.current;
-            if (keyboard == null || !keyboard.tabKey.isPressed || TextInputFocus.IsTyping ||
-                ModalPanel.IsAnyOpen)
+            bool tabHeld = keyboard != null && keyboard.tabKey.isPressed;
+            if (!(tabHeld || _heldByButton) || TextInputFocus.IsTyping || ModalPanel.IsAnyOpen)
             {
                 return null;
             }
