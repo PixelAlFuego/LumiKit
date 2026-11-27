@@ -1,44 +1,33 @@
 # Pasos en Unity
-Sesión 15 · LK-18: prueba del panel de Ajustes en `01_MainMenu`. Qué se verifica: `docs/STATE.md` > Pendiente de verificación y `docs/specs/LK-18_Ajustes.md` > Criterios. Aquí, cómo.
+Sesión 15 · LK-66: fondo de escena y versión del menú. Qué se verifica: `docs/STATE.md` > Pendiente de verificación y `docs/specs/LK-66_FondoYVersion.md` > Criterios. Aquí, cómo.
 Este archivo se reemplaza entero en cada tarea que necesite acciones del usuario en el editor de Unity.
 
 ## Antes de empezar
-- El panel (`PRF_SettingsPanel`) y `01_MainMenu` ya están generados (verificador, por MCP). No regeneres nada.
+- La Version `1.0.0` ya está en disco y commiteada (`chore(build)`): no hace falta guardar el proyecto.
+- Las texturas del fondo, `01_MainMenu` y `02_Demo_2D` ya están generadas (verificador, por MCP). No regeneres nada.
 - **No guardes ninguna escena.** Si Unity pregunta si guardar: **Don't Save**.
+- Game view a `1920x1080` (desplegable de resolución arriba del Game view).
 - Consola: `Window > General > Console`. Anota el texto de cualquier línea roja o amarilla que mencione `LumiKit`, por paso.
-- Con Play parado: `Edit > Clear All PlayerPrefs`, para empezar sin volúmenes guardados.
-- Auriculares o altavoces encendidos.
 
-## Paso 1 — Valores por defecto
+## Paso 1 — Menú
 1. `Project` > `Assets/LumiKit/Scenes` > doble clic en `01_MainMenu`. Play.
-2. **Esperado:** tres botones, "Demo 2D", "Ajustes" y "Salir". Música de fondo.
-3. Clic en "Ajustes". **Esperado:** panel en el centro con "Ajustes", "Música" (slider al tope), "Efectos" (slider a la mitad: −6 dB), "Silenciar" y "Cerrar".
+2. **Esperado:** fondo oscuro, un poco más oscuro arriba que abajo, con una retícula tenue de cuadros de 64 px. Abajo a la derecha, "v1.0.0".
 
-## Paso 2 — Sliders
-1. Arrastra Música hacia la izquierda. **Esperado:** la música baja al momento; del todo a la izquierda, no se oye.
-2. Arrastra Efectos y suelta el ratón encima del slider. **Esperado:** suena un clic, al volumen nuevo. (Sin certeza: si no suena al soltar, anótalo.)
+## Paso 2 — Ajustes por encima del fondo
+1. Clic en "Ajustes". **Esperado:** el panel se ve entero por encima del fondo; alrededor del panel se sigue viendo la retícula.
+2. "Cerrar".
 
-## Paso 3 — El panel bloquea lo de detrás
-1. Con el panel abierto, clic fuera del panel, donde estaría "Salir" o "Demo 2D". **Esperado:** no pasa nada.
-2. Teclado: flechas arriba y abajo. **Esperado:** recorren Música, Efectos, Silenciar y Cerrar, sin salir del panel. Izquierda y derecha mueven el slider seleccionado.
+## Paso 3 — Demo
+1. Clic en "Demo 2D". **Esperado:** el mismo fondo detrás del cristal y la runa.
+2. Clic en la runa. **Esperado:** se selecciona y sale el panel, como antes. Clic en el vacío: se deselecciona.
+3. Mueve la cámara con WASD y con clic derecho arrastrando. **Esperado:** el cristal y la runa se mueven; el fondo y la retícula se quedan quietos.
+4. Rueda del ratón. **Esperado:** el cristal y la runa se acercan o alejan; los cuadros de la retícula no cambian de tamaño.
 
-## Paso 4 — Silencio
-1. Deja Música y Efectos en una posición que recuerdes. Clic en "Silenciar". **Esperado:** no se oye nada, el botón dice "Quitar silencio" y los sliders no se mueven.
-2. Clic en "Quitar silencio". **Esperado:** vuelven los volúmenes de antes.
+## Paso 4 — Escalones
+1. Mira el degradado de arriba abajo. Si ves franjas o escalones, anótalo: va a la v1.1, no se arregla ahora.
 
-## Paso 5 — Guardado
-1. Cambia los dos sliders, pulsa "Silenciar" y luego "Cerrar". Stop.
-2. Play. **Esperado:** sin música desde el primer instante (sin golpe de sonido al arrancar).
-3. "Ajustes". **Esperado:** los sliders donde los dejaste y el botón en "Quitar silencio". Púlsalo: vuelve la música.
-
-## Paso 6 — Hover y cambio de escena
-1. Cierra el panel. Pasa el ratón por los botones del menú. **Esperado:** sin sonido al pasar; al hacer clic, sí suena.
-2. "Demo 2D". En la demo, pasa el ratón por el botón "Menú" y, tras seleccionar la runa, por el panel. **Esperado:** sin sonido al pasar.
-3. Clic en "Menú". **Esperado:** la música no se corta y la consola **no** muestra `Ya existe una instancia de UIAudioManager`.
-4. Stop.
-
-## Paso 7 — Cierre
-1. Escríbeme "listo LK-18" con las líneas rojas o amarillas de cada paso, y qué paso no salió como el Esperado.
-2. Miro `git status`: `AMX_LumiKit.mixer` sin cambios tras Play y Stop.
-3. Si todo está bien, escribe "verificado LK-18".
+## Paso 5 — Cierre
+1. Stop. Escríbeme "listo LK-66" con las líneas rojas o amarillas de cada paso y qué paso no salió como el Esperado.
+2. Miro `git status`: ningún `.mat` ni `AMX_LumiKit.mixer` cambiados tras Play y Stop.
+3. Si todo está bien, escribe "verificado LK-66".
 4. Cierra la ventana `MCP for Unity` (con el servidor apagado congela el editor cada 2 s).

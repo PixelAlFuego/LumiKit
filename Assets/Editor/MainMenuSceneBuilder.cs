@@ -49,7 +49,9 @@ namespace LumiKit.Editor
 
         private const string TITLE_TEXT = "LumiKit";
         private const string SUBTITLE_TEXT = "Shaders 2D para Unity 6 y URP";
-        private const string VERSION_TEXT = "v0.1 MVP";
+        // LK-66: "v" + Application.version, leído al generar y no en runtime: en el proyecto del
+        // comprador sería la versión del suyo. Cada cambio de Version obliga a regenerar la escena.
+        private const string VERSION_PREFIX = "v";
 
         // ui-style.md: +0.02em de tracking a 12 px o menos. En TMP, 1 = 0,01 em (sin comprobar).
         private const float CAPTION_CHARACTER_SPACING = 2f;
@@ -99,9 +101,16 @@ namespace LumiKit.Editor
             AddIfMissing(missing, AssetDatabase.LoadAssetAtPath<TMP_FontAsset>(FONT_CAPTION_PATH), FONT_CAPTION_PATH);
             AddIfMissing(missing, AssetDatabase.LoadAssetAtPath<Sprite>(SPRITE_RECT_R6), SPRITE_RECT_R6);
             AddIfMissing(missing, AssetDatabase.LoadAssetAtPath<Sprite>(SPRITE_RECT_R6_OUTLINE), SPRITE_RECT_R6_OUTLINE);
+            SceneBackgroundBuilder.AddMissingAssets(missing);
             if (missing.Count > 0)
             {
                 Abort($"Faltan assets: {string.Join(", ", missing)}. No se ha tocado nada.");
+                return;
+            }
+
+            if (string.IsNullOrEmpty(Application.version))
+            {
+                Abort("Player Settings > Version está vacía (LK-66). No se ha tocado nada.");
                 return;
             }
 
@@ -111,6 +120,8 @@ namespace LumiKit.Editor
             // Los assets se cargan después de OpenScene, al usarlos: cargados antes podrían quedar
             // descargados (lección de LK-14).
             BuildCamera();
+            // LK-66: detrás de todo; BuildCamera no devuelve la cámara y no se toca.
+            SceneBackgroundBuilder.Mount(Object.FindFirstObjectByType<Camera>());
             Canvas canvas = BuildCanvas();
             BuildEventSystem();
             BuildMenuColumn(canvas.transform);
@@ -332,7 +343,7 @@ namespace LumiKit.Editor
         {
             TextMeshProUGUI text = CreateText(
                 "Version", canvas, FONT_CAPTION_PATH, LumiTheme.TEXT_CAPTION, LumiTheme.TextSecondary,
-                TextAlignmentOptions.BottomRight, VERSION_TEXT);
+                TextAlignmentOptions.BottomRight, VERSION_PREFIX + Application.version);
             text.characterSpacing = CAPTION_CHARACTER_SPACING;
 
             RectTransform rect = text.rectTransform;
@@ -425,6 +436,11 @@ namespace LumiKit.Editor
             if (Object.FindFirstObjectByType<UIAudioManager>(FindObjectsInactive.Include) == null)
             {
                 missing.Add("UIAudioManager");
+            }
+
+            if (!SceneBackgroundBuilder.IsMounted())
+            {
+                missing.Add("fondo de escena con cámara y sin raycast (LK-66)");
             }
 
             if (Object.FindFirstObjectByType<InputSystemUIInputModule>(FindObjectsInactive.Include) == null)

@@ -146,5 +146,16 @@ namespace LumiKit.UI
         // pie del panel, y entre el subtítulo y los botones van cuatro separaciones.
         public const float MENU_BUTTON_WIDTH = PANEL_WIDTH - 2f * PANEL_PADDING;
         public const float MENU_SECTION_GAP = 4f * SPACING;
+
+        // ── Fondo de escena (LK-66) ────────────────────────────────────────────────────
+        // GDD línea 543: degradado vertical, oscuro arriba (usuario, LK-66), y retícula de 1 px en
+        // Border al 20 %, cada 64 px a la resolución de diseño. Es fondo de escena y no interfaz:
+        // la regla "sin degradados en la interfaz" (GDD línea 430) no lo cubre. Van después de Void,
+        // Surface y Border: los static readonly se inicializan en el orden en que se escriben.
+        public static readonly Color BackgroundTop = Void;
+        public static readonly Color BackgroundBottom = Surface;
+        public const float BACKGROUND_GRID_ALPHA = 0.2f;
+        public static readonly Color BackgroundGrid = new Color(Border.r, Border.g, Border.b, BACKGROUND_GRID_ALPHA);
+        public const int BACKGROUND_GRID_SPACING = 64;
     }
 }

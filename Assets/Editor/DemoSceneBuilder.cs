@@ -81,6 +81,7 @@ namespace LumiKit.Editor
             AddIfMissing(missing, AssetDatabase.LoadAssetAtPath<GameObject>(PANEL_PREFAB_PATH), PANEL_PREFAB_PATH);
             AddIfMissing(missing, AssetDatabase.LoadAssetAtPath<GameObject>(AUDIO_PREFAB_PATH), AUDIO_PREFAB_PATH);
             AddIfMissing(missing, AssetDatabase.LoadAssetAtPath<SceneAsset>(SCENE_PATH), SCENE_PATH);
+            SceneBackgroundBuilder.AddMissingAssets(missing);
             if (missing.Count > 0)
             {
                 Abort($"Faltan assets: {string.Join(", ", missing)}. No se ha tocado nada.");
@@ -106,6 +107,8 @@ namespace LumiKit.Editor
             DemoAssets assets = DemoAssets.Load();
 
             Camera camera = BuildCamera();
+            // LK-66: fondo fijo a la pantalla, detrás de los sprites.
+            SceneBackgroundBuilder.Mount(camera);
             // El cristal lleva el brillo (LK-03) y la runa el contorno (usuario, LK-13).
             BuildDemoObject(
                 CRYSTAL_NAME, assets.Crystal, -OBJECT_OFFSET_X, selectableLayer, assets.GlowMaterial, assets.GlowDefinition);
@@ -392,6 +395,11 @@ namespace LumiKit.Editor
             if (selector.GetComponent<UISelectionSound>() == null)
             {
                 missing.Add("UISelectionSound");
+            }
+
+            if (!SceneBackgroundBuilder.IsMounted())
+            {
+                missing.Add("fondo de escena con cámara y sin raycast (LK-66)");
             }
 
             if (GameObject.Find(CONTROLS_HINT_NAME) == null)

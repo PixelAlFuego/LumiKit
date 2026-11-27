@@ -43,7 +43,7 @@ Una tarea por sesión. No adelantar fases. 3D: post-entrega (v1.1). VFX: fuera d
 | LK-24 | Comparación antes / después (TAB) | Sistema | 5 | ✅ |
 | LK-25 | Pantalla de créditos e info del pack. Reducida (fila 14 de LK-60): autor, Pixel Coded Dragons, versión y licencias | UI | 9 | ⬜ |
 | LK-26 | Documentación técnica bilingüe | Doc | — | ⬜ |
-| LK-27 | Exportación y validación del `.unitypackage`. Prueba de importación con una exportación nueva al cerrar la fase 9. El nombre del paquete sale de `PlayerSettings.bundleVersion`, no de una constante (se cambia al exportar al cerrar la fase 9) | Distrib. | 9 | 🟡 |
+| LK-27 | Exportación y validación del `.unitypackage`. Prueba de importación con una exportación nueva al cerrar la fase 9. El nombre del paquete sale de `PlayerSettings.bundleVersion`, no de una constante (se cambia al exportar al cerrar la fase 9). La versión del menú se graba al generar `01_MainMenu` (LK-66): tras cambiar Version, regenerarla | Distrib. | 9 | 🟡 |
 | LK-28 | Página del producto en itch.io | Distrib. | — | ⬜ |
 | LK-29 | Copiar valores al portapapeles | Deseable | — | ⬜ |
 | LK-30 | Contador de exploración (X / 8) | Deseable | — | ⬜ |
@@ -71,7 +71,7 @@ Una tarea por sesión. No adelantar fases. 3D: post-entrega (v1.1). VFX: fuera d
 | LK-63 | Selección de objetos 3D | Sistema | v1.1 | ⬜ |
 | LK-64 | Calidad y resolución en Ajustes (salen de LK-18) | UI | — | ⬜ |
 | LK-65 | Barra superior de `02_Demo_2D` (filas 1, 2 y 18 de LK-60): 48 px, nombre de la zona, "Menú" dentro y botón Ajustes; sin pestañas. Con Ajustes abierto en la demo, el panel bloquea también la cámara (WASD, rueda) y la selección, no sólo los clics | UI | 9 | ⬜ |
-| LK-66 | Fondo del GDD (línea 543) en `01_MainMenu` y `02_Demo_2D` (fila 22 de LK-60) y versión del menú desde `PlayerSettings.bundleVersion` (fila 23) | Escena | 9 | ⬜ |
+| LK-66 | Fondo del GDD (línea 543) en `01_MainMenu` y `02_Demo_2D` (fila 22 de LK-60) y versión del menú desde `PlayerSettings.bundleVersion` (fila 23) | Escena | 9 | 🟡 |
 | LK-67 | Marca de selección que no sea un contorno cian (fila 19 de LK-60) y descripción breve del efecto en el panel (fila 6) | UI | 9 | ⬜ |
 
 Futuras, fase "—", ⬜: LK-38 port de shaders a Godot 4.x (v2.0) · LK-39 Unity Asset Store (v1.1) · LK-40 Fab, Epic Games (v2.0) · LK-41 Built-in Render Pipeline (v1.2) · LK-42 HDRP (v2.1) · LK-43 15+ efectos (v2.0) · LK-44 Editor Window (v2.0) · LK-45 demo WebGL (v1.2) · LK-46 configuraciones `.json` (v2.0) · LK-47 móviles (v2.1) · LK-48 documentación en video (v1.1).
