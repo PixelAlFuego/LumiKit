@@ -7,8 +7,8 @@ Una tarea por sesión. No adelantar fases. 3D: post-entrega (v1.1). VFX: fuera d
 | Fase | Tareas | Entregable |
 |---|---|---|
 | 0–7 | Andamiaje, LK-09, LK-12, LK-10, LK-11a, LK-11b, LK-49, LK-22a, LK-50, LK-51, LK-22b, LK-52, LK-23, LK-01, LK-24, LK-03, LK-20, LK-14, LK-13, LK-17 | MVP 2D, cerradas; detalle en `docs/archive/MVP_SCOPE_2026-10.md` y en el tag `mvp-1.0`. LK-20, sin Lumi, pasa a "—" (Sesión 13) |
-| 9 | LK-60 · en orden, con su tiempo máximo: 1. LK-18 (3 h) · 2. LK-66 (1,5 h) · 3. LK-02 (5 h, usuario, 2026-11-26) · 4. LK-65 (2 h) · 5. LK-67 (2 h) · 6. LK-53 (1,5 h; si no sale limpio, se descarta y el Glow queda como está) · 7. LK-54 (2 h, usuario, 2026-11-27) · 8. ensayo de LK-27, sábado 9:00 (exportar, importar en un proyecto URP vacío y probar los tres efectos; la retícula del menú en el `.exe`: STATE) · 9. LK-25 (1 h) · 10. LK-27 (tras la congelación). Orden del 4 al 9: usuario, 2026-11-27 | Entrega SENA 2026-11-28 (sustentación: 2026-11-30). **Activa (Sesión 15)**. Congelación: sábado 2026-11-28, 14:00; lo que no esté en ✅ se queda fuera. Tarea que pase del doble de su tiempo: Claude para y avisa |
-| v1.1 | LK-62, LK-63, LK-21, LK-04, LK-05, LK-15, LK-58, LK-61, LK-55, LK-57, LK-68 | Post-entrega |
+| 9 | LK-60 · en orden, con su tiempo máximo: 1. LK-18 (3 h) · 2. LK-66 (1,5 h) · 3. LK-02 (5 h, usuario, 2026-11-26) · 4. LK-65 (2 h) · 5. LK-67 (2 h) · 6. LK-53 (1,5 h; si no sale limpio, se descarta y el Glow queda como está) · 7. LK-54 (2 h, usuario, 2026-11-27) · 8. ensayo de LK-27, sábado 9:00 (exportar, importar en un proyecto URP vacío y probar los tres efectos; la retícula del menú en el `.exe`: STATE) · 9. LK-69, en vez de LK-25 (usuario, 2026-11-28) · 10. LK-27 (tras la congelación). Orden del 4 al 9: usuario, 2026-11-27 | Entrega SENA 2026-11-28 (sustentación: 2026-11-30). **Activa (Sesión 15)**. Congelación: sábado 2026-11-28, 16:00 (antes 14:00; usuario, 2026-11-28); lo que no esté en ✅ se queda fuera. Tarea que pase del doble de su tiempo: Claude para y avisa |
+| v1.1 | LK-25, LK-62, LK-63, LK-21, LK-04, LK-05, LK-15, LK-58, LK-61, LK-55, LK-57, LK-68 | Post-entrega |
 | — | LK-06, LK-07, LK-08, LK-16 | VFX: fuera de la entrega SENA |
 
 ## Ítems
@@ -41,7 +41,7 @@ Una tarea por sesión. No adelantar fases. 3D: post-entrega (v1.1). VFX: fuera d
 | LK-22b | Fuentes TMP del pack y sus licencias | Arte | 3 | ✅ |
 | LK-23 | Efectos de sonido de interfaz y música | Audio | 4 | ✅ |
 | LK-24 | Comparación antes / después (TAB) | Sistema | 5 | ✅ |
-| LK-25 | Pantalla de créditos e info del pack. Reducida (fila 14 de LK-60): autor, Pixel Coded Dragons, versión y licencias | UI | 9 | ⬜ |
+| LK-25 | Pantalla de créditos e info del pack. Reducida (fila 14 de LK-60): autor, Pixel Coded Dragons, versión y licencias. En la entrega, sólo LK-69 (usuario, 2026-11-28) | UI | v1.1 | ⬜ |
 | LK-26 | Documentación técnica bilingüe | Doc | — | ⬜ |
 | LK-27 | Exportación y validación del `.unitypackage`. Prueba de importación con una exportación nueva al cerrar la fase 9. El nombre del paquete sale de `PlayerSettings.bundleVersion`, no de una constante (`LumiKit_v<Version>`, prefijo del GDD: usuario, 2026-11-28; el ensayo deja el de 1.0.0 y la exportación final abortará si sigue ahí: STATE). La versión del menú se graba al generar `01_MainMenu` (LK-66): tras cambiar Version, regenerarla | Distrib. | 9 | 🟡 |
 | LK-28 | Página del producto en itch.io | Distrib. | — | ⬜ |
@@ -74,6 +74,7 @@ Una tarea por sesión. No adelantar fases. 3D: post-entrega (v1.1). VFX: fuera d
 | LK-66 | Fondo del GDD (línea 543) en `01_MainMenu` y `02_Demo_2D` (fila 22 de LK-60) y versión del menú desde `PlayerSettings.bundleVersion` (fila 23) | Escena | 9 | ✅ |
 | LK-67 | Marca de selección que no sea un contorno cian (fila 19 de LK-60) y descripción breve del efecto en el panel (fila 6) | UI | 9 | ✅ |
 | LK-68 | Unificar `DissolveAssetBuilder` con `EffectAssetBuilder` (deuda de LK-02: repite sus cuatro utilidades) | Sistema | v1.1 | ⬜ |
+| LK-69 | Línea "© 2026 Steven Muñoz · Pixel Coded Dragons" junto a la versión de `01_MainMenu`, mismo estilo (en vez de LK-25) | UI | 9 | 🟡 |
 
 Futuras, fase "—", ⬜: LK-38 port de shaders a Godot 4.x (v2.0) · LK-39 Unity Asset Store (v1.1) · LK-40 Fab, Epic Games (v2.0) · LK-41 Built-in Render Pipeline (v1.2) · LK-42 HDRP (v2.1) · LK-43 15+ efectos (v2.0) · LK-44 Editor Window (v2.0) · LK-45 demo WebGL (v1.2) · LK-46 configuraciones `.json` (v2.0) · LK-47 móviles (v2.1) · LK-48 documentación en video (v1.1).
-Estimaciones y prioridades originales: GDD §3.2 (líneas 655-686). LK-22 se partió en LK-22a y LK-22b; no queda ninguna LK-22 a secas. Fuera del GDD: LK-49 (verificar LK-11b, Sesión 05), LK-50 (corte de LK-22, Sesión 07), LK-51 (rediseño de UI, Sesión 08), LK-52 (verificar LK-22b, Sesión 10), LK-53 a LK-59 (MVP_SCOPE, Aparcado y Fuera, Sesión 13), LK-60 a LK-64 (hoja de ruta, Sesión 14: la fase 8 se reparte en las 9 a 12), LK-65 a LK-67 (casillas de LK-60, Sesión 15: las fases 10 a 12 pasan a la 9 o a v1.1), LK-68 (deuda de LK-02, Sesión 16).
+Estimaciones y prioridades originales: GDD §3.2 (líneas 655-686). LK-22 se partió en LK-22a y LK-22b; no queda ninguna LK-22 a secas. Fuera del GDD: LK-49 (verificar LK-11b, Sesión 05), LK-50 (corte de LK-22, Sesión 07), LK-51 (rediseño de UI, Sesión 08), LK-52 (verificar LK-22b, Sesión 10), LK-53 a LK-59 (MVP_SCOPE, Aparcado y Fuera, Sesión 13), LK-60 a LK-64 (hoja de ruta, Sesión 14: la fase 8 se reparte en las 9 a 12), LK-65 a LK-67 (casillas de LK-60, Sesión 15: las fases 10 a 12 pasan a la 9 o a v1.1), LK-68 (deuda de LK-02, Sesión 16), LK-69 (en vez de LK-25, Sesión 17).

@@ -52,6 +52,8 @@ namespace LumiKit.Editor
         // LK-66: "v" + Application.version, leído al generar y no en runtime: en el proyecto del
         // comprador sería la versión del suyo. Cada cambio de Version obliga a regenerar la escena.
         private const string VERSION_PREFIX = "v";
+        // LK-69: autoría en la misma línea y el mismo objeto que la versión, para el mismo estilo (usuario, 2026-11-28).
+        private const string COPYRIGHT_TEXT = "© 2026 Steven Muñoz · Pixel Coded Dragons · ";
 
         // ui-style.md: +0.02em de tracking a 12 px o menos. En TMP, 1 = 0,01 em (sin comprobar).
         private const float CAPTION_CHARACTER_SPACING = 2f;
@@ -336,14 +338,14 @@ namespace LumiKit.Editor
         }
 
         /// <summary>
-        /// Versión abajo a la derecha. TextSecondary y no TextMuted: TextMuted sobre Void no llega
-        /// al contraste de 4.5:1 de ui-style.md.
+        /// Autoría y versión abajo a la derecha, en una línea (LK-69). TextSecondary y no TextMuted:
+        /// TextMuted sobre Void no llega al contraste de 4.5:1 de ui-style.md.
         /// </summary>
         private static void BuildVersion(Transform canvas)
         {
             TextMeshProUGUI text = CreateText(
                 "Version", canvas, FONT_CAPTION_PATH, LumiTheme.TEXT_CAPTION, LumiTheme.TextSecondary,
-                TextAlignmentOptions.BottomRight, VERSION_PREFIX + Application.version);
+                TextAlignmentOptions.BottomRight, COPYRIGHT_TEXT + VERSION_PREFIX + Application.version);
             text.characterSpacing = CAPTION_CHARACTER_SPACING;
 
             RectTransform rect = text.rectTransform;
