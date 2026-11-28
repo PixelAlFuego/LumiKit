@@ -1,5 +1,5 @@
 # Estado del proyecto
-Actualizado: 2026-11-28 · Sesión 17 (cerrada)
+Actualizado: 2026-11-28 · Sesión 17 (cerrada; la 18 empieza cuando el usuario active v1.1)
 
 ## Ahora
 - **MVP 2D entregado** (2026-10-02): build de Windows, `.unitypackage` (LK-27 ✅ el 2026-11-28) y vídeo (LK-37 ✅, Sesión 13). Tag `mvp-1.0` en `9bc896e`. Fases 0 a 7 cerradas (tags `cp-01` a `cp-06`; LK-20, sin Lumi, pasa a "—"); LK-02, en la fase 9.
@@ -13,7 +13,7 @@ Actualizado: 2026-11-28 · Sesión 17 (cerrada)
 |---|---|---|---|---|
 | 15 | 2026-11-26 | MCP reconectado · modo entrega: la fase 9 pasa a Entrega SENA 2026-11-28 (LK-65 a LK-67; fases 10 a 12 a la 9 o a v1.1) · LK-60: casillas · `SPR_Lumi` · mixer expuesto · LK-18 · cierre de LK-60 y LK-18 · Version 1.0.0 · LK-66 · LK-02 | ✅ LK-60 · ✅ LK-18 · ✅ LK-66 · 🟡 LK-02 | 5204c6a · 01ab617 · f304e50 · a33fb41 · f0271fd · 60b5321 · 470290a · d42d37b · 6a1ac9b · 8bd1d1b · 5d103a3 · 6c49ef0 |
 | 16 | 2026-11-27 | Cierre de LK-02 · fase 9: vuelve LK-53 y ensayo de LK-27 (LK-68, deuda de LK-02) · LK-65 y su cierre · LK-67 y su cierre · LK-53 y su cierre · LK-54 · nombre del exportador desde `bundleVersion` (LK-27) | ✅ LK-02 · ✅ LK-65 · ✅ LK-67 · ✅ LK-53 · 🟡 LK-54 | a8dbd40 · 572c711 · 83bb495 · 54de874 · fcff2ad · 627abf5 · 4b33cce · d8a3468 · b8e63e5 · 84bf32d · 43b0564 |
-| 17 | 2026-11-28 | Cierre de LK-54 · lista de la entrega final · ensayo de LK-27 y su arreglo · LK-69 (en vez de LK-25) · Company y Product Name · cierre de LK-27 y LK-69 · entrega | ✅ LK-54 · ✅ LK-27 · ✅ LK-69 · entregado (`v1.0.0`) | 7764a5a · 35e5363 · b794edc · ce74852 · f59506d · 86d4607 · 6fcf560 · 50cd909 · este commit |
+| 17 | 2026-11-28 | Cierre de LK-54 · lista de la entrega final · ensayo de LK-27 y su arreglo · LK-69 (en vez de LK-25) · Company y Product Name · cierre de LK-27 y LK-69 · entrega | ✅ LK-54 · ✅ LK-27 · ✅ LK-69 · entregado (`v1.0.0`) | 7764a5a · 35e5363 · b794edc · ce74852 · f59506d · 86d4607 · 6fcf560 · 50cd909 · 96891ed · este commit |
 
 Sesiones 00 a 12 archivadas en `docs/archive/sesiones_2026-Q3.md`; desde la 13, en `docs/archive/sesiones_2026-Q4.md`. El número de sesión cambia al cerrarla aquí; lo hecho no se renumera (usuario, Sesión 12).
 
