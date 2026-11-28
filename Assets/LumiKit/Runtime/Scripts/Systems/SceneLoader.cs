@@ -1,3 +1,8 @@
+#if UNITY_EDITOR
+using System;
+using System.Collections.Generic;
+using System.IO;
+#endif
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -29,7 +34,8 @@ namespace LumiKit.Systems
 
         /// <summary>
         /// Carga la escena en modo Single. Devuelve false si no la carga: otra carga en curso o
-        /// escena fuera de la lista del build.
+        /// escena fuera de la lista del build. En el editor, una escena fuera de la lista se busca
+        /// en el proyecto y se carga con un aviso (ensayo de LK-27, usuario, 2026-11-28).
         /// </summary>
         public static bool Load(string sceneName)
         {
@@ -38,14 +44,33 @@ namespace LumiKit.Systems
                 return false;
             }
 
-            if (string.IsNullOrEmpty(sceneName) || !Application.CanStreamedLevelBeLoaded(sceneName))
+            if (string.IsNullOrEmpty(sceneName))
             {
                 Debug.LogError(
                     $"[LumiKit] La escena '{sceneName}' no está en la lista del build (Build Profiles). No se carga.");
                 return false;
             }
 
-            AsyncOperation operation = SceneManager.LoadSceneAsync(sceneName, LoadSceneMode.Single);
+            AsyncOperation operation;
+            if (Application.CanStreamedLevelBeLoaded(sceneName))
+            {
+                operation = SceneManager.LoadSceneAsync(sceneName, LoadSceneMode.Single);
+            }
+            else
+            {
+#if UNITY_EDITOR
+                operation = LoadOutsideBuildList(sceneName);
+                if (operation == null)
+                {
+                    return false;
+                }
+#else
+                Debug.LogError(
+                    $"[LumiKit] La escena '{sceneName}' no está en la lista del build (Build Profiles). No se carga.");
+                return false;
+#endif
+            }
+
             if (operation == null)
             {
                 Debug.LogError($"[LumiKit] No se pudo empezar a cargar '{sceneName}'.");
@@ -75,5 +100,41 @@ namespace LumiKit.Systems
         {
             _isLoading = false;
         }
+
+#if UNITY_EDITOR
+        /// <summary>
+        /// Sólo editor: busca la escena en el proyecto por su nombre exacto y la carga aunque no esté
+        /// en la lista del build. Nombres de UnityEditor completos y sin using: excepción a
+        /// CONVENTIONS autorizada por el usuario sólo aquí (2026-11-28). En el player no existe.
+        /// </summary>
+        private static AsyncOperation LoadOutsideBuildList(string sceneName)
+        {
+            List<string> paths = new List<string>();
+            string[] guids = UnityEditor.AssetDatabase.FindAssets("t:Scene " + sceneName);
+            for (int i = 0; i < guids.Length; i++)
+            {
+                string path = UnityEditor.AssetDatabase.GUIDToAssetPath(guids[i]);
+                if (string.Equals(Path.GetFileNameWithoutExtension(path), sceneName, StringComparison.Ordinal))
+                {
+                    paths.Add(path);
+                }
+            }
+
+            if (paths.Count != 1)
+            {
+                Debug.LogError(paths.Count == 0
+                    ? $"[LumiKit] La escena '{sceneName}' no está en la lista del build ni en el proyecto. No se carga."
+                    : $"[LumiKit] Hay {paths.Count} escenas '{sceneName}' en el proyecto: {string.Join(", ", paths)}. " +
+                      "Añade la buena a Build Profiles > Scene List. No se carga.");
+                return null;
+            }
+
+            Debug.LogWarning(
+                $"[LumiKit] La escena '{sceneName}' no está en Build Profiles > Scene List: se carga desde '{paths[0]}' " +
+                "sólo en el editor. Añádela a la lista: en el build no cargará.");
+            return UnityEditor.SceneManagement.EditorSceneManager.LoadSceneAsyncInPlayMode(
+                paths[0], new LoadSceneParameters(LoadSceneMode.Single));
+        }
+#endif
     }
 }

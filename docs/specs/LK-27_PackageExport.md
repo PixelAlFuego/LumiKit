@@ -7,9 +7,9 @@ El paquete del 2026-10-02 (`LumiKit_MVP_v0.1`) trae 10 scripts de fuera del pack
 y `_Development/Tests/EffectDebugTester.cs`. Su contenido de `Assets/LumiKit/` no cambió desde entonces (único commit posterior en `Assets/`: `9bc896e`, sólo `Assets/Settings/`).
 
 ## Archivos
-- `Assets/Editor/LumiKitExporter.cs` (planeado) · `LumiKit.Editor`. Nuevo. Único archivo de código de la tarea.
+- `Assets/Editor/LumiKitExporter.cs` (planeado) · `LumiKit.Editor`. Nuevo. Único archivo de código de la tarea hasta el ensayo. Tras el ensayo (usuario, 2026-11-28): `Systems/SceneLoader.cs` (en el editor, una escena fuera de la lista se busca y se carga con aviso amarillo; en el build, igual que antes) y `Documentation/LEEME.md` (requisitos, demo y licencias de las fuentes, ES/EN; sin audio).
 - `docs/PASOS_UNITY.md`: exportar e importar. `CONVENTIONS.md` > Qué se exporta: apunta al menú y a las escenas que quedan fuera.
-- Sin tocar: `Assets/LumiKit/`, los demás generadores, `LumiKit.Editor.asmdef`, `ProjectSettings/`, `.gitignore` (ya ignora `*.unitypackage`).
+- Sin tocar: el resto de `Assets/LumiKit/`, los demás generadores, `LumiKit.Editor.asmdef`, `ProjectSettings/`, `.gitignore` (ya ignora `*.unitypackage`).
 
 ## Contrato
 Clase estática `LumiKitExporter`. Menú `LumiKit/Exportar paquete (LK-27)`, prioridad 500. Sin diálogos (lo lanza también el verificador por MCP).
@@ -56,9 +56,10 @@ ni `.ttf` es un puntero de LFS (≈130 B, empieza por `version https://git-lfs`)
 - [ ] `01_MainMenu` y `02_Demo_2D` se abren sin materiales rosados en sprites ni en texto (tras TMP Essentials, si Unity lo pide).
 - [ ] Play desde `01_MainMenu` (con las dos escenas en la lista del build): "Demo 2D" carga la demo; cristal y runa se seleccionan, el panel abre,
       TAB quita el efecto; "Menú" vuelve; consola sin excepciones.
+- [ ] Proyecto nuevo, sin `01_MainMenu` ni `02_Demo_2D` en la lista del build: Play en `01_MainMenu` > "Demo 2D" carga la demo con un aviso amarillo y sin rojos (usuario, 2026-11-28).
 
 ## Fuera de alcance
-- `Documentation/` (README, licencia, changelog; paso 3 del GDD) y avisar al comprador de TMP Essentials, la lista del build y la capa 6
+- El resto de `Documentation/` (README completo, changelog; paso 3 del GDD; el `LEEME.md` corto entra tras el ensayo) y avisar al comprador de TMP Essentials, la lista del build y la capa 6
   `Selectable` (está en `ProjectSettings/TagManager.asset`, no viaja; la selección va por máscara `m_Bits: 64` y choca si el comprador usa la capa 6): LK-26.
 - Scripts de editor para el comprador (`LumiButtonEditor`, `FontFeatureCleaner`): LK-58.
 - Publicar en itch.io (paso 8), tag de versión y flujo desde `00_Splash` (paso 2: la escena está vacía).

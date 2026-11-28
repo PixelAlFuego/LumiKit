@@ -50,7 +50,7 @@ Prohibido: que `Core` referencie `UI`, `Demo` o `Systems`. Diagrama en GDD §4.4
 | `LumiKit.Runtime` | `Assets/LumiKit/Runtime/Scripts/` | runtime + editor |
 | `LumiKit.Editor` | `Assets/Editor/` | sólo editor |
 
-Ningún script bajo `Assets/LumiKit/` puede hacer `using UnityEditor;`. Herramientas de
+Ningún script bajo `Assets/LumiKit/` puede hacer `using UnityEditor;` ni usar UnityEditor. Única excepción (usuario, 2026-11-28): `SceneLoader.LoadOutsideBuildList`, dentro de `#if UNITY_EDITOR`. Herramientas de
 editor van en `Assets/Editor/`, que no se exporta.
 
 ## Commits
