@@ -16,7 +16,7 @@ namespace LumiKit.Editor
     /// _Development). En su lugar comprueba antes de exportar que nada del pack dependa de un asset de
     /// Assets/ que no viaja, y aborta si lo hay.
     /// No guarda nada: exporta lo que hay en disco. No sobrescribe: si el archivo existe, aborta.
-    /// El nombre es LumiKit_MVP_v más Player Settings > Version (bundleVersion).
+    /// El nombre es LumiKit_v más Player Settings > Version (bundleVersion), como el GDD §4.10.
     /// </remarks>
     public static class LumiKitExporter
     {
@@ -24,7 +24,7 @@ namespace LumiKit.Editor
         private const string ASSETS_ROOT = "Assets";
         private const string TMP_ROOT = "Assets/TextMesh Pro";
         // Prefijo; la versión sale de Player Settings > Version al exportar (LK-27).
-        private const string PACKAGE_PREFIX = "LumiKit_MVP_v";
+        private const string PACKAGE_PREFIX = "LumiKit_v";
         private const string OUTPUT_FOLDER = "Exports";
         private const int MAX_LISTED = 20;
         private const string LOG = "[LumiKit] ";

@@ -43,7 +43,7 @@ Una tarea por sesión. No adelantar fases. 3D: post-entrega (v1.1). VFX: fuera d
 | LK-24 | Comparación antes / después (TAB) | Sistema | 5 | ✅ |
 | LK-25 | Pantalla de créditos e info del pack. Reducida (fila 14 de LK-60): autor, Pixel Coded Dragons, versión y licencias | UI | 9 | ⬜ |
 | LK-26 | Documentación técnica bilingüe | Doc | — | ⬜ |
-| LK-27 | Exportación y validación del `.unitypackage`. Prueba de importación con una exportación nueva al cerrar la fase 9. El nombre del paquete sale de `PlayerSettings.bundleVersion`, no de una constante (hecho el 2026-11-27: `LumiKit_MVP_v<Version>`; el ensayo deja el de 1.0.0 y la exportación final abortará si sigue ahí: STATE). La versión del menú se graba al generar `01_MainMenu` (LK-66): tras cambiar Version, regenerarla | Distrib. | 9 | 🟡 |
+| LK-27 | Exportación y validación del `.unitypackage`. Prueba de importación con una exportación nueva al cerrar la fase 9. El nombre del paquete sale de `PlayerSettings.bundleVersion`, no de una constante (`LumiKit_v<Version>`, prefijo del GDD: usuario, 2026-11-28; el ensayo deja el de 1.0.0 y la exportación final abortará si sigue ahí: STATE). La versión del menú se graba al generar `01_MainMenu` (LK-66): tras cambiar Version, regenerarla | Distrib. | 9 | 🟡 |
 | LK-28 | Página del producto en itch.io | Distrib. | — | ⬜ |
 | LK-29 | Copiar valores al portapapeles | Deseable | — | ⬜ |
 | LK-30 | Contador de exploración (X / 8) | Deseable | — | ⬜ |
