@@ -59,7 +59,7 @@ Una tarea por sesión. No adelantar fases. 3D: post-entrega (v1.1). VFX: fuera d
 | LK-51 | Arte de interfaz: sprites propios del pack | Arte | 3 | ✅ |
 | LK-52 | Valor editable en el slider y foco de texto para los atajos | UI | 4 | ✅ |
 | LK-53 | Halo de LK-03 sin capas (espiral de 60 muestras girada por píxel). Vuelve a la fase 9 (usuario, 2026-11-27): el halo se ve escalonado y tosco también a intensidad normal. Tope 1,5 h; si no sale limpio, se descarta. El `EFF` no se toca: su máximo se queda en 2 (usuario) | Shader | 9 | ✅ |
-| LK-54 | Botón "Comparar" en pantalla e indicador de controles (GDD líneas 59 y 137; fila 9 de LK-60); quita el texto fijo de `02_Demo_2D` | UI | 9 | 🟡 |
+| LK-54 | Botón "Comparar" en pantalla e indicador de controles (GDD líneas 59 y 137; fila 9 de LK-60); quita el texto fijo de `02_Demo_2D` | UI | 9 | ✅ |
 | LK-55 | Composición de `02_Demo_2D` a 4:3 | Escena | v1.1 | ⬜ |
 | LK-56 | Versiones Shader Graph de LK-01, LK-02 y LK-03 (D-010) | Futura v1.1 | — | ⬜ |
 | LK-57 | Foco visible de `LumiButton` y del campo del slider (teclado y mando). Observado también en el panel de Ajustes (usuario, LK-18, 2026-11-26): con teclado, el foco no se ve | UI | v1.1 | ⬜ |
