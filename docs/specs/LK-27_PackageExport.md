@@ -1,5 +1,5 @@
 # LK-27 — Exportación y validación del `.unitypackage`
-Estado: 🟡 implementado sin verificar (Sesión 13, 2026-11-12). Revisor: APROBADO CON CAMBIOS, 2 bloqueantes; aplicados los 8, carpetas vacías fuera y nombre `v0.1.1` (usuario) · Depende de: LK-13 y LK-14 (las dos escenas que se entregan) · Diseño: GDD §4.10 (líneas 1256-1267), §4.2 (línea 965, `Editor/LumiKitExporter.cs`), CONVENTIONS > Qué se exporta
+Estado: ✅ verificado por el usuario (Sesión 17, 2026-11-28; implementado en la Sesión 13, 2026-11-12; arreglo del ensayo, `f59506d`). Revisor: APROBADO CON CAMBIOS, 2 bloqueantes; aplicados los 8, carpetas vacías fuera y nombre `v0.1.1` (usuario) · Depende de: LK-13 y LK-14 (las dos escenas que se entregan) · Diseño: GDD §4.10 (líneas 1256-1267), §4.2 (línea 965, `Editor/LumiKitExporter.cs`), CONVENTIONS > Qué se exporta
 
 ## Objetivo
 Exportar sólo `Assets/LumiKit/` con un menú repetible y probar que el paquete se importa en un proyecto URP vacío sin errores ni materiales rosados.
@@ -50,13 +50,13 @@ Los 4 `.ttf` de `Fonts/Source/` y las 3 `OFL_*.txt` (D-009; entran por recorrer 
 ni `.ttf` es un puntero de LFS (≈130 B, empieza por `version https://git-lfs`).
 
 **Usuario (ojo).**
-- [ ] `LumiKit_Project` compila sin errores ni warnings nuevos y aparece `LumiKit > Exportar paquete (LK-27)`.
-- [ ] El menú termina sin errores rojos. Los avisos de `Assets/TextMesh Pro/`, si salen, se copian en el reporte. Tras exportar, `git status` sin cambios.
-- [ ] Proyecto nuevo: el `.unitypackage` se importa y compila sin errores rojos.
-- [ ] `01_MainMenu` y `02_Demo_2D` se abren sin materiales rosados en sprites ni en texto (tras TMP Essentials, si Unity lo pide).
-- [ ] Play desde `01_MainMenu` (con las dos escenas en la lista del build): "Demo 2D" carga la demo; cristal y runa se seleccionan, el panel abre,
+- [x] `LumiKit_Project` compila sin errores ni warnings nuevos y aparece `LumiKit > Exportar paquete (LK-27)`.
+- [x] El menú termina sin errores rojos. Los avisos de `Assets/TextMesh Pro/`, si salen, se copian en el reporte. Tras exportar, `git status` sin cambios.
+- [x] Proyecto nuevo: el `.unitypackage` se importa y compila sin errores rojos.
+- [x] `01_MainMenu` y `02_Demo_2D` se abren sin materiales rosados en sprites ni en texto (tras TMP Essentials, si Unity lo pide).
+- [x] Play desde `01_MainMenu` (con las dos escenas en la lista del build): "Demo 2D" carga la demo; cristal y runa se seleccionan, el panel abre,
       TAB quita el efecto; "Menú" vuelve; consola sin excepciones.
-- [ ] Proyecto nuevo, sin `01_MainMenu` ni `02_Demo_2D` en la lista del build: Play en `01_MainMenu` > "Demo 2D" carga la demo con un aviso amarillo y sin rojos (usuario, 2026-11-28).
+- [x] Proyecto nuevo, sin `01_MainMenu` ni `02_Demo_2D` en la lista del build: Play en `01_MainMenu` > "Demo 2D" carga la demo con un aviso amarillo y sin rojos (usuario, 2026-11-28).
 
 ## Fuera de alcance
 - El resto de `Documentation/` (README completo, changelog; paso 3 del GDD; el `LEEME.md` corto entra tras el ensayo) y avisar al comprador de TMP Essentials, la lista del build y la capa 6
@@ -64,3 +64,8 @@ ni `.ttf` es un puntero de LFS (≈130 B, empieza por `version https://git-lfs`)
 - Scripts de editor para el comprador (`LumiButtonEditor`, `FontFeatureCleaner`): LK-58.
 - Publicar en itch.io (paso 8), tag de versión y flujo desde `00_Splash` (paso 2: la escena está vacía).
 - Probar la plantilla Universal 3D en un proyecto aparte.
+
+## Resultado (2026-11-28)
+- Ensayo: paquete de las 11:51, importado en un proyecto Universal 2D nuevo; todo sí salvo la escena fuera de la lista (rojo de `SceneLoader.cs:43`) → `f59506d`. Active Input Handling estaba en Both; sale TMP Importer (sólo Essentials).
+- Final: exportado por MCP a las 15:13 (113 rutas bajo `Assets/LumiKit`, 7,1 MB, 0 punteros LFS); importado con aviso amarillo y sin rojos; build final y `LumiKit.exe` (usuario).
+- Cada build deja `InputSystem_Actions` en `preloadedAssets`: `git restore` (usuario); arreglo en v1.1 (STATE > Dudas).
