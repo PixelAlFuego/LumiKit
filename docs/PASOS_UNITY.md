@@ -1,35 +1,52 @@
 # Pasos en Unity
-Sesión 16 · LK-54: botón Comparar e indicador de controles. Qué se verifica: `docs/STATE.md` > Pendiente de verificación y `docs/specs/LK-54_CompararYControles.md` > Criterios. Aquí, cómo.
+Sesión 17 · Ensayo de LK-27 (tope 1 h: empezó a las 11:51 con la exportación, acaba a las 12:51). Qué se verifica: `docs/STATE.md` > Pendiente de verificación y `docs/specs/LK-27_PackageExport.md` > Criterios. Aquí, cómo.
 Este archivo se reemplaza entero en cada tarea que necesite acciones del usuario en el editor de Unity.
 
 ## Antes de empezar
-- El verificador ya lanzó `LumiKit/UI/Añadir Comparar al panel (LK-54)` y regeneró `02_Demo_2D`. No regeneres nada más.
-- **No guardes ninguna escena.** Si Unity pregunta si guardar: **Don't Save**.
-- Game view a `1920x1080`. Consola abierta; anota el texto de cualquier línea roja o amarilla que mencione `LumiKit`, por paso.
+- Paquete ya exportado por Claude: `C:\Users\USUARIO\LumiKit_Project\Exports\LumiKit_v1.0.0.unitypackage` (7,1 MB, 111 rutas, todas bajo `Assets/LumiKit`). No lo muevas: Claude lo borra al final.
+- **No guardes ninguna escena de `LumiKit_Project`.** `01_MainMenu` sale con cambios sin guardar (lo de siempre): si Unity pregunta, **Don't Save**.
+- No uses `C:\Users\USUARIO\LumiKit_ImportTest` (proyecto viejo del 2026-11-18). El nuevo va en otra carpeta.
+- Anota por paso el texto exacto de cada línea roja o amarilla y de cada diálogo.
 
-## Paso 1 — Indicador de controles
-1. `01_MainMenu` > Play > "Demo 2D". **Esperado:** abajo a la izquierda, "Clic: seleccionar · Clic derecho: mover · Rueda: zoom · TAB: comparar · H: ayuda".
-2. Sin tocar nada, espera 10 s. **Esperado:** se desvanece.
-3. Pulsa H: vuelve, con fundido. Espera más de 10 s: se queda. Pulsa H otra vez: se va.
-4. Abre "Ajustes" y pulsa H: el indicador no cambia. Cierra Ajustes.
-5. Clic en el cristal, clic en el número de "Intensidad" y pulsa H mientras escribes: el indicador no cambia. Enter para salir del campo.
+## Paso 1 — Build de Windows (en `LumiKit_Project`)
+1. `File > Build Profiles`. Plataforma activa: **Windows**. En **Scene List**: `01_MainMenu` primero, `02_Demo_2D` segundo, las dos marcadas.
+2. **Development Build** sin marcar. **Build**. Carpeta nueva fuera del repositorio: `C:\Users\USUARIO\LumiKit_Builds\Ensayo_2026-11-28` (planeado; créala en el diálogo).
+3. Al terminar, escríbeme "build listo": miro `git status` (el build del MVP tocó `Assets/Settings/`). No commitees nada.
 
-## Paso 2 — Botón Comparar
-1. Con el cristal seleccionado, mira el pie del panel: "Reset" a la izquierda y "Comparar" a la derecha, del mismo tamaño y estilo.
-2. Mantén pulsado "Comparar": el brillo se va. Suelta: vuelve.
-3. Mantén pulsado "Comparar" y saca el ratón del botón sin soltar: el brillo vuelve al salir. Si vuelves a entrar sin soltar, no se quita otra vez (decidido por Code, revisar).
-4. Lo mismo con la runa (contorno) y Lumi (disolución).
+## Paso 2 — El `.exe`
+1. Abre el `.exe` de esa carpeta. **Primeros 3 s del menú: ¿la retícula del fondo cambia de tamaño o se mueve?** Anota sí o no.
+2. Menú: título, botones y versión `v1.0.0`. "Ajustes": los dos sliders, Silenciar y Cerrar.
+3. "Demo 2D": cristal (brillo), runa (contorno) y Lumi (disolución). Selecciona cada uno, mueve un parámetro, Reset, Comparar, TAB, H.
+4. "Menú" vuelve al menú. "Salir" cierra.
 
-## Paso 3 — TAB y el botón juntos
-1. TAB solo: igual que antes. Mientras está pulsado, el efecto se va; al soltar, vuelve.
-2. Mantén "Comparar", pulsa TAB y suelta "Comparar": sigue sin efecto hasta que sueltes TAB. Al revés, igual.
+## Paso 3 — Proyecto nuevo e importación
+1. Unity Hub > New project > **6000.0.83f1** > plantilla **Universal 2D**. Ubicación: `C:\Users\USUARIO\LumiKit_ImportTest_v1` (planeado).
+2. Con el proyecto abierto y la consola limpia: `Assets > Import Package > Custom Package…` > el `.unitypackage` > **Import** con todo marcado.
+3. Anota TODO: errores de compilación, avisos y diálogos (texto exacto).
 
-## Paso 4 — Reset y consola
-1. Cambia la intensidad y pulsa "Reset": vuelve a 1,50.
-2. Consola sin líneas rojas ni amarillas de `LumiKit`.
+## Paso 4 — Riesgos, uno por uno (en el proyecto nuevo)
+1. **Input System.** `Window > Package Manager > In Project`: ¿está "Input System"? `Edit > Project Settings > Player > Other Settings > Active Input Handling`: ¿qué valor tiene? Si la consola pide el paquete o el valor es "Input Manager (Old)", anótalo y corrígelo (instalar o poner "Input System Package (New)"; Unity reinicia).
+2. **TMP Essential Resources.** Abre `Assets/LumiKit/Scenes/01_MainMenu`. ¿Sale el diálogo "TMP Importer"? Anótalo y pulsa **Import TMP Essentials**. Si no sale y el texto no se ve: `Window > TextMeshPro > Import TMP Essential Resources`.
+3. **Shaders con el Renderer 2D.** Abre `02_Demo_2D` en la vista Scene: ¿algún sprite o texto rosado o negro? Anota cuál.
+4. **Escena fuera de la lista.** Sin tocar Build Profiles, abre `01_MainMenu` > Play > "Demo 2D". Anota qué pasa y la línea roja. Stop.
+5. Extra (Claude): la selección usa la capa 6 (`Selectable`), que en el proyecto nuevo no tiene nombre. Se comprueba en el paso 5 al hacer clic en los objetos.
 
-## Paso 5 — Cierre
-1. Stop. Escríbeme "listo LK-54" con las líneas rojas o amarillas y qué no salió como el Esperado.
-2. Miro `git status` y los hashes: ningún `.mat` cambiado tras Play y Stop.
-3. Si todo está bien, escribe "verificado LK-54".
-4. Cierra la ventana `MCP for Unity` (con el servidor apagado congela el editor cada 2 s).
+## Paso 5 — Play en el proyecto nuevo
+1. `File > Build Profiles > Scene List`: añade `01_MainMenu` (primera) y `02_Demo_2D`.
+2. `01_MainMenu` > Play. Recorre lo del paso 2 (menú, Ajustes, demo, los tres efectos, "Menú"). "Salir" no cierra el editor: basta con que no dé error.
+
+## Paso 6 — Tabla final
+Escríbeme "listo ensayo" con esta tabla:
+
+| Paso | Funciona (sí/no) | Qué salió |
+|---|---|---|
+| 1 Build | | |
+| 2 `.exe` (retícula 3 s, menú, Ajustes, demo, efectos, Salir) | | |
+| 3 Importación | | |
+| 4.1 Input System | | |
+| 4.2 TMP Essentials | | |
+| 4.3 Shaders 2D | | |
+| 4.4 Escena fuera de la lista | | |
+| 5 Play en el proyecto nuevo | | |
+
+Con la tabla, Claude propone un arreglo por fallo (tope 30 min cada uno) y tú apruebas. Al final, Claude borra el paquete de `Exports/`.
